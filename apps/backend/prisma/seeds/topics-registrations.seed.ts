@@ -16,6 +16,7 @@ import {
   AppealStatus,
   NotificationType,
 } from '@prisma/client';
+import { GradeCalculatorHelper } from '../../src/modules/councils/helpers/grade-calculator.helper';
 
 export async function seedTopicsAndRegistrations(
   prisma: PrismaClient,
@@ -653,8 +654,9 @@ export async function seedTopicsAndRegistrations(
       scoreReviewer: 8.0,
       scoreCouncilAvg: 8.8,
       scoreFinal: 8.55,
-      gradeScale4: 3.70,
+      gradeScale4: 4.00,
       gradeLetter: 'A',
+      gradesPublishedAt: new Date('2026-10-26T09:00:00.000Z'),
     },
     create: {
       code: 'REG-2026-001',
@@ -672,8 +674,9 @@ export async function seedTopicsAndRegistrations(
       scoreReviewer: 8.0,
       scoreCouncilAvg: 8.8,
       scoreFinal: 8.55,
-      gradeScale4: 3.70,
+      gradeScale4: 4.00,
       gradeLetter: 'A',
+      gradesPublishedAt: new Date('2026-10-26T09:00:00.000Z'),
     },
   });
 
@@ -720,7 +723,7 @@ export async function seedTopicsAndRegistrations(
     { lecturerId: gv('GV001'), scores: [8.5, 8.5, 9.0, 8.5], notes: 'Thuật toán tối ưu tốt.' },
   ]);
 
-  // Sinh viên 23: 6551071023 (Tốt nghiệp loại Xuất sắc - A+)
+  // Sinh viên 23: 6551071023 (Tốt nghiệp loại Xuất sắc - A)
   const st23 = studentMap.get('6551071023')!;
   const reg23 = await prisma.registration.upsert({
     where: { studentId_semesterId: { studentId: st23, semesterId } },
@@ -733,9 +736,9 @@ export async function seedTopicsAndRegistrations(
       scoreProcess: 9.5,
       scoreReviewer: 9.0,
       scoreCouncilAvg: 9.4,
-      scoreFinal: 9.30,
+      scoreFinal: GradeCalculatorHelper.calculateFinalScore(9.5, 9.0, 9.4),
       gradeScale4: 4.0,
-      gradeLetter: 'A+',
+      gradeLetter: 'A',
       reportSubmissionUrl: '/uploads/KLTN_6551071023_FullText.pdf',
     },
     create: {
@@ -750,9 +753,9 @@ export async function seedTopicsAndRegistrations(
       scoreProcess: 9.5,
       scoreReviewer: 9.0,
       scoreCouncilAvg: 9.4,
-      scoreFinal: 9.30,
+      scoreFinal: GradeCalculatorHelper.calculateFinalScore(9.5, 9.0, 9.4),
       gradeScale4: 4.0,
-      gradeLetter: 'A+',
+      gradeLetter: 'A',
       reportSubmissionUrl: '/uploads/KLTN_6551071023_FullText.pdf',
     },
   });
@@ -1071,9 +1074,10 @@ export async function seedTopicsAndRegistrations(
       scoreProcess: 8.0,
       scoreReviewer: 5.5,
       scoreCouncilAvg: 6.2,
-      scoreFinal: 6.5,
+      scoreFinal: GradeCalculatorHelper.calculateFinalScore(8.0, 5.5, 6.2),
       gradeScale4: 2.5,
       gradeLetter: 'C+',
+      gradesPublishedAt: new Date('2026-10-26T09:00:00.000Z'),
     },
     create: {
       code: 'REG-2026-019',
@@ -1087,16 +1091,17 @@ export async function seedTopicsAndRegistrations(
       scoreProcess: 8.0,
       scoreReviewer: 5.5,
       scoreCouncilAvg: 6.2,
-      scoreFinal: 6.5,
+      scoreFinal: GradeCalculatorHelper.calculateFinalScore(8.0, 5.5, 6.2),
       gradeScale4: 2.5,
       gradeLetter: 'C+',
+      gradesPublishedAt: new Date('2026-10-26T09:00:00.000Z'),
     },
   });
   await prisma.gradeAppeal.deleteMany({ where: { registrationId: reg19.id } });
   await prisma.gradeAppeal.create({
     data: {
       registrationId: reg19.id,
-      oldScore: 6.5,
+      oldScore: GradeCalculatorHelper.calculateFinalScore(8.0, 5.5, 6.2),
       reason: 'Kính gửi BCN Khoa: Điểm phản biện đánh giá chưa bao quát hết module kiểm thử tự động sinh ra, em xin được chấm phúc khảo lại.',
       status: AppealStatus.PENDING,
     },
@@ -1115,7 +1120,7 @@ export async function seedTopicsAndRegistrations(
       scoreProcess: 8.5,
       scoreReviewer: 7.5,
       scoreCouncilAvg: 8.0,
-      scoreFinal: 8.0,
+      scoreFinal: GradeCalculatorHelper.calculateFinalScore(8.5, 7.5, 8.0),
       gradeScale4: 3.5,
       gradeLetter: 'B+',
     },
@@ -1131,7 +1136,7 @@ export async function seedTopicsAndRegistrations(
       scoreProcess: 8.5,
       scoreReviewer: 7.5,
       scoreCouncilAvg: 8.0,
-      scoreFinal: 8.0,
+      scoreFinal: GradeCalculatorHelper.calculateFinalScore(8.5, 7.5, 8.0),
       gradeScale4: 3.5,
       gradeLetter: 'B+',
     },
@@ -1141,10 +1146,10 @@ export async function seedTopicsAndRegistrations(
     data: {
       registrationId: reg21.id,
       oldScore: 7.0,
-      newScore: 8.0,
+      newScore: GradeCalculatorHelper.calculateFinalScore(8.5, 7.5, 8.0),
       reason: 'Đề nghị xem xét lại điểm đánh giá phần kiến trúc Kubernetes.',
       status: AppealStatus.RESOLVED,
-      resolutionNotes: 'Hội đồng chuyên môn họp ngày 28/12 thẩm định lại bài báo cáo, thống nhất tăng điểm từ 7.0 lên 8.0.',
+      resolutionNotes: 'Hội đồng chuyên môn thẩm định lại bài báo cáo, thống nhất tăng điểm từ 7.0 lên 8.05.',
       resolvedAt: new Date('2026-12-28T10:00:00Z'),
     },
   });
@@ -1162,7 +1167,7 @@ export async function seedTopicsAndRegistrations(
       scoreProcess: 6.0,
       scoreReviewer: 4.5,
       scoreCouncilAvg: 4.0,
-      scoreFinal: 4.5,
+      scoreFinal: GradeCalculatorHelper.calculateFinalScore(6.0, 4.5, 4.0),
       gradeScale4: 0.0,
       gradeLetter: 'F',
       advisorFeedback: 'Sản phẩm không hoạt động trong buổi bảo vệ, không trả lời được các câu hỏi cơ bản của Hội đồng.',
@@ -1179,7 +1184,7 @@ export async function seedTopicsAndRegistrations(
       scoreProcess: 6.0,
       scoreReviewer: 4.5,
       scoreCouncilAvg: 4.0,
-      scoreFinal: 4.5,
+      scoreFinal: GradeCalculatorHelper.calculateFinalScore(6.0, 4.5, 4.0),
       gradeScale4: 0.0,
       gradeLetter: 'F',
       advisorFeedback: 'Sản phẩm không hoạt động trong buổi bảo vệ, không trả lời được các câu hỏi cơ bản của Hội đồng.',
@@ -1294,55 +1299,20 @@ export async function seedTopicsAndRegistrations(
   for (const n of notificationsData) {
     const accId = accMap.get(n.user);
     if (!accId) continue;
-    await prisma.notification.create({
-      data: {
-        recipientAccountId: accId,
-        title: n.title,
-        content: n.content,
-        type: n.type,
-        isRead: n.isRead,
-      },
+    const existing = await prisma.notification.findFirst({
+      where: { recipientAccountId: accId, title: n.title, content: n.content },
     });
-  }
-
-  // ==============================================================================
-  // 5. SEED AUDIT LOGS (LỊCH SỬ THAO TÁC HỆ THỐNG)
-  // ==============================================================================
-  const adminAccId = accMap.get('admin');
-  const gvkAccId = accMap.get('gvk_cntt');
-  const hodAccId = accMap.get('hod_cnpm');
-
-  if (adminAccId) {
-    await prisma.auditLog.createMany({
-      data: [
-        {
-          accountId: adminAccId,
-          action: 'AUTH_LOGIN',
-          endpoint: '/api/v1/auth/login',
-          httpMethod: 'POST',
-          ipAddress: '127.0.0.1',
-          responseStatus: 200,
+    if (!existing) {
+      await prisma.notification.create({
+        data: {
+          recipientAccountId: accId,
+          title: n.title,
+          content: n.content,
+          type: n.type,
+          isRead: n.isRead,
         },
-        {
-          accountId: gvkAccId,
-          action: 'CREATE_COUNCIL',
-          endpoint: '/api/v1/councils',
-          httpMethod: 'POST',
-          ipAddress: '127.0.0.1',
-          payload: { councilCode: 'HD-CNPM-01' },
-          responseStatus: 201,
-        },
-        {
-          accountId: hodAccId,
-          action: 'APPROVE_TOPIC',
-          endpoint: '/api/v1/topics/DT-2026-001/review',
-          httpMethod: 'PATCH',
-          ipAddress: '127.0.0.1',
-          payload: { status: 'APPROVED' },
-          responseStatus: 200,
-        },
-      ],
-    });
+      });
+    }
   }
 
   console.log('[Seed] Successfully seeded all realistic business scenarios across 100 students, topics, councils & appeals.');

@@ -27,9 +27,16 @@ for (const p of envPaths) {
   dotenv.config({ path: p });
 }
 
-const connectionString =
-  process.env.DATABASE_URL ||
-  'postgresql://postgres:root_password@localhost:5432/utc2_thesis_db?schema=public';
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error('[Seed] DATABASE_URL is required; refusing to use an implicit database.');
+}
+if (process.env.NODE_ENV === 'production') {
+  throw new Error('[Seed] Demo seed is disabled in production.');
+}
+if (process.env.DEMO_SEED_CONFIRM !== 'development') {
+  throw new Error('[Seed] Set DEMO_SEED_CONFIRM=development after verifying the target is a disposable development/test database.');
+}
 
 // Sử dụng tập trung 1 factory duy nhất để khởi tạo kết nối DB
 const { prisma, pool } = createPrismaClient(connectionString, true);
