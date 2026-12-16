@@ -90,7 +90,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ role: propRole, isHOD: propIsH
     } else if (isDean) {
       menuItems.push({ label: 'Phê duyệt đề tài cấp 2', href: '/management/topics', icon: CheckCircle2 });
     }
+    if (isDean) {
+      menuItems.push({ label: 'Tổng hợp điểm & Phúc khảo', href: '/management/grades', icon: Award });
+    }
   } else if (role === 'ADMIN' || role === 'STAFF') {
+    if (role === 'ADMIN' || storeUser?.positions?.includes('ACADEMIC_AFFAIRS')) {
+      menuItems.push({ label: 'Tổng hợp điểm & Phúc khảo', href: '/management/grades', icon: Award });
+    }
     if (role === 'ADMIN' || storeUser?.positions?.includes('ACADEMIC_AFFAIRS')) {
       menuItems.push({ label: 'Phân công Hội đồng bảo vệ', href: '/management/councils', icon: Users });
     }

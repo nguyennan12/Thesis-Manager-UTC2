@@ -46,9 +46,6 @@ export class GradeCalculatorHelper {
     if (rounded >= 5.0) {
       return { scale4: 1.5, letter: 'D+', isPassed: true };
     }
-    if (rounded >= 4.0) {
-      return { scale4: 1.0, letter: 'D', isPassed: true };
-    }
 
     return { scale4: 0.0, letter: 'F', isPassed: false };
   }

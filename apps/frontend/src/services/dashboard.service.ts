@@ -127,7 +127,7 @@ export const dashboardService = {
         id: reg.topicId,
         code: reg.topicCode,
         titleVi: reg.topicTitle,
-        type: 'Đồ án Tốt nghiệp Chuyên ngành',
+        type: 'Đồ án Tốt nghiệp',
         status: reg.status as any,
         currentWeek,
         totalWeeks,

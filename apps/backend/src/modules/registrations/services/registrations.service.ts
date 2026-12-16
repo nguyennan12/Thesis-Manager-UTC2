@@ -38,6 +38,7 @@ export class RegistrationsService {
     // 2. BR-03: Kiểm tra học kỳ hiện tại và khung thời gian đăng ký
     const currentSemester = await this.prisma.semester.findFirst({
       where: { isCurrent: true },
+      orderBy: { startDate: 'desc' },
     });
     if (!currentSemester) {
       return Result.err(AppError.badRequest('Hệ thống hiện chưa kích hoạt học kỳ nào để mở đăng ký đồ án.'));
@@ -179,6 +180,7 @@ export class RegistrationsService {
 
     const currentSemester = await this.prisma.semester.findFirst({
       where: { isCurrent: true },
+      orderBy: { startDate: 'desc' },
     });
     if (!currentSemester) {
       return Result.err(AppError.notFound('Chưa có học kỳ nào đang mở hoạt động.'));
@@ -187,6 +189,20 @@ export class RegistrationsService {
     const reg = await this.regRepo.findByStudentAndSemester(student.id, currentSemester.id);
     if (!reg || reg.status === RegistrationStatus.CANCELLED) {
       return Result.err(AppError.notFound('Bạn chưa đăng ký đề tài nào trong học kỳ hiện tại.'));
+    }
+
+    // Scores and individual rubric sheets become visible only after faculty affairs publishes them.
+    if (!reg.gradesPublishedAt) {
+      return Result.ok({
+        ...reg,
+        scoreProcess: null,
+        scoreReviewer: null,
+        scoreCouncilAvg: null,
+        scoreFinal: null,
+        gradeScale4: null,
+        gradeLetter: null,
+        detailedScores: [],
+      });
     }
 
     return Result.ok(reg);

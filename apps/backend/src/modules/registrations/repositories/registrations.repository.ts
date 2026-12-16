@@ -77,6 +77,13 @@ export class RegistrationsRepository {
         topic: true,
         advisorLecturer: true,
         semester: true,
+        detailedScores: {
+          include: {
+            criterion: { select: { id: true, code: true, name: true, weight: true, orderIndex: true } },
+            lecturer: { select: { id: true, fullName: true } },
+          },
+          orderBy: [{ criterion: { orderIndex: 'asc' } }, { lecturer: { fullName: 'asc' } }],
+        },
       },
     });
   }
