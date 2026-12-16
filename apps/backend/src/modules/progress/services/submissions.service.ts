@@ -1,9 +1,8 @@
 // ==============================================================================
-// SUBMISSIONS SERVICE (SRP: Final Submission, Plagiarism Check & Advisor Qualification)
+// SUBMISSIONS SERVICE (SRP: Final Submission & Advisor Qualification)
 // ==============================================================================
 
 import { Injectable } from '@nestjs/common';
-import { ProgressRepository } from '../repositories/progress.repository';
 import { PrismaService } from '../../../database/prisma.service';
 import { AuditLogsService } from '../../audit-logs/services/audit-logs.service';
 import { AuthenticatedUser } from '../../../common/interfaces/jwt-payload.interface';
@@ -11,11 +10,11 @@ import { SubmitThesisDto, QualifyDefenseDto } from '../dto/submission.dto';
 import { Result, AppError } from '../../../common/utils';
 import { Registration, RegistrationStatus, Prisma } from '@prisma/client';
 import { ROLES } from '../../../common/constants/roles.constant';
+import { GradeCalculatorHelper } from '../../councils/helpers/grade-calculator.helper';
 
 @Injectable()
 export class SubmissionsService {
   constructor(
-    private readonly progressRepo: ProgressRepository,
     private readonly prisma: PrismaService,
     private readonly auditLogsService: AuditLogsService,
   ) {}
@@ -56,15 +55,6 @@ export class SubmissionsService {
       },
     });
 
-    // Tự động phân tích đạo văn mô phỏng (tỷ lệ ngẫu nhiên an toàn 12.5% <= 25% theo BR-06)
-    await this.progressRepo.upsertPlagiarismResult(reg.id, 12.5, {
-      checkedSourcesCount: 1500,
-      matchedSections: [
-        { section: 'Chương 1: Khảo sát lý thuyết', similarity: 6.2 },
-        { section: 'Tài liệu tham khảo', similarity: 6.3 },
-      ],
-    });
-
     this.auditLogsService.record({
       action: 'THESIS_FINAL_SUBMITTED',
       endpoint: '/api/v1/submissions',
@@ -74,14 +64,6 @@ export class SubmissionsService {
     });
 
     return Result.ok(updated);
-  }
-
-  async getPlagiarismResult(registrationId: string): Promise<Result<any>> {
-    const result = await this.progressRepo.findPlagiarismByRegistrationId(registrationId);
-    if (!result) {
-      return Result.err(AppError.notFound('Hồ sơ này chưa có kết quả phân tích tỷ lệ trùng lặp đạo văn.'));
-    }
-    return Result.ok(result);
   }
 
   async qualifyDefense(
@@ -104,11 +86,20 @@ export class SubmissionsService {
     }
 
     if (
-      reg.status !== RegistrationStatus.SUBMITTED &&
-      reg.status !== RegistrationStatus.IN_PROGRESS
+      reg.status !== RegistrationStatus.SUBMITTED ||
+      !reg.reportSubmissionUrl ||
+      !reg.submittedAt
     ) {
       return Result.err(
         AppError.badRequest('Sinh viên phải nộp báo cáo toàn văn (SUBMITTED) trước khi được đánh giá điều kiện bảo vệ.'),
+      );
+    }
+
+    if (dto.isQualified && dto.scoreProcess < GradeCalculatorHelper.MIN_PASS_SCORE) {
+      return Result.err(
+        AppError.badRequest(
+          `Điểm quá trình (${dto.scoreProcess}) dưới ngưỡng đạt ${GradeCalculatorHelper.MIN_PASS_SCORE.toFixed(1)} (điểm liệt), không thể xác nhận đủ điều kiện bảo vệ.`,
+        ),
       );
     }
 

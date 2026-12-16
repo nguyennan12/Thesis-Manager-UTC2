@@ -5,6 +5,8 @@
 import {
   Body,
   Controller,
+  Get,
+  Patch,
   Param,
   Post,
   UseGuards,
@@ -17,6 +19,7 @@ import { CurrentUser } from '../../../common/decorators/current-user.decorator';
 import { AuthenticatedUser } from '../../../common/interfaces/jwt-payload.interface';
 import { EvaluationService } from '../services/evaluation.service';
 import { SubmitDetailedScoreDto } from '../dto/evaluation.dto';
+import { CreateGradeAppealDto, ResolveGradeAppealDto } from '../dto/grade-appeal.dto';
 
 @ApiTags('Councils - Chấm điểm & Đánh giá')
 @ApiBearerAuth()
@@ -34,6 +37,62 @@ export class EvaluationController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     const result = await this.evaluationService.submitDetailedScores(dto, user);
+    return result.unwrap();
+  }
+
+  @Get('results')
+  @ApiOperation({ summary: 'Giáo vụ xem bảng tổng hợp điểm học kỳ hiện tại' })
+  async getCurrentSemesterResults(@CurrentUser() user: AuthenticatedUser) {
+    const result = await this.evaluationService.getCurrentSemesterResults(user);
+    return result.unwrap();
+  }
+
+  @Get('my-appeals')
+  @RequirePermissions('complaints:create')
+  @ApiOperation({ summary: 'Sinh viên xem lịch sử đơn phúc khảo của mình' })
+  async getMyGradeAppeals(@CurrentUser() user: AuthenticatedUser) {
+    const result = await this.evaluationService.getMyGradeAppeals(user);
+    return result.unwrap();
+  }
+
+  @Get('appeals')
+  @ApiOperation({ summary: 'Giáo vụ và Ban Chủ nhiệm Khoa xem hàng đợi đơn phúc khảo' })
+  async getGradeAppealsForReview(@CurrentUser() user: AuthenticatedUser) {
+    const result = await this.evaluationService.getGradeAppealsForReview(user);
+    return result.unwrap();
+  }
+
+  @Post('appeals')
+  @RequirePermissions('complaints:create')
+  @ApiOperation({ summary: 'Sinh viên nộp đơn khiếu nại/phúc khảo trong 7 ngày từ ngày công bố điểm' })
+  async createGradeAppeal(
+    @Body() dto: CreateGradeAppealDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    const result = await this.evaluationService.createGradeAppeal(dto, user);
+    return result.unwrap();
+  }
+
+  @Patch('appeals/:appealId/resolve')
+  @RequirePermissions('complaints:resolve')
+  @ApiOperation({ summary: 'Ban Chủ nhiệm Khoa giải quyết đơn phúc khảo' })
+  async resolveGradeAppeal(
+    @Param('appealId') appealId: string,
+    @Body() dto: ResolveGradeAppealDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    const result = await this.evaluationService.resolveGradeAppeal(appealId, dto, user);
+    return result.unwrap();
+  }
+
+  @Post(':regId/publish')
+  @RequirePermissions('scores:publish')
+  @ApiOperation({ summary: 'Giáo vụ công bố điểm chính thức cho sinh viên' })
+  async publishFinalGrade(
+    @Param('regId') regId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    const result = await this.evaluationService.publishFinalGrade(regId, user);
     return result.unwrap();
   }
 

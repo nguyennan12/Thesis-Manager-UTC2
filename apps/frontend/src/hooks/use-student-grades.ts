@@ -11,10 +11,21 @@ export interface RubricCriterion {
   maxScore: number;
   actualScore: number | null;
   note: string;
+  memberScores: Array<{
+    lecturerId: string;
+    lecturerName: string;
+    score: number;
+    notes?: string;
+  }>;
 }
 
 export function useStudentGrades() {
-  const { data: myRegistration = null, isLoading: isRegLoading } = useQuery({
+  const {
+    data: myRegistration = null,
+    isLoading: isRegLoading,
+    isError: isRegistrationError,
+    error: registrationError,
+  } = useQuery({
     queryKey: ['student-my-reg'],
     queryFn: () => registrationService.getMyRegistration(),
   });
@@ -47,7 +58,9 @@ export function useStudentGrades() {
       : null;
 
   const status =
-    finalGrade !== null
+    myRegistration && !myRegistration.gradesPublishedAt
+      ? 'CHỜ CÔNG BỐ ĐIỂM'
+      : finalGrade !== null
       ? Number(finalGrade) >= 5.0
         ? 'ĐỦ ĐIỀU KIỆN TỐT NGHIỆP'
         : 'CHƯA ĐẠT'
@@ -60,13 +73,28 @@ export function useStudentGrades() {
           criterion: c.name,
           weight: `${Number(c.weight).toFixed(0)}%`,
           maxScore: 10,
-          actualScore: councilGrade !== null ? councilGrade : null,
+          actualScore: (() => {
+            const scores = (myRegistration?.detailedScores || []).filter((score) => score.criterionId === c.id);
+            return scores.length
+              ? scores.reduce((sum, score) => sum + score.score, 0) / scores.length
+              : null;
+          })(),
           note: c.description || 'Đánh giá theo chuẩn Rubric bảo vệ UTC2',
+          memberScores: (myRegistration?.detailedScores || [])
+            .filter((score) => score.criterionId === c.id)
+            .map((score) => ({
+              lecturerId: score.lecturerId,
+              lecturerName: score.lecturerName,
+              score: score.score,
+              notes: score.notes,
+            })),
         }))
       : [];
 
   return {
     myRegistration,
+    isRegistrationError,
+    registrationError,
     processGrade,
     reviewerGrade,
     councilGrade,

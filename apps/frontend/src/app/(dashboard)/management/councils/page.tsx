@@ -12,14 +12,14 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { EmptyState } from '@/components/feedback/empty-state';
+import { AssignStudentsDialog } from '@/components/councils/assign-students-dialog';
 
 export default function ManagementCouncilsPage() {
   const {
     councils,
     lecturers,
     registrations,
-    message,
-    setMessage,
+    isRegistrationsLoading,
     isLoading,
     isSubmitting,
     isCreateModalOpen,
@@ -78,16 +78,6 @@ export default function ManagementCouncilsPage() {
         </div>
       </div>
 
-      {/* Thông báo */}
-      {message && (
-        <div className="rounded border border-blue-200 bg-blue-50 p-3 text-xs text-[#0043ce] flex items-center justify-between">
-          <span>• {message}</span>
-          <button onClick={() => setMessage(null)} className="font-bold text-xs hover:underline">
-            Đóng
-          </button>
-        </div>
-      )}
-
       {/* 2. Danh Sách Hội Đồng Điều Hành */}
       {isLoading ? (
         <div className="p-8 text-center text-xs text-utc2-text-muted">
@@ -135,7 +125,7 @@ export default function ManagementCouncilsPage() {
                   {c.members.map((m) => (
                     <div key={m.id} className="flex items-center gap-1.5 text-slate-700">
                       <span className="font-semibold text-slate-900">
-                        {m.role === 'PRESIDENT'
+                        {(m.role === 'PRESIDENT' || m.role === 'CHAIRMAN')
                           ? 'Chủ tịch:'
                           : m.role === 'SECRETARY'
                           ? 'Thư ký:'
@@ -361,92 +351,17 @@ export default function ManagementCouncilsPage() {
         </div>
       )}
 
-      {/* 4. Modal Phân Công Sinh Viên Vào Hội Đồng (BR-C3 & BR-C4) */}
       {isAssignModalOpen && targetCouncil && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-lg rounded-lg border border-utc2-border bg-white shadow-xl">
-            <div className="border-b border-utc2-border p-4 flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-semibold text-utc2-text-main">
-                  Phân Công Sinh Viên Vào {targetCouncil.name}
-                </h3>
-                <p className="text-xs text-utc2-text-muted mt-0.5">
-                  Điều kiện: Sinh viên đã đạt QUALIFIED_DEFENSE (Đạo văn &lt; 20% &amp; GVHD phê duyệt)
-                </p>
-              </div>
-              <button
-                onClick={() => setIsAssignModalOpen(false)}
-                className="text-xs font-semibold text-slate-500 hover:text-slate-800"
-              >
-                [Đóng]
-              </button>
-            </div>
-
-            <form onSubmit={handleAssignStudents} className="p-4 space-y-4 text-xs">
-              <div className="space-y-2">
-                <label className="block font-semibold text-slate-800">
-                  Chọn sinh viên đủ điều kiện để bổ sung vào ca bảo vệ:
-                </label>
-
-                <div className="p-3 rounded border border-slate-200 bg-slate-50 space-y-2 max-h-60 overflow-y-auto">
-                  {registrations.length === 0 ? (
-                    <div className="text-center py-4 text-xs text-slate-500">
-                      Chưa có sinh viên nào trong danh sách đăng ký.
-                    </div>
-                  ) : (
-                    registrations.map((r: any) => (
-                      <label
-                        key={r.id}
-                        className="flex items-start gap-2.5 cursor-pointer p-2.5 bg-white rounded border border-slate-200 hover:bg-blue-50/50"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={selectedRegIds.includes(r.id)}
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              setSelectedRegIds((prev) => [...prev, r.id]);
-                            } else {
-                              setSelectedRegIds((prev) => prev.filter((x) => x !== r.id));
-                            }
-                          }}
-                          className="mt-0.5 rounded text-[#0f62fe]"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <div className="font-semibold text-slate-900">
-                            {r.student?.code} - {r.student?.fullName}
-                          </div>
-                          <div className="text-[11px] text-slate-600 line-clamp-1 mt-0.5">
-                            Đề tài: {r.topic?.titleVi || r.topic?.titleEn || 'Chưa cập nhật'}
-                          </div>
-                          <div className="text-[11px] text-[#0043ce] font-medium mt-0.5">
-                            Trạng thái: {r.status}
-                          </div>
-                        </div>
-                      </label>
-                    ))
-                  )}
-                </div>
-              </div>
-
-              <div className="pt-2 border-t border-utc2-border flex items-center justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsAssignModalOpen(false)}
-                  className="px-3.5 py-1.5 rounded border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-medium"
-                >
-                  Hủy bỏ
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="px-4 py-1.5 rounded bg-[#0f62fe] hover:bg-[#0043ce] text-white text-xs font-semibold disabled:opacity-50"
-                >
-                  {isSubmitting ? 'Đang lưu...' : 'Lưu Phân Công'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+        <AssignStudentsDialog
+          council={targetCouncil}
+          registrations={registrations}
+          selectedIds={selectedRegIds}
+          onSelectionChange={setSelectedRegIds}
+          onClose={() => setIsAssignModalOpen(false)}
+          onSubmit={handleAssignStudents}
+          isLoading={isRegistrationsLoading}
+          isSubmitting={isSubmitting}
+        />
       )}
     </div>
   );

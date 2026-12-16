@@ -3,6 +3,7 @@
 import React from 'react';
 import { useLecturerQualify } from '@/hooks/use-lecturer-qualify';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { canReviewSubmission } from '@/lib/student-submission';
 
 export default function LecturerQualifyPage() {
   const {
@@ -15,9 +16,9 @@ export default function LecturerQualifyPage() {
     setScoreProcess,
     advisorFeedback,
     setAdvisorFeedback,
-    message,
-    setMessage,
     isLoading,
+    isError,
+    refetch,
     isSubmitting,
     handleOpenModal,
     handleSave,
@@ -26,7 +27,7 @@ export default function LecturerQualifyPage() {
   const totalCount = submissions.length;
   const submittedCount = submissions.filter((s) => s.reportSubmissionUrl).length;
   const qualifiedCount = submissions.filter((s) => s.isQualified === true).length;
-  const pendingCount = submissions.filter((s) => s.isQualified === null || s.isQualified === undefined).length;
+  const pendingCount = submissions.filter(canReviewSubmission).length;
 
   return (
     <div className="space-y-5">
@@ -37,7 +38,7 @@ export default function LecturerQualifyPage() {
             Duyệt Điều Kiện Bảo Vệ & Điểm Quá Trình
           </h1>
           <p className="text-xs text-utc2-text-muted mt-0.5">
-            Chặng 4: Thẩm định hồ sơ toàn văn, kiểm tra tỷ lệ đạo văn Turnitin và quyết định cho phép sinh viên bảo vệ trước hội đồng
+            Chặng 4: Thẩm định hồ sơ toàn văn và quyết định cho phép sinh viên bảo vệ trước hội đồng
           </p>
         </div>
 
@@ -45,16 +46,6 @@ export default function LecturerQualifyPage() {
           Học kỳ 1 • Năm học 2026 - 2027
         </div>
       </div>
-
-      {/* Thông báo */}
-      {message && (
-        <div className="rounded border border-blue-200 bg-blue-50 p-3 text-xs text-[#0043ce] flex items-center justify-between">
-          <span>• {message}</span>
-          <button onClick={() => setMessage(null)} className="font-bold text-xs hover:underline">
-            Đóng
-          </button>
-        </div>
-      )}
 
       {/* 2. Thẻ Thống kê nhanh */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -84,7 +75,7 @@ export default function LecturerQualifyPage() {
               Danh Sách Sinh Viên Thực Hiện Khóa Luận
             </CardTitle>
             <p className="text-xs text-utc2-text-muted mt-0.5">
-              Căn cứ kết quả 15 tuần làm việc, bản nộp toàn văn và tỷ lệ trùng lặp để cho phép bảo vệ
+              Căn cứ kết quả 15 tuần làm việc, bản nộp toàn văn và sản phẩm đồ án để cho phép bảo vệ
             </p>
           </div>
         </CardHeader>
@@ -97,7 +88,6 @@ export default function LecturerQualifyPage() {
                   <th className="p-3.5 pl-4">Sinh viên</th>
                   <th className="p-3.5">Tên đề tài</th>
                   <th className="p-3.5">Hồ sơ toàn văn</th>
-                  <th className="p-3.5">Đạo văn (Turnitin)</th>
                   <th className="p-3.5">Điểm quá trình (30%)</th>
                   <th className="p-3.5">Trạng thái bảo vệ</th>
                   <th className="p-3.5 pr-4 text-right">Thao tác</th>
@@ -106,21 +96,24 @@ export default function LecturerQualifyPage() {
               <tbody className="divide-y divide-utc2-border">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={7} className="p-8 text-center text-slate-500">
+                    <td colSpan={6} className="p-8 text-center text-slate-500">
                       Đang tải danh sách sinh viên...
+                    </td>
+                  </tr>
+                ) : isError ? (
+                  <tr>
+                    <td colSpan={6} className="p-8 text-center text-red-700">
+                      Không tải được danh sách. <button onClick={() => refetch()} className="underline">Thử lại</button>
                     </td>
                   </tr>
                 ) : submissions.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="p-8 text-center text-slate-500">
+                    <td colSpan={6} className="p-8 text-center text-slate-500">
                       Chưa có sinh viên nào trong danh sách hướng dẫn.
                     </td>
                   </tr>
                 ) : (
                   submissions.map((sub) => {
-                    const simPercent = sub.plagiarismRate;
-                    const isPlagOk = simPercent !== null && simPercent !== undefined ? simPercent < 20 : true;
-
                     return (
                       <tr key={sub.registrationId} className="hover:bg-slate-50/70 transition-colors">
                         <td className="p-3.5 pl-4 align-top">
@@ -164,24 +157,6 @@ export default function LecturerQualifyPage() {
                         </td>
 
                         <td className="p-3.5 align-top">
-                          {simPercent !== null && simPercent !== undefined ? (
-                            <div className="space-y-1">
-                              <span
-                                className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold ${
-                                  isPlagOk
-                                    ? 'bg-blue-50 text-[#0043ce] border border-blue-200'
-                                    : 'bg-red-50 text-red-700 border border-red-200'
-                                }`}
-                              >
-                                {simPercent.toFixed(1)}% {isPlagOk ? '(Hợp lệ)' : '(Vượt ngưỡng)'}
-                              </span>
-                            </div>
-                          ) : (
-                            <span className="text-slate-400 italic">Chưa quét</span>
-                          )}
-                        </td>
-
-                        <td className="p-3.5 align-top">
                           {sub.scoreProcess !== null && sub.scoreProcess !== undefined ? (
                             <span className="font-mono font-bold text-sm text-slate-900">
                               {Number(sub.scoreProcess).toFixed(1)}
@@ -202,7 +177,8 @@ export default function LecturerQualifyPage() {
                             </span>
                           ) : (
                             <span className="inline-block px-2.5 py-1 rounded text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
-                              CHỜ DUYỆT
+                              {sub.status === 'CANCELLED' ? 'ĐÃ HỦY ĐĂNG KÝ'
+                                : canReviewSubmission(sub) ? 'CHỜ GVHD DUYỆT' : 'CHƯA NỘP TOÀN VĂN'}
                             </span>
                           )}
                         </td>
@@ -210,9 +186,12 @@ export default function LecturerQualifyPage() {
                         <td className="p-3.5 pr-4 align-top text-right">
                           <button
                             onClick={() => handleOpenModal(sub)}
-                            className="px-3 py-1.5 rounded text-xs font-medium text-white bg-[#0f62fe] hover:bg-[#0043ce] transition-colors"
+                            disabled={!canReviewSubmission(sub)}
+                            className="px-3 py-1.5 rounded text-xs font-medium text-white bg-[#0f62fe] hover:bg-[#0043ce] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                           >
-                            Xét Duyệt & Chấm Điểm
+                            {canReviewSubmission(sub) ? 'Xét Duyệt & Chấm Điểm'
+                              : sub.isQualified !== null ? 'Đã xét duyệt'
+                              : sub.status === 'CANCELLED' ? 'Đã hủy' : 'Chờ nộp toàn văn'}
                           </button>
                         </td>
                       </tr>
@@ -246,17 +225,9 @@ export default function LecturerQualifyPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="p-4 space-y-4 text-xs">
+            <form onSubmit={handleSave} noValidate className="p-4 space-y-4 text-xs">
               <div className="rounded border border-slate-200 bg-slate-50 p-3 space-y-1">
                 <div className="font-medium text-slate-700">Đề tài: {selectedStudent.topicTitle}</div>
-                <div className="text-slate-600">
-                  Tỷ lệ đạo văn Turnitin:{' '}
-                  <b>
-                    {selectedStudent.plagiarismRate !== null && selectedStudent.plagiarismRate !== undefined
-                      ? `${selectedStudent.plagiarismRate}%`
-                      : 'Chưa có kết quả'}
-                  </b>
-                </div>
               </div>
 
               {/* Điều kiện bảo vệ */}
@@ -269,7 +240,7 @@ export default function LecturerQualifyPage() {
                     type="button"
                     onClick={() => setIsQualified(true)}
                     className={`p-3 rounded border text-left transition-colors ${
-                      isQualified
+                      isQualified === true
                         ? 'border-blue-500 bg-blue-50 text-[#0043ce] font-semibold'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
@@ -284,14 +255,14 @@ export default function LecturerQualifyPage() {
                     type="button"
                     onClick={() => setIsQualified(false)}
                     className={`p-3 rounded border text-left transition-colors ${
-                      !isQualified
+                      isQualified === false
                         ? 'border-red-500 bg-red-50 text-red-700 font-semibold'
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     <div>• DỪNG ĐỀ TÀI</div>
                     <div className="text-[11px] font-normal text-slate-500 mt-0.5">
-                      Không đạt yêu cầu hoặc vi phạm đạo văn
+                      Không đạt yêu cầu bảo vệ
                     </div>
                   </button>
                 </div>
@@ -308,7 +279,8 @@ export default function LecturerQualifyPage() {
                   min="0"
                   max="10"
                   value={scoreProcess}
-                  onChange={(e) => setScoreProcess(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => setScoreProcess(e.target.value)}
+                  placeholder="Nhập điểm thực tế từ 0 đến 10"
                   className="w-full rounded border border-slate-300 px-3 py-2 text-xs focus:border-[#0f62fe] focus:outline-none"
                   required
                 />

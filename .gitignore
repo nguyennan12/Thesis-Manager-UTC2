@@ -27,6 +27,7 @@ dist/
 build/
 out/
 .next/
+.next-dev/
 *.tsbuildinfo
 
 # Monorepo Sub-projects build outputs

@@ -34,4 +34,43 @@ export const evaluationService = {
       return null;
     }
   },
+
+  getMyGradeAppeals: async (): Promise<any[]> => {
+    const res = await apiClient.get<any>('/evaluation/my-appeals');
+    const data = res.data?.data || res.data;
+    return Array.isArray(data) ? data : [];
+  },
+
+  submitGradeAppeal: async (reason: string): Promise<any> => {
+    const res = await apiClient.post('/evaluation/appeals', { reason });
+    return res.data?.data || res.data;
+  },
+
+  getGradeResults: async (): Promise<any[]> => {
+    const res = await apiClient.get('/evaluation/results');
+    const data = res.data?.data || res.data;
+    return Array.isArray(data) ? data : [];
+  },
+
+  getGradeAppeals: async (): Promise<any[]> => {
+    const res = await apiClient.get('/evaluation/appeals');
+    const data = res.data?.data || res.data;
+    return Array.isArray(data) ? data : [];
+  },
+
+  resolveGradeAppeal: async (input: {
+    appealId: string;
+    decision: 'RESOLVED' | 'REJECTED';
+    resolutionNotes: string;
+    newFinalScore?: number;
+  }): Promise<any> => {
+    const { appealId, ...body } = input;
+    const res = await apiClient.patch(`/evaluation/appeals/${appealId}/resolve`, body);
+    return res.data?.data || res.data;
+  },
+
+  publishGrade: async (registrationId: string): Promise<any> => {
+    const res = await apiClient.post(`/evaluation/${registrationId}/publish`);
+    return res.data?.data || res.data;
+  },
 };

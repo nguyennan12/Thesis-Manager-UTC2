@@ -8,7 +8,7 @@ TÀI LIỆU ĐẶC TẢ YÊU CẦU PHẦN MỀM
 
 HỆ THỐNG WEB QUẢN LÝ
 
-ĐỒ ÁN CƠ SỞ VÀ ĐỒ ÁN CHUYÊN NGÀNH
+ĐỒ ÁN TỐT NGHIỆP
 
 Phiên bản: 1.0 (bản nháp để thẩm định)
 
@@ -37,9 +37,9 @@ MỤC LỤC
 
 ## 1.1. Mục đích tài liệu
 
-Tài liệu Đặc tả yêu cầu phần mềm (Software Requirements Specification – SRS) này mô tả đầy đủ các yêu cầu chức năng, yêu cầu dữ liệu, yêu cầu giao diện và yêu cầu phi chức năng của Hệ thống web Quản lý Đồ án Cơ sở và Đồ án Chuyên ngành dùng chung cho toàn Trường Đại học Giao thông Vận tải Phân hiệu tại TP. Hồ Chí Minh (UTC2).
+Tài liệu Đặc tả yêu cầu phần mềm (Software Requirements Specification – SRS) này mô tả đầy đủ các yêu cầu chức năng, yêu cầu dữ liệu, yêu cầu giao diện và yêu cầu phi chức năng của Hệ thống web Quản lý Đồ án Tốt nghiệp dùng chung cho toàn Trường Đại học Giao thông Vận tải Phân hiệu tại TP. Hồ Chí Minh (UTC2).
 
-Tài liệu là cơ sở thống nhất giữa các bên liên quan (Ban Giám đốc, Phòng Đào tạo, các Khoa/Bộ môn, nhóm phát triển) và là đầu vào trực tiếp cho các hoạt động thiết kế kiến trúc, thiết kế giao diện, thiết kế cơ sở dữ liệu, lập trình và kiểm thử hệ thống. Nội dung được xây dựng dựa trên báo cáo “Phân tích thiết kế theo yêu cầu – Quản lý đồ án cơ sở, đồ án chuyên ngành” (khảo sát hiện trạng, BFD, DFD, ERD/RM) và được bổ sung các yêu cầu cần thiết để một ứng dụng web có thể vận hành thực tế.
+Tài liệu là cơ sở thống nhất giữa các bên liên quan (Ban Giám đốc, Phòng Đào tạo, các Khoa/Bộ môn, nhóm phát triển) và là đầu vào trực tiếp cho các hoạt động thiết kế kiến trúc, thiết kế giao diện, thiết kế cơ sở dữ liệu, lập trình và kiểm thử hệ thống. Nội dung được xây dựng dựa trên báo cáo “Phân tích thiết kế theo yêu cầu – Quản lý đồ án tốt nghiệp” (khảo sát hiện trạng, BFD, DFD, ERD/RM) và được bổ sung các yêu cầu cần thiết để một ứng dụng web có thể vận hành thực tế.
 
 
 ## 1.2. Phạm vi sản phẩm
@@ -54,11 +54,11 @@ Phân hệ 3.0 – Quản lý tiến độ: báo cáo tuần, nhận xét của 
 
 Phân hệ 4.0 – Quản lý Hội đồng: thành lập hội đồng, phân công thành viên, xếp lịch và thông báo lịch bảo vệ.
 
-Phân hệ 5.0 – Quản lý chấm điểm và báo cáo: nộp báo cáo toàn văn, kiểm tra trùng lặp, chấm điểm theo tiêu chí, tổng kết – xếp loại, công bố và thống kê.
+Phân hệ 5.0 – Quản lý chấm điểm và báo cáo: nộp báo cáo toàn văn,  chấm điểm theo tiêu chí, tổng kết – xếp loại, công bố và thống kê.
 
 Ngoài ra hệ thống có các chức năng nền: xác thực – phân quyền, quản lý danh mục dữ liệu nền, thông báo, nhật ký hoạt động và lưu trữ hồ sơ.
 
-Ngoài phạm vi (phiên bản 1.0): quản lý học phần/đăng ký môn học chung, tính học phí, đăng nhập một lần (SSO) với cổng đào tạo, chữ ký số, tích hợp API phát hiện đạo văn bên thứ ba, thuật toán xếp lịch tự động tối ưu, ứng dụng di động riêng (giao diện web phải dùng được trên điện thoại). Các mục này là hướng mở rộng (xem Phụ lục C).
+Ngoài phạm vi (phiên bản 1.0): quản lý học phần/đăng ký môn học chung, tính học phí, đăng nhập một lần (SSO) với cổng đào tạo, chữ ký số, thuật toán xếp lịch tự động tối ưu, ứng dụng di động riêng (giao diện web phải dùng được trên điện thoại). Các mục này là hướng mở rộng (xem Phụ lục C).
 
 
 ## 1.3. Định nghĩa, từ viết tắt
@@ -67,7 +67,7 @@ Ngoài phạm vi (phiên bản 1.0): quản lý học phần/đăng ký môn h�
 | Thuật ngữ | Giải nghĩa |
 | --- | --- |
 | UTC2 | Trường Đại học Giao thông Vận tải Phân hiệu tại TP. Hồ Chí Minh |
-| CS / CN | Đồ án Cơ sở / Đồ án Chuyên ngành (gọi chung là “đồ án”) |
+| ĐATN | Đồ án Tốt nghiệp (gọi chung là “đồ án”) |
 | GVHD | Giảng viên hướng dẫn |
 | TBM | Trưởng Bộ môn |
 | BCN Khoa | Ban Chủ nhiệm Khoa |
@@ -75,7 +75,6 @@ Ngoài phạm vi (phiên bản 1.0): quản lý học phần/đăng ký môn h�
 | Hội đồng | Hội đồng chấm bảo vệ đồ án (Chủ tịch, Thư ký, các Ủy viên; tối thiểu 3 thành viên) |
 | Đăng ký | Bản ghi thể hiện một sinh viên thực hiện một đề tài trong một học kỳ (đơn vị trung tâm của hệ thống) |
 | Tiêu chí chấm | Hạng mục đánh giá (hình thức, nội dung, trình bày, phản biện…) có thang điểm và trọng số |
-| Tỷ lệ trùng lặp | Phần trăm nội dung báo cáo trùng với các báo cáo/đề tài đã lưu trong kho |
 | RBAC | Role-Based Access Control – phân quyền theo vai trò |
 | FR / NFR / BR / UC | Yêu cầu chức năng / Yêu cầu phi chức năng / Quy tắc nghiệp vụ / Ca sử dụng |
 | SRS | Software Requirements Specification |
@@ -84,7 +83,7 @@ Ngoài phạm vi (phiên bản 1.0): quản lý học phần/đăng ký môn h�
 
 ## 1.4. Tài liệu tham chiếu
 
-Báo cáo môn học “Phân tích thiết kế theo yêu cầu – Đề tài: Quản lý Đồ án cơ sở, Đồ án chuyên ngành”, UTC2, 20/05/2026 (sinh viên Dư Nguyên An, GVHD ThS. Phạm Thị Miên).
+Báo cáo môn học “Phân tích thiết kế theo yêu cầu – Đề tài: Quản lý Đồ án tốt nghiệp”, UTC2, 20/05/2026 (sinh viên Dư Nguyên An, GVHD ThS. Phạm Thị Miên).
 
 IEEE Std 830-1998 – Recommended Practice for Software Requirements Specifications (cấu trúc tham khảo).
 
@@ -111,7 +110,6 @@ Phân hiệu có hơn 7.000 sinh viên chính quy, 135 giảng viên và nhiều
 | Thiếu thống nhất giữa các khoa về biểu mẫu, thời hạn, cách chấm điểm | Chuẩn hóa quy trình dùng chung, nhưng cho phép mỗi khoa cấu hình theo đặc thù (mốc thời gian, tiêu chí chấm) |
 | Dữ liệu phân tán (máy cá nhân, email, hồ sơ giấy), khó tra cứu khóa trước | Cơ sở dữ liệu và kho tài liệu tập trung, có thể tra cứu và truy vết |
 | Khó theo dõi tiến độ hằng tuần; nhóm chậm tiến độ phát hiện muộn | Báo cáo tuần trực tuyến, dashboard theo thời gian thực, cảnh báo sớm |
-| Khó kiểm soát đạo văn, trùng lặp đề tài | Đối chiếu tự động với kho báo cáo/đề tài đã lưu giữa các khóa, nhóm, khoa |
 | Đăng ký, phân công, tổng hợp điểm thủ công, dễ sai sót; thống kê toàn trường thiếu nhất quán | Tự động kiểm tra điều kiện, tính điểm có trọng số, thống kê tự động, một kênh duy nhất cho sinh viên |
 
 
@@ -130,7 +128,7 @@ Báo cáo gốc xác định 8 tác nhân. Hệ thống bổ sung 1 vai trò k�
 | 1 | Ban Giám đốc Phân hiệu | Lãnh đạo, giám sát toàn trường | Xem báo cáo, thống kê toàn trường (chỉ đọc) |
 | 2 | Phòng Đào tạo | Điều phối, quản lý đào tạo | Quản lý danh mục nền (học kỳ, khoa, ngành, học phần), kế hoạch học kỳ, tiếp nhận điểm cuối cùng |
 | 3 | Ban Chủ nhiệm Khoa | Phê duyệt, giám sát trong khoa | Quyết định phân công GVHD, thành lập Hội đồng, xử lý đổi đề tài/gia hạn/khiếu nại, giám sát dữ liệu khoa |
-| 4 | Trưởng Bộ môn | Thẩm định chuyên môn | Duyệt/từ chối đề tài, rà soát trùng lặp, đề xuất GVHD và thành viên Hội đồng, theo dõi tiến độ bộ môn |
+| 4 | Trưởng Bộ môn | Thẩm định chuyên môn | Duyệt/từ chối đề tài, đề xuất GVHD và thành viên Hội đồng, theo dõi tiến độ bộ môn |
 | 5 | Giáo vụ Khoa | Điều phối, tổng hợp, lưu trữ | Tổng hợp đăng ký, chốt danh sách, lập Hội đồng và lịch bảo vệ, thiết lập tiêu chí chấm, tổng hợp – công bố điểm, lưu trữ hồ sơ |
 | 6 | Giảng viên hướng dẫn | Hướng dẫn, đánh giá quá trình | Đề xuất đề tài, xác nhận đăng ký, nhận xét tiến độ, xác nhận đủ điều kiện bảo vệ, chấm điểm quá trình |
 | 7 | Hội đồng chấm bảo vệ | Đánh giá kết quả cuối cùng | Xem hồ sơ, nhập phiếu điểm theo tiêu chí, ghi biên bản (Thư ký) |
@@ -168,7 +166,7 @@ Công nghệ: frontend Next.js, backend NestJS (TypeScript), cơ sở dữ liệ
 
 Cơ sở dữ liệu thiết kế theo mô hình quan hệ đã chuẩn hóa tới 3NF (xem mục 7).
 
-Hệ thống phải tuân thủ quy chế đào tạo và quy định đồ án của Trường; các tham số có thể thay đổi theo năm học (ngưỡng đạo văn, thang quy đổi, trọng số) phải cấu hình được, không được cố định trong mã nguồn.
+Hệ thống phải tuân thủ quy chế đào tạo và quy định đồ án của Trường; các tham số có thể thay đổi theo năm học (thang quy đổi, trọng số) phải cấu hình được, không được cố định trong mã nguồn.
 
 Giao diện hoàn toàn bằng tiếng Việt, mã hóa Unicode (UTF-8).
 
@@ -181,7 +179,6 @@ Phòng Đào tạo cung cấp danh sách sinh viên, giảng viên, lớp, ngàn
 
 Mỗi người dùng có địa chỉ email hợp lệ để nhận thông báo và khôi phục mật khẩu.
 
-Có sẵn kho báo cáo/đề tài các khóa trước (nếu có) để nạp vào kho đối chiếu trùng lặp; nếu chưa có, kho được xây dần từ khi hệ thống đi vào hoạt động.
 
 Quy chế quy đổi điểm – xếp loại và công thức điểm tổng kết do Phòng Đào tạo cung cấp (xem câu hỏi mở ở Phụ lục C).
 
@@ -196,10 +193,10 @@ Vòng đời của một đồ án gồm 7 giai đoạn nối tiếp. Bảng dư
 
 | GĐ | Tên giai đoạn | Diễn biến chính | Kết quả đầu ra |
 | --- | --- | --- | --- |
-| 1 | Đề xuất và xét duyệt đề tài | GV đề xuất đề tài → “Mới tạo”; gửi → TBM thẩm định cấp 1 tính khoa học, khả thi, trùng lặp → “Chờ BCN Khoa” hoặc “Từ chối” kèm lý do; BCN Khoa phê duyệt cấp 2 → “Đã duyệt” để sinh viên đăng ký | Danh sách đề tài đã được BCN Khoa ban hành |
+| 1 | Đề xuất và xét duyệt đề tài | GV đề xuất đề tài → “Mới tạo”; gửi → TBM thẩm định cấp 1 tính khoa học, khả thi → “Chờ BCN Khoa” hoặc “Từ chối” kèm lý do; BCN Khoa phê duyệt cấp 2 → “Đã duyệt” để sinh viên đăng ký | Danh sách đề tài đã được BCN Khoa ban hành |
 | 2 | Tra cứu, đăng ký, chốt danh sách | SV tra cứu đề tài đã duyệt, gửi đăng ký; hệ thống kiểm tra chỉ tiêu, chuyên ngành, trùng đăng ký; GV xác nhận; hết hạn đăng ký Giáo vụ chốt và công bố; BCN ra quyết định phân công GVHD | Danh sách đăng ký chính thức |
 | 3 | Theo dõi tiến độ theo tuần | SV nộp báo cáo tuần (đã làm, kết quả, kế hoạch tuần sau); GVHD đánh giá và nhận xét; TBM/Giáo vụ theo dõi số liệu tổng hợp | Lịch sử tiến độ, cảnh báo nhóm chậm |
-| 4 | Nộp báo cáo toàn văn, kiểm tra đạo văn | SV nộp báo cáo + sản phẩm; hệ thống tính tỷ lệ trùng lặp; GVHD xác nhận đủ điều kiện bảo vệ hay không | Danh sách SV đủ điều kiện bảo vệ |
+| 4 | Nộp báo cáo toàn văn và xét điều kiện bảo vệ | SV nộp báo cáo + sản phẩm; GVHD xác nhận đủ điều kiện bảo vệ hay không | Danh sách SV đủ điều kiện bảo vệ |
 | 5 | Thành lập Hội đồng, xếp lịch | Giáo vụ lập Hội đồng theo bộ môn; phân công Chủ tịch, Thư ký, Ủy viên (TBM đề xuất); xếp lịch (thời gian, phòng, thứ tự); thông báo | Hội đồng và lịch bảo vệ |
 | 6 | Chấm điểm độc lập theo tiêu chí | Mỗi thành viên Hội đồng chấm độc lập từng SV theo bộ tiêu chí (thang điểm, trọng số), ghi vào phiếu điểm chi tiết | Phiếu điểm chi tiết |
 | 7 | Tổng kết, xếp loại, công bố | Hệ thống tính điểm trung bình có trọng số, lấy trung bình các thành viên, quy đổi xếp loại; Giáo vụ kiểm tra, công bố, lập thống kê; điểm chuyển Phòng Đào tạo | Kết quả học phần, báo cáo thống kê |
@@ -215,7 +212,7 @@ Các đối tượng chính có vòng đời trạng thái sau; hệ thống ph�
 | Đề tài | Mới tạo → Chờ duyệt → Đã duyệt | Từ chối. Đề tài “Từ chối” được GV chỉnh sửa và gửi lại (→ Chờ duyệt). (đề xuất bổ sung: Đã đóng khi hết chỉ tiêu hoặc kết thúc học kỳ) |
 | Đăng ký | Chờ xác nhận → GV xác nhận | GV từ chối | SV hủy → Đã chốt (sau khi Giáo vụ chốt danh sách) (đề xuất: tên trạng thái cụ thể do nhóm phát triển chuẩn hóa) |
 | Tiến độ tuần | Đã nộp → Đã nhận xét |
-| Hồ sơ bảo vệ | Chưa nộp báo cáo → Đã nộp → Đã kiểm tra trùng lặp → Đủ điều kiện | Không đủ điều kiện → Đã xếp lịch → Đã chấm → Đã công bố |
+| Hồ sơ bảo vệ | Chưa nộp báo cáo → Đã nộp → Đủ điều kiện | Không đủ điều kiện → Đã xếp lịch → Đã chấm → Đã công bố |
 | Hội đồng | Mới lập → Đã phân công → Đã xếp lịch → Đã hoàn thành |
 
 
@@ -267,9 +264,9 @@ Dữ liệu nền do Phòng Đào tạo quản lý toàn trường; từng Khoa 
 | FR-DM-02 | Quản lý danh mục Lớp (thuộc một ngành, có giảng viên chủ nhiệm, sĩ số), Giảng viên (mã, tên, email, SĐT, học vị, bộ môn), Sinh viên (mã, tên, ngày sinh, giới tính, email, SĐT, lớp, GPA tích lũy, trạng thái học tập). | Phòng Đào tạo | Cao |
 | FR-DM-03 | Nhập dữ liệu hàng loạt từ Excel/CSV cho Sinh viên, Giảng viên, Lớp; có bước xem trước, báo lỗi theo từng dòng và không ghi dữ liệu nếu người dùng chưa xác nhận. | Phòng Đào tạo | Cao |
 | FR-DM-04 | Quản lý Học kỳ: tên, năm học, học kỳ thứ, ngày bắt đầu/kết thúc và các mốc: hạn đăng ký, hạn nộp báo cáo, hạn bảo vệ; khoảng thời gian thực hiện đồ án (cho phép nộp báo cáo tuần). | Phòng Đào tạo, BCN Khoa | Cao |
-| FR-DM-05 | Quản lý loại học phần đồ án (Đồ án cơ sở, Đồ án chuyên ngành, tên gọi khác theo khoa) và cấu hình áp dụng cho ngành/khoa. | Phòng Đào tạo | Cao |
+| FR-DM-05 | Quản lý loại học phần đồ án (Đồ án tốt nghiệp, tên gọi khác theo khoa) và cấu hình áp dụng cho ngành/khoa. | Phòng Đào tạo | Cao |
 | FR-DM-06 | Thiết lập chỉ tiêu hướng dẫn tối đa của từng giảng viên trong từng học kỳ. | Giáo vụ Khoa, BCN Khoa | Cao |
-| FR-DM-07 | Cấu hình tham số hệ thống: ngưỡng tỷ lệ trùng lặp cho phép, ngưỡng cảnh báo chậm tiến độ, thang quy đổi điểm – xếp loại, quy tắc làm tròn, dung lượng và định dạng tệp cho phép, thời gian hết phiên. | Phòng Đào tạo, Quản trị HT | Cao |
+| FR-DM-07 | Cấu hình tham số hệ thống: ngưỡng cảnh báo chậm tiến độ, thang quy đổi điểm – xếp loại, quy tắc làm tròn, dung lượng và định dạng tệp cho phép, thời gian hết phiên. | Phòng Đào tạo, Quản trị HT | Cao |
 | FR-DM-08 | Cấu hình theo khoa: mốc thời gian riêng, biểu mẫu/tiêu chí chấm riêng nhưng phải nằm trong khung chung do Phòng Đào tạo ban hành. | BCN Khoa, Giáo vụ | Trung bình |
 | FR-DM-09 | Chuyển học kỳ: đóng học kỳ cũ (khóa mọi thao tác ghi, chuyển sang kho lưu trữ), mở học kỳ mới. | Phòng Đào tạo | Trung bình |
 
@@ -279,11 +276,10 @@ Dữ liệu nền do Phòng Đào tạo quản lý toàn trường; từng Khoa 
 
 | Mã YC | Mô tả yêu cầu | Tác nhân | Ưu tiên |
 | --- | --- | --- | --- |
-| FR-DT-01 | Tạo đề tài mới gồm: tên đề tài, mô tả, yêu cầu, loại đồ án (CS/CN), bộ môn, ngành/chuyên ngành phù hợp, số sinh viên tối đa, học kỳ. Đề tài mới có trạng thái “Mới tạo”. | Giảng viên | Cao |
+| FR-DT-01 | Tạo đề tài mới gồm: tên đề tài, mô tả, yêu cầu, loại đồ án (ĐATN), bộ môn, ngành/chuyên ngành phù hợp, số sinh viên tối đa, học kỳ. Đề tài mới có trạng thái “Mới tạo”. | Giảng viên | Cao |
 | FR-DT-02 | Sửa, xóa đề tài khi chưa được duyệt; đề tài đã duyệt không được xóa, chỉ được điều chỉnh qua quy trình của BCN Khoa (FR-DK-10). | Giảng viên | Cao |
 | FR-DT-03 | Gửi đề tài chờ duyệt: trạng thái chuyển “Chờ duyệt” và TBM nhận thông báo. | Giảng viên | Cao |
 | FR-DT-04 | TBM xem danh sách đề tài chờ duyệt của bộ môn, lọc theo giảng viên/học kỳ/ngành, xem chi tiết. | Trưởng bộ môn | Cao |
-| FR-DT-05 | Hỗ trợ rà soát trùng lặp: khi mở một đề tài chờ duyệt, hệ thống liệt kê các đề tài tương tự (so khớp tên/mô tả với đề tài của các học kỳ trước và các khoa) kèm mức độ giống nhau. | Hệ thống, TBM | Trung bình |
 | FR-DT-06 | Duyệt hoặc từ chối đề tài; từ chối bắt buộc nhập lý do. Hệ thống ghi nhận người duyệt, ngày duyệt và chuyển trạng thái “Đã duyệt”/“Từ chối”. Có thao tác duyệt/từ chối hàng loạt. | Trưởng bộ môn | Cao |
 | FR-DT-07 | Giảng viên nhận thông báo kết quả; đề tài bị từ chối có thể chỉnh sửa và gửi duyệt lại; lưu lịch sử các lần duyệt. | Giảng viên | Cao |
 | FR-DT-08 | Tra cứu đề tài theo bộ môn, giảng viên, học kỳ, ngành, loại đồ án, trạng thái và từ khóa; phân trang, sắp xếp. Phạm vi xem phụ thuộc vai trò (sinh viên chỉ thấy đề tài đã duyệt). | Mọi người dùng | Cao |
@@ -323,19 +319,16 @@ Dữ liệu nền do Phòng Đào tạo quản lý toàn trường; từng Khoa 
 | FR-TD-08 | Đặt lịch hẹn gặp giữa sinh viên và GVHD (đề xuất; báo cáo gốc nhắc “gặp giảng viên theo lịch”). | Sinh viên, Giảng viên | Thấp |
 
 
-## 4.6. Module Báo cáo toàn văn và kiểm tra trùng lặp (BC) – Giai đoạn 4
+## 4.6. Module Báo cáo toàn văn và xét điều kiện bảo vệ (BC) – Giai đoạn 4
 
 
 | Mã YC | Mô tả yêu cầu | Tác nhân | Ưu tiên |
 | --- | --- | --- | --- |
 | FR-BC-01 | Sinh viên nộp báo cáo toàn văn (PDF/DOCX) và sản phẩm (tệp nén hoặc đường dẫn kho mã nguồn), tùy chọn slide bảo vệ; kiểm tra định dạng, dung lượng; chỉ nộp trong hạn. | Sinh viên | Cao |
 | FR-BC-02 | Cho phép nộp lại đến hết hạn; lưu các phiên bản, phiên bản mới nhất là bản chính thức. | Sinh viên | Trung bình |
-| FR-BC-03 | Sau khi nộp, hệ thống trích văn bản và đối chiếu với kho báo cáo đã lưu (các khóa trước, các nhóm cùng kỳ, các khoa) để tính tỷ lệ trùng lặp; lưu tỷ lệ trên đăng ký. | Hệ thống | Cao |
-| FR-BC-04 | Hiển thị cho GVHD kết quả: tỷ lệ trùng lặp tổng, các báo cáo nguồn trùng, đoạn văn bản trùng. | Giảng viên | Cao |
-| FR-BC-05 | GVHD xác nhận “đủ điều kiện bảo vệ” hoặc “không đủ điều kiện” kèm lý do (vi phạm liêm chính học thuật, chưa đạt yêu cầu). Sinh viên chỉ vào danh sách đủ điều kiện khi tỷ lệ trùng lặp không vượt ngưỡng và có xác nhận của GVHD. | Giảng viên, Hệ thống | Cao |
+| FR-BC-05 | GVHD xác nhận “đủ điều kiện bảo vệ” hoặc “không đủ điều kiện” kèm lý do (chưa đạt yêu cầu). Sinh viên chỉ vào danh sách đủ điều kiện khi có xác nhận của GVHD. | Giảng viên, Hệ thống | Cao |
 | FR-BC-06 | Gửi danh sách sinh viên đủ điều kiện bảo vệ cho Giáo vụ; thông báo cho sinh viên không đủ điều kiện kèm lý do. | Hệ thống | Cao |
-| FR-BC-07 | Sau khi hoàn tất học kỳ, báo cáo được đưa vào kho đối chiếu và kho lưu trữ; chỉ người có quyền mới tải được tệp. | Hệ thống | Cao |
-| FR-BC-08 | Cho phép tích hợp API/dịch vụ kiểm tra đạo văn bên ngoài thông qua giao diện nối ghép (adapter) có thể thay thế. | Hệ thống | Thấp |
+| FR-BC-07 | Sau khi hoàn tất học kỳ, báo cáo được đưa vào kho lưu trữ; chỉ người có quyền mới tải được tệp. | Hệ thống | Cao |
 
 
 ## 4.7. Module Quản lý Hội đồng và lịch bảo vệ (HD) – Phân hệ 4.0
@@ -359,8 +352,8 @@ Dữ liệu nền do Phòng Đào tạo quản lý toàn trường; từng Khoa 
 
 | Mã YC | Mô tả yêu cầu | Tác nhân | Ưu tiên |
 | --- | --- | --- | --- |
-| FR-CD-01 | Thiết lập bộ tiêu chí chấm theo loại đồ án (CS/CN): tên/mô tả tiêu chí, thang điểm, trọng số; tổng trọng số mỗi bộ tiêu chí phải bằng 100% mới được kích hoạt. Tiêu chí được khóa khi đã có phiếu điểm. | Giáo vụ Khoa | Cao |
-| FR-CD-02 | Thành viên Hội đồng xem danh sách sinh viên của buổi bảo vệ, hồ sơ (báo cáo, sản phẩm, nhận xét GVHD, tỷ lệ trùng lặp) và tiêu chí chấm. | Hội đồng | Cao |
+| FR-CD-01 | Thiết lập bộ tiêu chí chấm theo loại đồ án (ĐATN): tên/mô tả tiêu chí, thang điểm, trọng số; tổng trọng số mỗi bộ tiêu chí phải bằng 100% mới được kích hoạt. Tiêu chí được khóa khi đã có phiếu điểm. | Giáo vụ Khoa | Cao |
+| FR-CD-02 | Thành viên Hội đồng xem danh sách sinh viên của buổi bảo vệ, hồ sơ (báo cáo, sản phẩm, nhận xét GVHD) và tiêu chí chấm. | Hội đồng | Cao |
 | FR-CD-03 | Thành viên chấm độc lập từng sinh viên theo từng tiêu chí, kèm ghi chú; mỗi thành viên chỉ có một phiếu cho một sinh viên. Không được xem điểm của thành viên khác cho tới khi nộp phiếu/khóa chấm. | Hội đồng | Cao |
 | FR-CD-04 | Kiểm tra dữ liệu nhập: điểm trong thang, đủ mọi tiêu chí mới được nộp phiếu; sau khi nộp phiếu bị khóa. Mở khóa chỉ do BCN Khoa/Giáo vụ thực hiện, bắt buộc ghi lý do và lưu nhật ký. | Hệ thống | Cao |
 | FR-CD-05 | GVHD nhập điểm quá trình (điểm GVHD) cho từng sinh viên. | Giảng viên | Cao |
@@ -377,7 +370,7 @@ Dữ liệu nền do Phòng Đào tạo quản lý toàn trường; từng Khoa 
 | Mã YC | Mô tả yêu cầu | Tác nhân | Ưu tiên |
 | --- | --- | --- | --- |
 | FR-TK-01 | Dashboard thời gian thực theo vai trò: BGĐ/Phòng Đào tạo (toàn trường), BCN/Giáo vụ (khoa), TBM (bộ môn), GV (sinh viên hướng dẫn). | BGĐ, PĐT, BCN, TBM, GV | Cao |
-| FR-TK-02 | Thống kê: số đề tài theo trạng thái; tỷ lệ sinh viên đã đăng ký; tiến độ và số nhóm chậm; tỷ lệ trùng lặp; số sinh viên đủ điều kiện bảo vệ; phổ điểm, tỷ lệ đạt, phân bố xếp loại; khối lượng hướng dẫn của giảng viên; so sánh giữa các khoa/học kỳ. | Hệ thống | Cao |
+| FR-TK-02 | Thống kê: số đề tài theo trạng thái; tỷ lệ sinh viên đã đăng ký; tiến độ và số nhóm chậm; số sinh viên đủ điều kiện bảo vệ; phổ điểm, tỷ lệ đạt, phân bố xếp loại; khối lượng hướng dẫn của giảng viên; so sánh giữa các khoa/học kỳ. | Hệ thống | Cao |
 | FR-TK-03 | Lọc theo học kỳ, năm học, khoa, ngành, bộ môn, loại đồ án; xuất Excel/PDF; biểu đồ trực quan. | Các vai trò quản lý | Cao |
 | FR-TK-04 | Tra cứu kho lưu trữ: đề tài, báo cáo, điểm của các khóa trước theo quyền truy cập. | Giáo vụ, TBM, BCN | Trung bình |
 
@@ -387,7 +380,7 @@ Dữ liệu nền do Phòng Đào tạo quản lý toàn trường; từng Khoa 
 
 | Mã YC | Mô tả yêu cầu | Tác nhân | Ưu tiên |
 | --- | --- | --- | --- |
-| FR-TB-01 | Thông báo trong hệ thống (chuông thông báo, đánh dấu đã đọc) và gửi email cho các sự kiện: đề tài được duyệt/từ chối, đăng ký được xác nhận/từ chối, chốt danh sách, nhắc nộp báo cáo, nhận xét tiến độ, kết quả kiểm tra trùng lặp, lịch bảo vệ/điều chỉnh, công bố điểm. | Hệ thống | Cao |
+| FR-TB-01 | Thông báo trong hệ thống (chuông thông báo, đánh dấu đã đọc) và gửi email cho các sự kiện: đề tài được duyệt/từ chối, đăng ký được xác nhận/từ chối, chốt danh sách, nhắc nộp báo cáo, nhận xét tiến độ, lịch bảo vệ/điều chỉnh, công bố điểm. | Hệ thống | Cao |
 | FR-TB-02 | Giáo vụ/BCN đăng thông báo chung (kế hoạch, hạn chót) đến nhóm đối tượng được chọn (cả khoa, một ngành, một bộ môn…). | Giáo vụ, BCN, PĐT | Trung bình |
 | FR-TB-03 | Người dùng cấu hình loại thông báo nhận qua email. | Mọi người dùng | Thấp |
 
@@ -404,7 +397,6 @@ Các quy tắc dưới đây được rút từ phần “Quy định và điề
 | BR-03 | Số đăng ký không được vượt số sinh viên tối đa của đề tài và chỉ tiêu hướng dẫn của giảng viên trong học kỳ. | Báo cáo gốc |
 | BR-04 | Mỗi sinh viên chỉ được đăng ký một đề tài cho một học phần đồ án trong một học kỳ, và chuyên ngành của sinh viên phải phù hợp với đề tài. | Báo cáo gốc |
 | BR-05 | Báo cáo tuần chỉ được nộp trong thời gian thực hiện của học kỳ tương ứng; mỗi tuần một báo cáo cho một đăng ký. | Báo cáo gốc |
-| BR-06 | Chỉ sinh viên có tỷ lệ trùng lặp không vượt ngưỡng quy định và được GVHD xác nhận mới được xếp lịch bảo vệ. | Báo cáo gốc |
 | BR-07 | Hội đồng có tối thiểu 3 thành viên; một thành viên không được xếp hai buổi bảo vệ trùng thời gian. | Báo cáo gốc |
 | BR-08 | Tổng trọng số các tiêu chí chấm của một loại đồ án bằng 100%; mỗi thành viên chỉ chấm một phiếu cho một sinh viên. | Báo cáo gốc |
 | BR-09 | Điểm thành viên = Σ(điểm tiêu chí × trọng số); điểm Hội đồng = trung bình điểm các thành viên; xếp loại theo quy chế đào tạo. | Báo cáo gốc |
@@ -433,7 +425,6 @@ Ký hiệu: T = tạo, S = sửa/xóa, X = xem, D = duyệt/phê duyệt/xác nh
 | Nộp báo cáo tuần | N | X | X | X | X | – | – | – |
 | Nhận xét tiến độ | X (của mình) | N | X | X | X | – | – | – |
 | Nộp báo cáo toàn văn | N | X | X | X | X | X | – | – |
-| Xem kết quả trùng lặp | X (của mình) | X | X | X | X | X | – | – |
 | Xác nhận đủ điều kiện bảo vệ | – | D | X | X | X | – | – | – |
 | Lập Hội đồng/xếp lịch | X (lịch của mình) | X | Đề xuất | T,S | D | X (lịch mình) | – | – |
 | Thiết lập tiêu chí chấm | – | – | X | Q | D | – | X | – |
@@ -466,7 +457,7 @@ Cơ sở dữ liệu quan hệ gồm 14 bảng đã chuẩn hóa tới 3NF theo 
 | hoc_ky | ma_hoc_ky | ten, nam_hoc, hoc_ky_thu, ngay_bat_dau, ngay_ket_thuc, han_dang_ky, han_nop_bao_cao, han_bao_ve | – |
 | de_tai | ma_de_tai | ten, mo_ta, yeu_cau, loai_de_tai, so_nhom_toi_da, trang_thai, ngay_duyet | gv_de_xuat, gv_duyet, ma_bo_mon, ma_nganh_ap_dung, ma_hoc_ky |
 | hoi_dong | ma_hoi_dong | ngay_bao_ve, gio_bat_dau, gio_ket_thuc, dia_diem, so_luong_toi_da, trang_thai | ma_bo_mon |
-| dang_ky | ma_dang_ky | ngay_dang_ky, ngay_nop_bao_cao, lan_bao_ve, link_bao_cao, ty_le_trung_lap, diem_gvhd, diem_hoi_dong, diem_tong_ket, ghi_chu | ma_sinh_vien, ma_de_tai, ma_hoc_ky, ma_hoi_dong, ma_gvhd |
+| dang_ky | ma_dang_ky | ngay_dang_ky, ngay_nop_bao_cao, lan_bao_ve, link_bao_cao, diem_gvhd, diem_hoi_dong, diem_tong_ket, ghi_chu | ma_sinh_vien, ma_de_tai, ma_hoc_ky, ma_hoi_dong, ma_gvhd |
 | thanh_vien_hoi_dong | (ma_hoi_dong, ma_giang_vien) | vai_tro, xac_nhan_tham_du | ma_hoi_dong, ma_giang_vien |
 | tien_do | ma_tien_do | tuan, noi_dung, nhan_xet, ngay_nhan_xet, trang_thai | ma_dang_ky, gv_nhan_xet |
 | tieu_chi_cham | ma_tieu_chi | mo_ta, trong_so, loai_de_tai | – |
@@ -482,14 +473,13 @@ Mô hình 14 bảng của báo cáo gốc đáp ứng nghiệp vụ lõi nhưng 
 | --- | --- | --- |
 | tai_khoan, chuc_danh_gan | Đăng nhập, mật khẩu băm, trạng thái khóa, role hệ thống (SV/GV/NV quản lý/Quản trị); chức danh (TBM, BCN, Giáo vụ, Phòng ĐT, BGĐ) gắn đơn vị và thời gian hiệu lực | FR-AUT-01..06 |
 | tep_dinh_kem / phien_ban_bao_cao | Lưu siêu dữ liệu tệp (tên, dung lượng, loại, băm, đường dẫn), nhiều phiên bản báo cáo; thay cho một cột link_bao_cao duy nhất | FR-TD-01, FR-BC-01..02 |
-| ket_qua_trung_lap | Chi tiết đối chiếu: báo cáo nguồn, tỷ lệ, đoạn trùng | FR-BC-03..04 |
 | lich_su_trang_thai | Lịch sử chuyển trạng thái đề tài/đăng ký/phiếu điểm kèm lý do | FR-DT-07, FR-DK-10 |
 | yeu_cau_thay_doi | Đề nghị đổi đề tài/GVHD/gia hạn và quyết định của BCN | FR-DK-10 |
 | khieu_nai_diem | Khiếu nại điểm và kết quả xử lý | FR-CD-09 |
 | thong_bao | Thông báo trong hệ thống và trạng thái đã đọc/đã gửi email | FR-TB-01..03 |
 | nhat_ky_he_thong | Audit log thao tác | FR-AUT-09 |
 | cau_hinh_he_thong, cau_hinh_khoa | Tham số: ngưỡng, công thức, thang quy đổi, mốc thời gian theo khoa | FR-DM-07..08 |
-| hoc_phan_do_an (hoặc cột loại đồ án) | Phân biệt Đồ án cơ sở/chuyên ngành; ràng buộc “một đề tài/học phần/học kỳ” | BR-04 |
+| hoc_phan_do_an (hoặc cột loại đồ án) | Quản lý Đồ án tốt nghiệp; ràng buộc “một đề tài/học phần/học kỳ” | BR-04 |
 | bien_ban_hoi_dong | Biên bản buổi bảo vệ | FR-HD-08 |
 | bo_tieu_chi | Bộ tiêu chí theo loại đồ án/năm học (đảm bảo tổng 100%) | FR-CD-01 |
 
@@ -611,7 +601,7 @@ Học kỳ và các mốc thời gian của kế hoạch đồ án.
 | ten_de_tai | varchar(300) |  | Không | Tên đề tài |
 | mo_ta | text |  | Có | Mô tả |
 | yeu_cau | text |  | Có | Yêu cầu đối với sinh viên |
-| loai_de_tai | varchar(20) |  | Không | CO_SO (Đồ án cơ sở) hoặc CHUYEN_NGANH |
+| loai_de_tai | varchar(20) |  | Không | CO_SO / CHUYEN_NGANH (mã nội bộ hiện hành; giao diện hiển thị Đồ án tốt nghiệp) |
 | ma_gv_de_xuat | varchar(20) | FK → giang_vien | Không | Giảng viên đề xuất |
 | ma_bo_mon | varchar(10) | FK → bo_mon | Không | Bộ môn thẩm định |
 | ma_nganh_ap_dung | varchar(10) | FK → nganh | Không | Ngành/chuyên ngành phù hợp |
@@ -656,14 +646,13 @@ Hội đồng chấm bảo vệ (một buổi bảo vệ).
 | ngay_nop_bao_cao | timestamptz |  | Có | Thời điểm nộp báo cáo toàn văn |
 | lan_bao_ve | smallint |  | Không | Lần bảo vệ (mặc định 1) |
 | link_bao_cao | varchar(500) |  | Có | Đường dẫn báo cáo; chi tiết tệp lưu ở tep_dinh_kem |
-| ty_le_trung_lap | numeric(5,2) |  | Có | Tỷ lệ trùng lặp %, 0–100 |
 | diem_gvhd | numeric(4,2) |  | Có | Điểm GVHD (quá trình) |
 | diem_hoi_dong | numeric(4,2) |  | Có | Điểm Hội đồng (trung bình các thành viên) |
 | diem_tong_ket | numeric(4,2) |  | Có | Điểm tổng kết (tính bởi hệ thống) |
 | ghi_chu | text |  | Có | Ghi chú |
 | loai_do_an (+) | varchar(20) | UQ (ma_sinh_vien, ma_hoc_ky, loai_do_an) | Không | CO_SO / CHUYEN_NGANH; bảo đảm mỗi sinh viên một đề tài/học phần/học kỳ (BR-04); sao chép từ de_tai |
 | trang_thai (+) | varchar(20) |  | Không | CHO_XAC_NHAN, GV_XAC_NHAN, GV_TU_CHOI, DA_HUY, DA_CHOT |
-| du_dieu_kien_bao_ve (+) | boolean |  | Có | NULL = chưa xét; true/false = GVHD xác nhận (BR-06) |
+| du_dieu_kien_bao_ve (+) | boolean |  | Có | NULL = chưa xét; true/false = GVHD xác nhận |
 | trang_thai_ho_so (+) | varchar(25) |  | Không | CHUA_NOP, DA_NOP, DA_KIEM_TRA, DA_XEP_LICH, DA_CHAM, DA_CONG_BO |
 
 
@@ -812,21 +801,6 @@ Siêu dữ liệu tệp tải lên (tệp lưu ngoài CSDL).
 | la_ban_chinh | boolean |  | Không | Phiên bản chính thức mới nhất |
 | ma_nguoi_tai | integer | FK → tai_khoan | Không | Người tải lên |
 | ngay_tai | timestamptz |  | Không | Thời điểm tải lên |
-
-
-### 7.4.5. Bảng ket_qua_trung_lap
-
-Chi tiết đối chiếu trùng lặp của một báo cáo với từng báo cáo nguồn.
-
-
-| Tên cột | Kiểu dữ liệu | Khóa | Null | Mô tả / ràng buộc |
-| --- | --- | --- | --- | --- |
-| ma_ket_qua | integer identity | PK | Không | Mã kết quả |
-| ma_dang_ky | integer | FK → dang_ky | Không | Đăng ký được kiểm tra |
-| ma_dang_ky_nguon | integer | FK → dang_ky | Không | Đăng ký có báo cáo nguồn trùng |
-| ty_le | numeric(5,2) |  | Không | Tỷ lệ trùng với nguồn này, % |
-| doan_trung | jsonb |  | Có | Danh sách đoạn văn trùng (vị trí, nội dung) |
-| ngay_kiem_tra | timestamptz |  | Không | Thời điểm kiểm tra |
 
 
 ### 7.4.6. Bảng lich_su_trang_thai
@@ -999,7 +973,7 @@ Thao tác không thể hoàn tác (chốt danh sách, công bố điểm, nộp 
 | UI-41 | Nhận xét tiến độ | GVHD | Danh sách SV, báo cáo từng tuần, nhận xét, mức hoàn thành |
 | UI-42 | Theo dõi tiến độ tổng hợp | TBM, Giáo vụ, BCN | Bảng/biểu đồ, cảnh báo nhóm chậm |
 | UI-50 | Nộp báo cáo toàn văn | SV | Tải lên báo cáo, sản phẩm, phiên bản, trạng thái kiểm tra |
-| UI-51 | Kết quả trùng lặp & xác nhận điều kiện bảo vệ | GVHD | Tỷ lệ, đoạn trùng, nguồn, xác nhận |
+| UI-51 | Xác nhận điều kiện bảo vệ | GVHD | Hồ sơ toàn văn, nhận xét, xác nhận |
 | UI-60 | Quản lý Hội đồng | Giáo vụ, BCN, TBM | Tạo Hội đồng, phân công thành viên, xếp lịch (dạng bảng/lịch), kiểm tra xung đột |
 | UI-61 | Lịch bảo vệ của tôi | SV, GV | Thời gian, phòng, thứ tự, xác nhận tham dự |
 | UI-70 | Thiết lập tiêu chí chấm | Giáo vụ | Danh sách tiêu chí, thang điểm, trọng số, bộ đếm tổng 100% |
@@ -1018,7 +992,6 @@ Nhập/xuất tệp: Excel/CSV (danh mục, danh sách, bảng điểm), PDF/Wor
 
 Cổng đào tạo / SSO (mở rộng): đồng bộ danh sách sinh viên, giảng viên, đẩy điểm cuối cùng.
 
-Dịch vụ kiểm tra đạo văn (mở rộng): qua giao diện nối ghép có thể thay thế.
 
 
 # 9. YÊU CẦU PHI CHỨC NĂNG
@@ -1030,7 +1003,7 @@ Các con số dưới đây là đề xuất khởi điểm dựa trên quy mô 
 | --- | --- | --- |
 | NFR-PF-01 | Hiệu năng | Trang thông thường tải trong ≤ 3 giây ở phân vị 95 với 500 người dùng đồng thời; các thao tác ghi (đăng ký, nộp báo cáo tuần) phản hồi ≤ 2 giây. |
 | NFR-PF-02 | Hiệu năng – đỉnh tải | Hệ thống phải chịu được đợt đăng ký đề tài mở cùng lúc (tới ~1.000 sinh viên trong vài phút) mà không sai chỉ tiêu (xem FR-DK-04). |
-| NFR-PF-03 | Hiệu năng – tệp | Tải lên tệp tới 50 MB (cấu hình); kiểm tra trùng lặp một báo cáo hoàn tất trong ≤ 5 phút và chạy bất đồng bộ, không chặn giao diện. |
+| NFR-PF-03 | Hiệu năng – tệp | Tải lên tệp tới 50 MB (cấu hình). |
 | NFR-AV-01 | Sẵn sàng | Khả dụng ≥ 99% trong giờ hành chính và ≥ 99,5% trong các tuần cao điểm (đăng ký, nộp báo cáo, bảo vệ); thời gian bảo trì thông báo trước. |
 | NFR-AV-02 | Sao lưu – phục hồi | Sao lưu hằng ngày; mục tiêu điểm phục hồi (RPO) ≤ 24 giờ, thời gian phục hồi (RTO) ≤ 4 giờ. |
 | NFR-SE-01 | Bảo mật – truyền tải | Toàn bộ truy cập qua HTTPS (TLS 1.2 trở lên). |
@@ -1043,7 +1016,7 @@ Các con số dưới đây là đề xuất khởi điểm dựa trên quy mô 
 | NFR-US-02 | Truy cập được | Đáp ứng WCAG 2.1 AA ở mức hợp lý: điều hướng bằng bàn phím, nhãn biểu mẫu, tương phản. |
 | NFR-CP-01 | Tương thích | Chạy trên các trình duyệt hiện đại (Chrome, Edge, Firefox, Safari) và thiết bị di động; không cần cài thêm phần mềm. |
 | NFR-MA-01 | Bảo trì | Mã nguồn có kiểm thử tự động cho các quy tắc nghiệp vụ lõi (BR-01..BR-09); tách biệt cấu hình khỏi mã; có tài liệu API. |
-| NFR-MA-02 | Mở rộng | Thiết kế mô-đun, thêm khoa/ngành/loại đồ án mới không phải sửa mã; kiến trúc cho phép thay thành phần kiểm tra đạo văn, thêm SSO. |
+| NFR-MA-02 | Mở rộng | Thiết kế mô-đun, thêm khoa/ngành/loại đồ án mới không phải sửa mã; kiến trúc cho phép thêm SSO. |
 | NFR-CO-01 | Tính nhất quán dữ liệu | Các thao tác nhiều bước (đăng ký, chốt danh sách, tính điểm, công bố) thực hiện theo giao dịch ACID. |
 | NFR-LO-01 | Địa phương hóa | Giao diện và thông báo tiếng Việt; định dạng ngày dd/MM/yyyy; điểm theo thang và quy tắc làm tròn của Trường; múi giờ UTC+7. |
 | NFR-AU-01 | Kiểm toán | Nhật ký hoạt động lưu tối thiểu ít nhất một năm học và không cho sửa/xóa qua giao diện. |
@@ -1093,17 +1066,17 @@ Mục này mô tả chi tiết các ca sử dụng cốt lõi; các ca còn lạ
 | Yêu cầu liên quan | FR-TD-01..06, BR-05 |
 
 
-### UC-04 – Kiểm tra trùng lặp và xác nhận đủ điều kiện bảo vệ
+### UC-04 – Xác nhận đủ điều kiện bảo vệ
 
 
 | Mục | Nội dung |
 | --- | --- |
 | Tác nhân | Sinh viên, Hệ thống, Giảng viên hướng dẫn, Giáo vụ |
 | Tiền điều kiện | Sinh viên đã nộp báo cáo toàn văn trong hạn |
-| Luồng chính | 1. Hệ thống trích văn bản, đối chiếu với kho và tính tỷ lệ trùng lặp.<br>2. GVHD xem tỷ lệ, nguồn và đoạn trùng.<br>3. GVHD xác nhận “đủ điều kiện bảo vệ”.<br>4. Nếu tỷ lệ ≤ ngưỡng, sinh viên được đưa vào danh sách đủ điều kiện chuyển Giáo vụ. |
-| Luồng thay thế | 3a. GVHD chọn “không đủ điều kiện” kèm lý do (vi phạm liêm chính, chưa đạt yêu cầu) → sinh viên được thông báo. 4a. Tỷ lệ > ngưỡng → không vào danh sách dù có xác nhận; GVHD/BCN xử lý theo quy chế. |
+| Luồng chính | 1. GVHD xem báo cáo toàn văn và sản phẩm.<br>2. GVHD đánh giá và xác nhận “đủ điều kiện bảo vệ”.<br>3. Sinh viên được đưa vào danh sách đủ điều kiện chuyển Giáo vụ. |
+| Luồng thay thế | 2a. GVHD chọn “không đủ điều kiện” kèm lý do chưa đạt yêu cầu → sinh viên được thông báo. |
 | Hậu điều kiện | Trạng thái hồ sơ bảo vệ được cập nhật |
-| Yêu cầu liên quan | FR-BC-01..06, BR-06 |
+| Yêu cầu liên quan | FR-BC-01..02, FR-BC-05..06 |
 
 
 ### UC-05 – Thành lập Hội đồng và xếp lịch bảo vệ
@@ -1167,7 +1140,7 @@ Bảng đối chiếu từng chức năng trong sơ đồ phân cấp chức nă
 | 4.3 | Xếp lịch bảo vệ | FR-HD-03, 04 |
 | 4.4 | Thông báo, điều chỉnh lịch | FR-HD-05, FR-TB-01 |
 | 5.1 | Tiếp nhận báo cáo toàn văn | FR-BC-01, 02 |
-| 5.2 | Kiểm tra trùng lặp | FR-BC-03..07 |
+| 5.2 | Xét điều kiện bảo vệ | FR-BC-05..07 |
 | 5.3 | Chấm điểm theo tiêu chí | FR-CD-01..05 |
 | 5.4 | Tổng kết và xếp loại | FR-CD-06, 07, 10 |
 | 5.5 | Công bố kết quả và thống kê | FR-CD-08, 09, FR-TK-01..04 |
@@ -1199,7 +1172,6 @@ Ví dụ minh họa (số liệu giả định): tiêu chí Nội dung 50%, Trì
 | --- | --- | --- |
 | 1 | Đồ án làm theo cá nhân hay nhóm? Báo cáo gốc vừa có “số nhóm tối đa” ở đề tài, vừa mô hình mỗi đăng ký gắn một sinh viên. | Tạm hiểu: đồ án cá nhân, một đề tài nhận nhiều sinh viên đến mức chỉ tiêu; nếu làm nhóm cần thêm thực thể Nhóm và điểm cá nhân trong nhóm. |
 | 2 | Công thức điểm tổng kết (tỷ lệ điểm GVHD/điểm Hội đồng), thang quy đổi và xếp loại, quy tắc làm tròn. | Cần quy chế; hệ thống cấu hình được (FR-CD-06). |
-| 3 | Ngưỡng tỷ lệ trùng lặp cho phép và phạm vi đối chiếu (chỉ nội bộ hay có nguồn Internet). | Giai đoạn 1: đối chiếu nội bộ; ngưỡng cấu hình. |
 | 4 | Người duyệt đề tài là Trưởng bộ môn (theo mô tả nghiệp vụ) nhưng ERD ghi “giảng viên duyệt”. Phê duyệt cuối cùng thuộc TBM hay BCN Khoa? | Luồng BR-04 được áp dụng: TBM thẩm định cấp 1; BCN Khoa phê duyệt ban hành cấp 2 và xử lý ngoại lệ. Giáo vụ điều phối, không duyệt nội dung đề tài. |
 | 5 | Ai là người phân công GVHD: sinh viên tự chọn GV qua đề tài (đang mô hình hóa) hay BCN gán sau khi cân đối? | Tạm hiểu: GVHD là giảng viên đề xuất đề tài; BCN ra quyết định chính thức sau khi chốt. |
 | 6 | Sinh viên có được tự đề xuất đề tài không (FR-DT-10)? | Ưu tiên thấp. |
@@ -1213,7 +1185,6 @@ Ví dụ minh họa (số liệu giả định): tiêu chí Nội dung 50%, Trì
 
 Tích hợp hệ sinh thái nhà trường: đăng nhập một lần (SSO), đồng bộ dữ liệu sinh viên/giảng viên và điểm với cổng đào tạo.
 
-Phát hiện đạo văn tự động qua dịch vụ bên ngoài, nguồn Internet.
 
 Thuật toán tự động phân công giảng viên phản biện và xếp lịch Hội đồng tối ưu.
 

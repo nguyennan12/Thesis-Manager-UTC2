@@ -63,6 +63,8 @@ export const topicService = {
         supervisorName: t.proposerLecturer?.fullName || t.supervisorName || 'Giảng viên đề xuất',
         supervisorEmail: t.proposerLecturer?.email || t.supervisorEmail,
         supervisorDegree: t.proposerLecturer?.degree || t.supervisorDegree,
+        reviewerId: t.reviewerLecturerId,
+        reviewerName: t.reviewerLecturer?.fullName || t.reviewerName,
         createdAt: t.createdAt,
       };
     } catch {
@@ -73,6 +75,14 @@ export const topicService = {
   createTopic: async (input: CreateTopicInput): Promise<TopicItem> => {
     const res = await apiClient.post<{ data: TopicItem }>('/topics', input);
     return res.data?.data || (res.data as unknown as TopicItem);
+  },
+
+  updateTopic: async (id: string, input: CreateTopicInput): Promise<void> => {
+    await apiClient.put(`/topics/${id}`, input);
+  },
+
+  submitTopic: async (id: string): Promise<void> => {
+    await apiClient.patch(`/topics/${id}/submit`);
   },
 
   reviewTopic: async (id: string, input: ReviewTopicInput): Promise<void> => {

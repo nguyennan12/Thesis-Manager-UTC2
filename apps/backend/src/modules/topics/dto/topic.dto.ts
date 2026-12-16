@@ -35,6 +35,11 @@ export class CreateTopicDto {
   @IsString({ message: 'Mục tiêu đề tài phải là chuỗi ký tự.' })
   objectives?: string;
 
+  @ApiPropertyOptional({ description: 'Sản phẩm hoặc kết quả dự kiến bàn giao' })
+  @IsOptional()
+  @IsString({ message: 'Kết quả dự kiến phải là chuỗi ký tự.' })
+  expectedResults?: string;
+
   @ApiPropertyOptional({ description: 'Yêu cầu kiến thức, công nghệ đối với sinh viên' })
   @IsOptional()
   @IsString({ message: 'Yêu cầu đề tài phải là chuỗi ký tự.' })
@@ -80,6 +85,11 @@ export class UpdateTopicDto {
   @IsOptional()
   @IsString({ message: 'Mục tiêu đề tài phải là chuỗi ký tự.' })
   objectives?: string;
+
+  @ApiPropertyOptional({ description: 'Sản phẩm hoặc kết quả dự kiến bàn giao' })
+  @IsOptional()
+  @IsString({ message: 'Kết quả dự kiến phải là chuỗi ký tự.' })
+  expectedResults?: string;
 
   @ApiPropertyOptional({ description: 'Yêu cầu đối với sinh viên' })
   @IsOptional()

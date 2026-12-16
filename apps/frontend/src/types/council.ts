@@ -1,8 +1,9 @@
 export interface CouncilMember {
   id: string;
+  lecturerId?: string;
   lecturerName: string;
   lecturerCode: string;
-  role: 'PRESIDENT' | 'SECRETARY' | 'MEMBER' | 'REVIEWER';
+  role: 'PRESIDENT' | 'CHAIRMAN' | 'SECRETARY' | 'MEMBER' | 'REVIEWER';
   departmentName?: string;
 }
 
@@ -17,11 +18,16 @@ export interface CouncilStudent {
   reviewerGrade?: number;
   councilGrade?: number;
   finalGrade?: number;
+  scoredMemberCount?: number;
+  totalMemberCount?: number;
+  scoredLecturerIds?: string[];
+  gradesPublishedAt?: string;
   status?: string;
 }
 
 export interface CouncilItem {
   id: string;
+  semesterId?: string;
   code: string;
   name: string;
   defenseDate: string;
@@ -39,7 +45,6 @@ export interface ReviewAssignmentItem {
   studentName: string;
   studentCode: string;
   supervisorName: string;
-  plagiarismRate?: number;
   score?: number;
   comment?: string;
   submittedAt?: string;

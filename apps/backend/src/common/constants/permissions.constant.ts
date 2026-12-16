@@ -51,10 +51,8 @@ export const PERMISSIONS = {
   PROGRESS_READ_REPORTS: 'progress:read_reports',
   PROGRESS_VIEW_WARNINGS: 'progress:view_warnings',
 
-  // 6. Giai đoạn 4 – Báo cáo Toàn văn & Đạo văn (thesis_reports)
+  // 6. Giai đoạn 4 – Báo cáo Toàn văn (thesis_reports)
   THESIS_REPORTS_UPLOAD: 'thesis_reports:upload',
-  THESIS_REPORTS_CHECK_PLAGIARISM: 'thesis_reports:check_plagiarism',
-  THESIS_REPORTS_VIEW_PLAGIARISM: 'thesis_reports:view_plagiarism',
   THESIS_REPORTS_QUALIFY_DEFENSE: 'thesis_reports:qualify_defense',
 
   // 7. Phân hệ 4.0 – Hội đồng & Lịch Bảo vệ (councils)
@@ -145,7 +143,7 @@ export const PERMISSIONS_METADATA: PermissionDefinition[] = [
     code: PERMISSIONS.SETTINGS_MANAGE,
     name: 'Cấu hình hệ thống',
     module: 'system-settings',
-    description: 'Cấu hình tham số động (ngưỡng đạo văn, công thức điểm).',
+    description: 'Cấu hình tham số động (công thức điểm).',
   },
 
   // 2. Danh mục học thuật
@@ -209,7 +207,7 @@ export const PERMISSIONS_METADATA: PermissionDefinition[] = [
     code: PERMISSIONS.TOPICS_REVIEW_DEPARTMENT,
     name: 'Trưởng bộ môn thẩm định đề tài',
     module: 'topics',
-    description: 'Thẩm định tính khả thi, trùng lặp và duyệt cấp 1 (BR-04).',
+    description: 'Thẩm định tính khả thi và duyệt cấp 1 (BR-04).',
   },
   {
     code: PERMISSIONS.TOPICS_APPROVE_DEAN,
@@ -294,7 +292,7 @@ export const PERMISSIONS_METADATA: PermissionDefinition[] = [
     description: 'Danh sách sinh viên bị cảnh báo chậm nộp báo cáo (BR-05).',
   },
 
-  // 6. Giai đoạn 4 – Báo cáo Toàn văn & Đạo văn
+  // 6. Giai đoạn 4 – Báo cáo Toàn văn
   {
     code: PERMISSIONS.THESIS_REPORTS_UPLOAD,
     name: 'Nộp báo cáo toàn văn',
@@ -302,22 +300,10 @@ export const PERMISSIONS_METADATA: PermissionDefinition[] = [
     description: 'Sinh viên nộp file tài liệu toàn văn đồ án tốt nghiệp.',
   },
   {
-    code: PERMISSIONS.THESIS_REPORTS_CHECK_PLAGIARISM,
-    name: 'Quét kiểm tra trùng lặp',
-    module: 'thesis-reports',
-    description: 'Thực thi kiểm tra tỷ lệ trùng lặp văn bản (BR-06).',
-  },
-  {
-    code: PERMISSIONS.THESIS_REPORTS_VIEW_PLAGIARISM,
-    name: 'Xem kết quả trùng lặp',
-    module: 'thesis-reports',
-    description: 'Xem % và chi tiết các đoạn văn bản trùng lặp (BR-06).',
-  },
-  {
     code: PERMISSIONS.THESIS_REPORTS_QUALIFY_DEFENSE,
     name: 'Xác nhận đủ điều kiện bảo vệ',
     module: 'thesis-reports',
-    description: 'GVHD đánh giá và xác nhận đủ/không đủ điều kiện bảo vệ (BR-06).',
+    description: 'GVHD đánh giá và xác nhận đủ/không đủ điều kiện bảo vệ.',
   },
 
   // 7. Phân hệ 4.0 – Hội đồng & Lịch Bảo vệ
@@ -446,8 +432,6 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionCode[]> = {
     PERMISSIONS.PROGRESS_UPDATE_REPORT,
     PERMISSIONS.PROGRESS_READ_REPORTS,
     PERMISSIONS.THESIS_REPORTS_UPLOAD,
-    PERMISSIONS.THESIS_REPORTS_CHECK_PLAGIARISM,
-    PERMISSIONS.THESIS_REPORTS_VIEW_PLAGIARISM,
     PERMISSIONS.COUNCILS_READ,
     PERMISSIONS.COMPLAINTS_CREATE,
   ],
@@ -469,8 +453,6 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionCode[]> = {
     PERMISSIONS.PROGRESS_REVIEW,
     PERMISSIONS.PROGRESS_READ_REPORTS,
     PERMISSIONS.PROGRESS_VIEW_WARNINGS,
-    PERMISSIONS.THESIS_REPORTS_CHECK_PLAGIARISM,
-    PERMISSIONS.THESIS_REPORTS_VIEW_PLAGIARISM,
     PERMISSIONS.THESIS_REPORTS_QUALIFY_DEFENSE,
     PERMISSIONS.COUNCILS_READ,
     PERMISSIONS.COUNCILS_PROPOSE_MEMBERS, // Khi có position HEAD_OF_DEPARTMENT
@@ -502,8 +484,6 @@ export const ROLE_DEFAULT_PERMISSIONS: Record<string, PermissionCode[]> = {
     PERMISSIONS.REGISTRATIONS_APPROVE_CHANGE, // Phạm vi vị trí được kiểm tra ở service
     PERMISSIONS.PROGRESS_READ_REPORTS,
     PERMISSIONS.PROGRESS_VIEW_WARNINGS,
-    PERMISSIONS.THESIS_REPORTS_CHECK_PLAGIARISM,
-    PERMISSIONS.THESIS_REPORTS_VIEW_PLAGIARISM,
     PERMISSIONS.COUNCILS_READ,
     PERMISSIONS.COUNCILS_MANAGE_SCHEDULE,
     PERMISSIONS.COUNCILS_ASSIGN_STUDENTS,

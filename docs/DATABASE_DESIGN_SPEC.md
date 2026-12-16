@@ -4,7 +4,7 @@
 > **Cơ sở dữ liệu:** PostgreSQL 16+  
 > **ORM:** Prisma Client / TypeORM  
 > **Quy ước đặt tên:** Tiếng Anh (English) – Bảng: Số nhiều snake_case (e.g. `topics`, `registrations`), Cột: snake_case (e.g. `advisor_score`, `is_locked`).  
-> **Tổng số bảng:** 28 Bảng (15 Bảng Nghiệp vụ cốt lõi + 4 Bảng Dynamic RBAC + 9 Bảng Mở rộng Web Application).
+> **Tổng số bảng:** 27 Bảng (15 Bảng Nghiệp vụ cốt lõi + 4 Bảng Dynamic RBAC + 8 Bảng Mở rộng Web Application).
 
 ---
 
@@ -36,7 +36,6 @@ erDiagram
     COUNCILS ||--o{ REGISTRATIONS : evaluates
     REGISTRATIONS ||--o{ PROGRESS_REPORTS : tracks
     REGISTRATIONS ||--o{ DETAILED_SCORES : scored_in
-    REGISTRATIONS ||--o{ PLAGIARISM_RESULTS : analyzed_in
     REGISTRATIONS ||--o{ CHANGE_REQUESTS : submits
     REGISTRATIONS ||--o{ GRADE_APPEALS : appeals
     RUBRIC_SETS ||--|{ EVALUATION_CRITERIA : defines
@@ -83,18 +82,17 @@ erDiagram
 | 18 | `role_permissions` | Bảng trung gian gán quyền chi tiết vào từng vai trò | `(role_id, permission_id)` |
 | 19 | `account_roles` | Bảng trung gian gán vai trò kèm theo Scope (Khoa/Bộ môn) cho Account | `id` (UUID) |
 
-### 9 Bảng Mở rộng Web Application (Extension Tables)
+### 8 Bảng Mở rộng Web Application (Extension Tables)
 | STT | Tên Bảng Tiếng Anh | Tên Bảng Gốc (SRS) | Ý Nghĩa Kỹ Thuật | Khóa Chính |
 | :---: | :--- | :--- | :--- | :---: |
 | 20 | `accounts` | `tai_khoan` | Tài khoản xác thực (Username, Password Hash, Tokens) | `id` (UUID) |
 | 21 | `attachments` | `tep_dinh_kem` | Quản lý metadata file PDF/Word lưu trên MinIO/S3 | `id` (UUID) |
-| 22 | `plagiarism_results` | `ket_qua_trung_lap` | Tỷ lệ % trùng lặp & chi tiết đoạn trùng khớp | `id` (UUID) |
-| 23 | `status_histories` | `lich_su_trang_thai` | Ghi vết mọi lần chuyển trạng thái hồ sơ/đề tài | `id` (UUID) |
-| 24 | `change_requests` | `yeu_cau_thay_doi` | Đơn xin đổi đề tài / đổi GVHD / gia hạn muộn | `id` (UUID) |
-| 25 | `grade_appeals` | `khieu_nai_diem` | Tiếp nhận và xử lý đơn phúc khảo điểm | `id` (UUID) |
-| 26 | `notifications` | `thong_bao` | Thông báo In-app & trạng thái gửi Email SMTP | `id` (UUID) |
-| 27 | `audit_logs` | `nhat_ky_he_thong` | Nhật ký kỹ thuật ghi vết toàn bộ request CUD | `id` (UUID) |
-| 28 | `system_settings` | `cau_hinh_he_thong` | Tham số động: Ngưỡng trùng lặp, hệ số tính điểm | `id` (UUID) |
+| 22 | `status_histories` | `lich_su_trang_thai` | Ghi vết mọi lần chuyển trạng thái hồ sơ/đề tài | `id` (UUID) |
+| 23 | `change_requests` | `yeu_cau_thay_doi` | Đơn xin đổi đề tài / đổi GVHD / gia hạn muộn | `id` (UUID) |
+| 24 | `grade_appeals` | `khieu_nai_diem` | Tiếp nhận và xử lý đơn phúc khảo điểm | `id` (UUID) |
+| 25 | `notifications` | `thong_bao` | Thông báo In-app & trạng thái gửi Email SMTP | `id` (UUID) |
+| 26 | `audit_logs` | `nhat_ky_he_thong` | Nhật ký kỹ thuật ghi vết toàn bộ request CUD | `id` (UUID) |
+| 27 | `system_settings` | `cau_hinh_he_thong` | Tham số động: Hệ số tính điểm | `id` (UUID) |
 
 ---
 
@@ -108,7 +106,6 @@ erDiagram
    * `UNIQUE(code)` trong `roles` và `permissions`.
 2. **Ràng buộc Miền giá trị (Check Constraints):**
    * Điểm số: `CHECK (score BETWEEN 0.00 AND 10.00)`
-   * Tỷ lệ trùng lặp: `CHECK (similarity_percentage BETWEEN 0.00 AND 100.00)`
    * Trọng số tiêu chí: `CHECK (weight > 0.00 AND weight <= 100.00)`
    * Giờ bảo vệ: `CHECK (end_time > start_time)`
    * Ngày học kỳ: `CHECK (end_date >= start_date)`

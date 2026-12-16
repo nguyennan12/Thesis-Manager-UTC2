@@ -3,7 +3,7 @@
 > **Dự án:** Hệ thống Quản lý Đồ án Tốt nghiệp – Phân hiệu Trường Đại học GTVT tại TP.HCM  
 > **Chiến lược Triển khai:** **BACKEND-FIRST** (Xây dựng, hoàn thiện và kiểm thử toàn bộ 14 Modules Backend trước $\rightarrow$ Phát triển Frontend Next.js sau $\rightarrow$ Tích hợp E2E & Triển khai).  
 > **Kiến trúc:** Monorepo (Next.js 15 App Router + NestJS 11 + PostgreSQL 16 + Prisma 7 Multi-file ORM + Redis + MinIO + Docker)  
-> **Quy mô:** 14 Modules Backend, 87 RESTful Endpoints, 28 Bảng CSDL, 4 Role kỹ thuật (`ADMIN`, `STUDENT`, `LECTURER`, `STAFF`), 45 Permissions, 13 Business Rules (BR-01 $\rightarrow$ BR-13).
+> **Quy mô:** 14 Modules Backend, 85 RESTful Endpoints, 27 Bảng CSDL, 4 Role kỹ thuật (`ADMIN`, `STUDENT`, `LECTURER`, `STAFF`), 45 Permissions, 13 Business Rules (BR-01 $\rightarrow$ BR-13).
 
 ---
 
@@ -16,7 +16,7 @@
      - [Sprint 1: Database Seeding & Module 1 (Auth & Dynamic RBAC)](#sprint-1-database-seeding--module-1-auth--dynamic-rbac)
      - [Sprint 2: Module 2 (Master Data) & Module 3 (Semesters, Defense Terms & Rubrics)](#sprint-2-module-2-master-data--module-3-semesters-defense-terms--rubrics)
      - [Sprint 3: Module 4 (Advisor Allocation) & Module 5 (Topic Management)](#sprint-3-module-4-advisor-allocation--module-5-topic-management)
-     - [Sprint 4: Module 6 (Progress & Weekly Reports) & Module 7 (Final Submission & Plagiarism)](#sprint-4-module-6-progress--weekly-reports--module-7-final-submission--plagiarism)
+     - [Sprint 4: Module 6 (Progress & Weekly Reports) & Module 7 (Final Submission & Defense Qualification)](#sprint-4-module-6-progress--weekly-reports--module-7-final-submission--defense-qualification)
      - [Sprint 5: Module 8 (Reviewer), Module 9 (Councils) & Module 10 (Evaluation & Rubrics)](#sprint-5-module-8-reviewer-module-9-councils--module-10-evaluation--rubrics)
      - [Sprint 6: Module 11 (Appeals), Module 12 (Archive), Module 13 (Statistics) & Module 14 (Audit)](#sprint-6-module-11-appeals-module-12-archive-module-13-statistics--module-14-audit)
      - [Sprint 7: Backend Unit/Integration Testing, Load Test & Security Audit](#sprint-7-backend-unitintegration-testing-load-test--security-audit)
@@ -58,7 +58,7 @@ timeline
 | **M1: Backend Foundation & Auth** |    Sprint 1    | Seed 4 Roles, 45 Perms; Token Rotation (15m/7d); 3 Guards bảo vệ                            | Hoàn Thành  |
 | **M2: Master Data & Terms**       |    Sprint 2    | API CRUD Khoa/Bộ môn/Lớp/SV/GV; Quản lý Học kỳ & Đợt đồ án; Mẫu Rubrics                     | 📋 Kế hoạch |
 | **M3: Matching & Topics Engine**  |    Sprint 3    | Quota GVHD (BR-03); Đăng ký nguyện vọng (BR-02); Đề tài & Thẩm định 2 cấp (BR-05)           | 📋 Kế hoạch |
-| **M4: Tracking & Pre-defense**    |    Sprint 4    | Nộp báo cáo tuần; MinIO đính kèm; Báo cáo toàn văn; Check đạo văn $\le 25\%$ (BR-06)        | 📋 Kế hoạch |
+| **M4: Tracking & Pre-defense**    |    Sprint 4    | Nộp báo cáo tuần; MinIO đính kèm; Báo cáo toàn văn        | 📋 Kế hoạch |
 | **M5: Defense & Final Scoring**   |    Sprint 5    | Phân công GVPB (BR-07); Hội đồng $\ge 3$ thành viên (BR-09, 10); Chấm điểm 30-20-50 (BR-08) | 📋 Kế hoạch |
 | **M6: Closure & Analytics**       |    Sprint 6    | Phúc khảo (BR-12); Khóa điểm HK (BR-13); Lưu trữ đồ án; Thống kê & Xuất Excel/PDF           | 📋 Kế hoạch |
 | **M7: Backend Hardening**         |    Sprint 7    | Unit & Integration Test Coverage $\ge 80\%$; Load Testing; Rà soát OWASP                    | 📋 Kế hoạch |
@@ -84,7 +84,7 @@ flowchart TD
 
     subgraph PhaseB ["Giai đoạn Thực hiện & Tiền bảo vệ"]
         M06["Module 6: Progress & Weekly Reports"]
-        M07["Module 7: Final Submission & Plagiarism"]
+        M07["Module 7: Final Submission & Defense Qualification"]
         M08["Module 8: Reviewer Assignment"]
     end
 
@@ -174,18 +174,17 @@ flowchart TD
 
 ---
 
-#### Sprint 4: Module 6 (Progress & Weekly Reports) & Module 7 (Final Submission & Plagiarism)
+#### Sprint 4: Module 6 (Progress & Weekly Reports) & Module 7 (Final Submission & Defense Qualification)
 
-- **Mục tiêu:** Theo dõi tiến độ định kỳ hàng tuần, quản lý nộp báo cáo toàn văn và thẩm định tỷ lệ đạo văn.
+- **Mục tiêu:** Theo dõi tiến độ định kỳ hàng tuần, quản lý nộp báo cáo toàn văn và xét duyệt điều kiện bảo vệ.
 - **Chi tiết Tasks Backend:**
   - [ ] **Xây dựng Module 6 (Progress Tracking & Weekly Reports - 5 endpoints):**
     - Quản lý Mốc tiến độ (`milestones`) của đợt đồ án.
     - Sinh viên nộp Báo cáo tuần (`progress_reports`) kèm tài liệu tải lên MinIO.
     - Giảng viên nhận xét, chấm điểm tiến độ và ghi nhận Nhật ký trao đổi (`mentoring_logs`).
-  - [ ] **Xây dựng Module 7 (Final Submission & Plagiarism Verification - 5 endpoints):**
+  - [ ] **Xây dựng Module 7 (Final Submission & Defense Qualification - 2 endpoints):**
     - Sinh viên nộp bản toàn văn (báo cáo PDF, slide thuyết trình, source code repo, demo link) vào `thesis_submissions`.
     - GVHD đánh giá bản cuối và xác nhận đồng ý/từ chối cho phép ra bảo vệ (`is_approved_for_defense`).
-    - Tích hợp kiểm tra và cập nhật tỷ lệ trùng lặp đạo văn (`similarity_percentage` $\le 25\%$ theo BR-06).
 
 ---
 
@@ -236,7 +235,7 @@ flowchart TD
   - [ ] Viết Unit Test cho toàn bộ 14 Services nghiệp vụ (Jest, mock Prisma & Redis) $\rightarrow$ Đạt coverage $\ge 80\%$.
   - [ ] Viết Integration Test cho 7 quy trình nghiệp vụ cốt lõi (End-to-End API Flow).
   - [ ] Rà soát an ninh OWASP Top 10: SQL Injection, XSS, CSRF, Rate Limiting (`@nestjs/throttler`), Privilege Escalation.
-  - [ ] Tối ưu hóa Database: Rà soát Indexing 28 bảng PostgreSQL, xử lý triệt để bài toán N+1 query trong Prisma.
+  - [ ] Tối ưu hóa Database: Rà soát Indexing 27 bảng PostgreSQL, xử lý triệt để bài toán N+1 query trong Prisma.
   - [ ] Kiểm tra đồng bộ hoàn chỉnh trên **Scalar API Reference** (`/api/reference`) và **Swagger UI** (`/api/docs`).
 
 ---
@@ -291,7 +290,6 @@ flowchart TD
 | **BR-03** | Giảng viên không được nhận vượt quá **Quota tối đa** (GS/PGS $\le 7$, TS $\le 5$, ThS $\le 3$). |         Module 4         |         `AdvisorService.assignAdvisor()`          |     Sprint 3      |
 | **BR-04** | Mỗi đề tài có tối đa **2 sinh viên** thực hiện (nếu làm theo nhóm).                             |         Module 5         |      `TopicService.createTopic()` & DB Check      |     Sprint 3      |
 | **BR-05** | Đề tài phải qua **2 cấp thẩm định** (Bộ môn duyệt $\rightarrow$ Khoa phê duyệt).                |         Module 5         | `TopicService.approveByHod()` & `approveByDean()` |     Sprint 3      |
-| **BR-06** | Tỷ lệ trùng lặp đạo văn bản toàn văn phải **$\le 25\%$** mới được xét bảo vệ.                   |         Module 7         |   `ThesisSubmissionService.verifyPlagiarism()`    |     Sprint 4      |
 | **BR-07** | Cán bộ phản biện (GVPB) **không được trùng** với Cán bộ hướng dẫn (GVHD).                       |         Module 8         |        `ReviewerService.assignReviewer()`         |     Sprint 5      |
 | **BR-08** | Cấu trúc trọng số điểm bắt buộc: **GVHD 30% - GVPB 20% - Hội đồng 50%**.                        |        Module 10         |     `EvaluationService.calculateFinalScore()`     |     Sprint 5      |
 | **BR-09** | Hội đồng bảo vệ đồ án phải có tối thiểu **3 thành viên** (Chủ tịch, Thư ký, Ủy viên).           |         Module 9         |         `CouncilService.createCouncil()`          |     Sprint 5      |

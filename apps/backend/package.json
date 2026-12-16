@@ -16,6 +16,8 @@
     "prisma:migrate": "prisma migrate dev --name init_schema",
     "prisma:studio": "prisma studio",
     "prisma:seed": "tsx prisma/seed.ts",
+    "seed:audit": "tsx scripts/audit-seed.ts",
+    "seed:councils": "tsx scripts/seed-council-scenarios.ts",
     "prisma:deploy": "prisma migrate deploy",
     "test:unit": "vitest run src"
   },

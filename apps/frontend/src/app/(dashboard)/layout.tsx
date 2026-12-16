@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '@/components/shared/header';
 import { Sidebar } from '@/components/shared/sidebar';
 import { Footer } from '@/components/shared/footer';
+import { SessionBoundary } from '@/components/auth/session-boundary';
 
 export default function DashboardLayout({
   children,
@@ -9,7 +10,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-utc2-surface text-utc2-text-main">
+    <SessionBoundary><div className="flex min-h-screen flex-col bg-utc2-surface text-utc2-text-main">
       {/* 1. Header Dùng Chung Trên Cùng */}
       <Header />
 
@@ -24,6 +25,6 @@ export default function DashboardLayout({
 
       {/* 3. Footer Dùng Chung Dưới Cùng */}
       <Footer />
-    </div>
+    </div></SessionBoundary>
   );
 }

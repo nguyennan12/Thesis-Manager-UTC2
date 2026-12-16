@@ -630,24 +630,6 @@ ANALYZING FRONTEND API CALLS AGAINST BACKEND
     "feCall": {
       "file": "apps\\frontend\\src\\services\\submission.service.ts",
       "caller": "apiClient",
-      "method": "GET",
-      "urlRaw": "/submissions/${regId}/plagiarism"
-    },
-    "normalizedFe": "/submissions/:param/plagiarism",
-    "exactMethodMatch": {
-      "controller": "submissions.controller.ts",
-      "file": "apps\\backend\\src\\modules\\progress\\controllers\\submissions.controller.ts",
-      "method": "GET",
-      "subPath": ":regId/plagiarism",
-      "fnName": "RequirePermissions",
-      "fullPath": "/submissions/:regId/plagiarism"
-    },
-    "potentialMatches": []
-  },
-  {
-    "feCall": {
-      "file": "apps\\frontend\\src\\services\\submission.service.ts",
-      "caller": "apiClient",
       "method": "PATCH",
       "urlRaw": "/submissions/${regId}/qualify"
     },

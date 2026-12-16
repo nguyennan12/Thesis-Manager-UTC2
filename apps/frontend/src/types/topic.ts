@@ -28,10 +28,11 @@ export interface CreateTopicInput {
   titleEn?: string;
   description: string;
   objectives: string;
-  expectedResults: string;
-  requiredSkills?: string;
+  expectedResults?: string;
+  requirements?: string;
   maxStudents: number;
-  departmentId?: string;
+  majorId: string;
+  topicType?: 'MAJOR' | 'FOUNDATION';
 }
 
 export interface ReviewTopicInput {

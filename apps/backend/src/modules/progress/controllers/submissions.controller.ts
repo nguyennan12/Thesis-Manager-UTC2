@@ -1,11 +1,10 @@
 // ==============================================================================
-// SUBMISSIONS CONTROLLER (3 Endpoints: Final Submission, Plagiarism & Qualification)
+// SUBMISSIONS CONTROLLER (2 Endpoints: Final Submission & Qualification)
 // ==============================================================================
 
 import {
   Body,
   Controller,
-  Get,
   Param,
   Patch,
   Post,
@@ -36,14 +35,6 @@ export class SubmissionsController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     const result = await this.submissionsService.submitThesis(dto, user);
-    return result.unwrap();
-  }
-
-  @Get(':regId/plagiarism')
-  @RequirePermissions('thesis_reports:view_plagiarism')
-  @ApiOperation({ summary: 'Xem kết quả phân tích tỷ lệ trùng lặp đạo văn' })
-  async getPlagiarism(@Param('regId') regId: string) {
-    const result = await this.submissionsService.getPlagiarismResult(regId);
     return result.unwrap();
   }
 

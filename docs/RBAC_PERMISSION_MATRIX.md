@@ -59,7 +59,7 @@ Quy ước: `<module>:<action>`
 * `profiles:read`: Xem hồ sơ học thuật sinh viên, giảng viên theo phạm vi.
 * `profiles:manage`: Quản lý hồ sơ SV, GV và import dữ liệu hàng loạt.
 * `audit_logs:read`: Xem nhật ký hệ thống ghi vết CUD.
-* `settings:manage`: Cấu hình tham số động (ngưỡng đạo văn, công thức điểm).
+* `settings:manage`: Cấu hình tham số động (công thức điểm).
 
 ### Nhóm 2: Danh mục Học thuật
 * `academic:read`: Tra cứu Khoa, Ngành, Bộ môn, Lớp, Học kỳ.
@@ -92,11 +92,9 @@ Quy ước: `<module>:<action>`
 * `progress:read_reports`: Xem lịch sử báo cáo tuần & nhận xét.
 * `progress:view_warnings`: Xem danh sách SV bị cảnh báo chậm tiến độ ($\ge 2$ tuần).
 
-### Nhóm 6: Giai đoạn 4 – Báo cáo Toàn văn & Đạo văn
+### Nhóm 6: Giai đoạn 4 – Báo cáo Toàn văn
 * `thesis_reports:upload`: Sinh viên nộp file báo cáo toàn văn (.pdf/.docx).
-* `thesis_reports:check_plagiarism`: Kích hoạt quét trùng lặp N-gram.
-* `thesis_reports:view_plagiarism`: Xem % và chi tiết đoạn trùng lặp (BR-06).
-* `thesis_reports:qualify_defense`: GVHD xác nhận ĐỦ / KHÔNG ĐỦ điều kiện bảo vệ (BR-06).
+* `thesis_reports:qualify_defense`: GVHD xác nhận ĐỦ / KHÔNG ĐỦ điều kiện bảo vệ.
 
 ### Nhóm 7: Phân hệ 4.0 – Hội đồng & Lịch Bảo vệ
 * `councils:read`: Tra cứu thông tin Hội đồng, phòng, lịch bảo vệ.
@@ -155,8 +153,7 @@ Quy ước: `<module>:<action>`
 | **Theo dõi tiến độ (3.0)** | `progress:submit_report` | **✓ (Own)** | - | - | - | - | - | - |
 | | `progress:review` | - | **✓ (Own)** | **✓ (Own)** | **✓ (Own)** | - | - | - |
 | | `progress:view_warnings` | - | **✓ (Own)** | **✓ (Dept)** | **✓ (All)** | **✓ (All)** | **✓ (All)** | **✓ (All)** |
-| **Báo cáo & Đạo văn** | `thesis_reports:upload` | **✓ (Own)** | - | - | - | - | - | - |
-| | `thesis_reports:check_plagiarism`| **✓ (Own)** | **✓ (Own)** | - | - | **✓ (All)** | - | **✓ (All)** |
+| **Báo cáo** | `thesis_reports:upload` | **✓ (Own)** | - | - | - | - | - | - |
 | | `thesis_reports:qualify_defense` | - | **✓ (Own)** | **✓ (Own)** | **✓ (Own)** | - | - | - |
 | **Hội đồng & Lịch BV (4.0)**| `councils:manage_schedule` | - | - | - | - | **✓ (All)** | - | **✓ (All)** |
 | | `councils:propose_members` | - | - | **✓ (Dept)** | - | - | - | - |

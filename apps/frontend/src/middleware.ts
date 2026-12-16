@@ -33,6 +33,10 @@ export function middleware(req: NextRequest) {
   const isLecturer = roles.includes('LECTURER');
   const isStaff = roles.includes('STAFF');
   const isHod = positions.includes('HEAD_OF_DEPARTMENT') || positions.includes('TRUONG_BO_MON');
+  const isDean =
+    positions.includes('FACULTY_DEAN') ||
+    positions.includes('BAN_CHU_NHIEM') ||
+    positions.includes('DEAN');
   const isAcademicAffairs = positions.includes('ACADEMIC_AFFAIRS') || roles.includes('ACADEMIC_AFFAIRS');
 
   if (pathname.startsWith('/student/') && !isAdmin && !isStudent) {
@@ -41,7 +45,7 @@ export function middleware(req: NextRequest) {
   if (pathname.startsWith('/lecturer/') && !isAdmin && !isLecturer) {
     return NextResponse.redirect(new URL('/dashboard', req.url));
   }
-  if (pathname.startsWith('/management/topics') && !isAdmin && !isHod) {
+  if (pathname.startsWith('/management/topics') && !isAdmin && !isHod && !isDean) {
     return NextResponse.redirect(new URL('/dashboard', req.url));
   }
   if (pathname.startsWith('/management/councils') && !isAdmin && !(isStaff && isAcademicAffairs)) {

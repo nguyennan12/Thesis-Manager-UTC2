@@ -70,7 +70,6 @@ export interface LecturerReviewTopic {
   id: string;
   topicCode: string;
   topicTitle: string;
-  plagiarismRate: number; // Tỷ lệ đạo văn %
   status: 'PENDING' | 'GRADED';
 }
 

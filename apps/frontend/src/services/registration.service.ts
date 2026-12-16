@@ -19,6 +19,20 @@ export interface MyRegistrationData {
   scoreFinal?: number;
   gradeScale4?: number;
   gradeLetter?: string;
+  gradesPublishedAt?: string;
+  isReviewerScored?: boolean;
+  isCouncilScored?: boolean;
+  detailedScores: Array<{
+    criterionId: string;
+    criterionCode: string;
+    criterionName: string;
+    weight: number;
+    orderIndex: number;
+    lecturerId: string;
+    lecturerName: string;
+    score: number;
+    notes?: string;
+  }>;
 }
 
 export const registrationService = {
@@ -47,9 +61,37 @@ export const registrationService = {
         scoreFinal: data.scoreFinal !== null && data.scoreFinal !== undefined ? Number(data.scoreFinal) : undefined,
         gradeScale4: data.gradeScale4 !== null && data.gradeScale4 !== undefined ? Number(data.gradeScale4) : undefined,
         gradeLetter: data.gradeLetter || undefined,
+        gradesPublishedAt: data.gradesPublishedAt || undefined,
+        isReviewerScored: Boolean(data.isReviewerScored || (data.scoreReviewer !== null && data.scoreReviewer !== undefined)),
+        isCouncilScored: Boolean(
+          data.isCouncilScored ||
+            (data.scoreCouncilAvg !== null && data.scoreCouncilAvg !== undefined) ||
+            (Array.isArray(data.detailedScores) && data.detailedScores.length > 0),
+        ),
+        detailedScores: Array.isArray(data.detailedScores)
+          ? data.detailedScores.map((item: any) => ({
+              criterionId: item.criterion?.id || item.criterionId,
+              criterionCode: item.criterion?.code || '',
+              criterionName: item.criterion?.name || '',
+              weight: Number(item.criterion?.weight || 0),
+              orderIndex: Number(item.criterion?.orderIndex || 0),
+              lecturerId: item.lecturer?.id || item.lecturerId,
+              lecturerName: item.lecturer?.fullName || 'Thành viên Hội đồng',
+              score: Number(item.score),
+              notes: item.notes || undefined,
+            }))
+          : [],
       };
-    } catch {
-      return null;
+    } catch (error: unknown) {
+      // A 404 means the student has no registration in the active semester.
+      // Keep that as an empty result, but let connectivity/server errors reach
+      // the page instead of disguising them as missing grades.
+      const status =
+        typeof error === 'object' && error !== null && 'response' in error
+          ? (error as { response?: { status?: number } }).response?.status
+          : undefined;
+      if (status === 404) return null;
+      throw error;
     }
   },
 

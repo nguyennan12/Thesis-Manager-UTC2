@@ -32,8 +32,12 @@ export default function LecturerTopicsPage() {
     setRequiredSkills,
     maxStudents,
     setMaxStudents,
-    message,
-    setMessage,
+    majorId,
+    setMajorId,
+    majors,
+    isMajorsLoading,
+    isMajorsError,
+    reloadMajors,
     isLoading,
     isSubmitting,
     handleCreate,
@@ -59,16 +63,6 @@ export default function LecturerTopicsPage() {
           + Đề Xuất Đề Tài Mới
         </button>
       </div>
-
-      {/* Thông báo */}
-      {message && (
-        <div className="rounded border border-blue-200 bg-blue-50 p-3 text-xs text-[#0043ce] flex items-center justify-between">
-          <span>• {message}</span>
-          <button onClick={() => setMessage(null)} className="font-bold text-xs hover:underline">
-            Đóng
-          </button>
-        </div>
-      )}
 
       {/* 2. Bảng Danh Sách Đề Tài Đề Xuất */}
       <Card className="border-utc2-border bg-white shadow-none">
@@ -108,7 +102,7 @@ export default function LecturerTopicsPage() {
               </TableHeader>
               <TableBody>
                 {topics.map((t) => {
-                  const isApproved = t.status === 'APPROVED';
+                  const isApproved = t.status === 'APPROVED' || t.status === 'ASSIGNED';
                   const isPending = ['PENDING_HOD', 'PENDING_REVIEW', 'PENDING_DEAN'].includes(t.status);
                   const isRejected = t.status === 'REJECTED';
 
@@ -149,7 +143,7 @@ export default function LecturerTopicsPage() {
                             ? 'Đã duyệt'
                             : isPending
                             ? t.status === 'PENDING_DEAN' ? 'Chờ BCN Khoa duyệt' : 'Chờ TBM duyệt'
-                            : 'Cần chỉnh sửa'}
+                            : isRejected ? 'Cần chỉnh sửa' : 'Bản nháp'}
                         </span>
                       </TableCell>
                       <TableCell className="text-right text-xs text-utc2-text-muted">
@@ -181,19 +175,32 @@ export default function LecturerTopicsPage() {
               </button>
             </div>
 
-            <form onSubmit={handleCreate} className="space-y-3.5 text-xs">
+            <form noValidate onSubmit={handleCreate} className="space-y-3.5 text-xs">
               <div>
                 <label className="block font-semibold text-slate-700 mb-1">
                   Tên đề tài (Tiếng Việt) *
                 </label>
                 <input
                   type="text"
+                  maxLength={300}
                   required
                   value={titleVi}
                   onChange={(e) => setTitleVi(e.target.value)}
                   placeholder="Ví dụ: Xây dựng hệ thống quản lý dữ liệu lớn trên nền tảng đám mây..."
                   className="w-full rounded border border-utc2-border px-3 py-2 bg-white text-slate-800 focus:outline-none focus:border-[#0f62fe]"
                 />
+              </div>
+
+              <div>
+                <label htmlFor="topic-major" className="block font-semibold text-slate-700 mb-1">Ngành đào tạo *</label>
+                <select id="topic-major" required value={majorId} onChange={(event) => setMajorId(event.target.value)}
+                  disabled={isMajorsLoading || isSubmitting}
+                  className="w-full rounded border border-utc2-border px-3 py-2 bg-white text-slate-800 focus:outline-none focus:border-[#0f62fe]">
+                  <option value="">{isMajorsLoading ? 'Đang tải ngành đào tạo...' : '-- Chọn ngành đào tạo --'}</option>
+                  {majors.map((major) => <option key={major.id} value={major.id}>{major.name} ({major.code})</option>)}
+                </select>
+                {isMajorsError && <p role="alert" className="mt-1 text-red-700">Không tải được danh sách ngành. <button type="button" onClick={() => reloadMajors()} className="font-semibold underline">Tải lại</button></p>}
+                {!isMajorsLoading && !isMajorsError && majors.length === 0 && <p className="mt-1 text-amber-700">Chưa có ngành đào tạo để đề xuất đề tài.</p>}
               </div>
 
               <div>

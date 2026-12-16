@@ -46,12 +46,13 @@ export class RedisService implements OnModuleInit, OnApplicationShutdown {
     }
 
     this.client.on('connect', () => {
-      this.isConnected = true;
-      this.logger.log(redisUrl ? 'Connected to Redis server using REDIS_URL' : 'Connected to Redis server');
+      // TCP is open, but authentication and the ready check may still fail.
+      this.isConnected = false;
     });
 
     this.client.on('ready', () => {
       this.isConnected = true;
+      this.logger.log(redisUrl ? 'Connected to Redis server using REDIS_URL' : 'Connected to Redis server');
     });
 
     this.client.on('error', (err) => {

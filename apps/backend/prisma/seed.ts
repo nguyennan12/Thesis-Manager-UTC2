@@ -13,6 +13,7 @@ import { seedSemesters } from './seeds/semesters.seed';
 import { seedLecturers } from './seeds/lecturers.seed';
 import { seedClassesAndStudents } from './seeds/classes-students.seed';
 import { seedAccounts } from './seeds/accounts.seed';
+import { seedCouncilScenarios } from './seeds/council-scenarios.seed';
 
 // Load .env from multiple probable locations in monorepo
 const envPaths = [
@@ -27,9 +28,16 @@ for (const p of envPaths) {
   dotenv.config({ path: p });
 }
 
-const connectionString =
-  process.env.DATABASE_URL ||
-  'postgresql://postgres:root_password@localhost:5432/utc2_thesis_db?schema=public';
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error('[Seed] DATABASE_URL is required; refusing to use an implicit database.');
+}
+if (process.env.NODE_ENV === 'production') {
+  throw new Error('[Seed] Demo seed is disabled in production.');
+}
+if (process.env.DEMO_SEED_CONFIRM !== 'development') {
+  throw new Error('[Seed] Set DEMO_SEED_CONFIRM=development after verifying the target is a disposable development/test database.');
+}
 
 // Sử dụng tập trung 1 factory duy nhất để khởi tạo kết nối DB
 const { prisma, pool } = createPrismaClient(connectionString, true);
@@ -74,6 +82,9 @@ async function main() {
   console.log('\n[Seed] Step 8/8: Seeding Topics, Registrations, Progress & Councils...');
   const { seedTopicsAndRegistrations } = await import('./seeds/topics-registrations.seed');
   await seedTopicsAndRegistrations(prisma, departmentMap, majorMap, lecturerMap, studentMap, semester.id);
+
+  const councilScenarios = await seedCouncilScenarios(prisma, semester.id);
+  console.log(`[Seed] Council demo scenarios: ${councilScenarios.created} added, ${councilScenarios.preserved} preserved.`);
 
   const duration = ((Date.now() - startTime) / 1000).toFixed(2);
   console.log('\n====================================================================');

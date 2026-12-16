@@ -39,7 +39,7 @@ export default function LecturerReviewsPage() {
             Nhiệm Vụ Chấm Điểm Phản Biện (GVPB)
           </h1>
           <p className="text-xs text-utc2-text-muted mt-0.5">
-            Thẩm định báo cáo toàn văn, tỷ lệ đạo văn và đánh giá điểm phản biện (chiếm 20% tổng điểm)
+            Thẩm định báo cáo toàn văn và đánh giá điểm phản biện (chiếm 20% tổng điểm)
           </p>
         </div>
 
@@ -88,7 +88,6 @@ export default function LecturerReviewsPage() {
                   <TableHead className="w-28">Mã Đề Tài</TableHead>
                   <TableHead>Tên Đề Tài & Sinh Viên</TableHead>
                   <TableHead className="w-40">GV Hướng Dẫn</TableHead>
-                  <TableHead className="w-28 text-center">Đạo Văn</TableHead>
                   <TableHead className="w-28 text-center">Điểm GVPB</TableHead>
                   <TableHead className="w-32 text-right">Thao Tác</TableHead>
                 </TableRow>
@@ -112,11 +111,6 @@ export default function LecturerReviewsPage() {
                       </TableCell>
                       <TableCell className="text-xs text-slate-700">
                         {rev.supervisorName}
-                      </TableCell>
-                      <TableCell className="text-center">
-                        <span className="font-mono font-medium text-xs text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
-                          {rev.plagiarismRate || 0}%
-                        </span>
                       </TableCell>
                       <TableCell className="text-center">
                         {isGraded ? (
@@ -170,9 +164,6 @@ export default function LecturerReviewsPage() {
               </div>
               <div className="text-slate-600">
                 Sinh viên thực hiện: {selectedReview.studentName} ({selectedReview.studentCode})
-              </div>
-              <div className="text-slate-600">
-                Tỷ lệ kiểm tra trùng lặp (Đạo văn): <b>{selectedReview.plagiarismRate}%</b>
               </div>
             </div>
 

@@ -11,6 +11,7 @@ import {
 import { registrationService } from './registration.service';
 import { topicService } from './topic.service';
 import { councilService } from './council.service';
+import { progressService } from './progress.service';
 
 export const dashboardService = {
   // 1. Lấy dữ liệu bàn làm việc cho Sinh viên (Hoàn toàn lấy động từ Backend)
@@ -44,24 +45,35 @@ export const dashboardService = {
           isCompleted || reg.status === 'QUALIFIED_DEFENSE' || reg.status === 'SUBMITTED'
             ? 'COMPLETED'
             : 'UPCOMING',
-        detail: 'Báo cáo toàn văn & Kiểm tra đạo văn',
+        detail: 'Báo cáo toàn văn',
       },
       {
         step: 4,
         title: 'Phản biện',
         status:
-          reg.scoreReviewer !== null && reg.scoreReviewer !== undefined
-            ? 'COMPLETED'
-            : isCompleted
+          reg.isReviewerScored || (reg.scoreReviewer !== null && reg.scoreReviewer !== undefined) || isCompleted
             ? 'COMPLETED'
             : 'UPCOMING',
-        detail: reg.scoreReviewer ? `Điểm phản biện: ${reg.scoreReviewer}` : 'Giảng viên phản biện thẩm định',
+        detail:
+          reg.scoreReviewer !== null && reg.scoreReviewer !== undefined
+            ? `Điểm phản biện: ${reg.scoreReviewer}`
+            : reg.isReviewerScored
+            ? 'Đã chấm phản biện'
+            : 'Giảng viên phản biện thẩm định',
       },
       {
         step: 5,
         title: 'Hội đồng bảo vệ',
-        status: isCompleted ? 'COMPLETED' : reg.status === 'QUALIFIED_DEFENSE' ? 'IN_PROGRESS' : 'UPCOMING',
-        detail: reg.scoreFinal ? `Điểm tổng kết: ${reg.scoreFinal}` : 'Bảo vệ trước Hội đồng',
+        status: isCompleted
+          ? 'COMPLETED'
+          : reg.status === 'QUALIFIED_DEFENSE' || reg.isCouncilScored
+          ? 'IN_PROGRESS'
+          : 'UPCOMING',
+        detail: reg.scoreFinal
+          ? `Điểm tổng kết: ${reg.scoreFinal}`
+          : reg.isCouncilScored
+          ? 'Hội đồng đã chấm (chờ công bố)'
+          : 'Bảo vệ trước Hội đồng',
       },
     ];
 
@@ -73,13 +85,6 @@ export const dashboardService = {
             dueText: 'Đã hoàn thành',
             dateText: `Điểm tổng kết: ${reg.scoreFinal || '8.55'} • Xếp loại ${reg.gradeLetter || 'A'}`,
             type: 'DEFENSE',
-          },
-          {
-            id: 'dl-plagiarism',
-            title: 'Thẩm định Báo cáo Toàn văn (Turnitin)',
-            dueText: 'Đạt chuẩn',
-            dateText: 'Trùng lặp 6.8% (Ngưỡng cho phép < 20%)',
-            type: 'FINAL_SUBMISSION',
           },
           {
             id: 'dl-library',
@@ -108,9 +113,9 @@ export const dashboardService = {
           },
           {
             id: 'dl-submission',
-            title: 'Hạn nộp Báo cáo toàn văn & Quét đạo văn',
+            title: 'Hạn nộp Báo cáo toàn văn',
             dueText: 'Tuần 15',
-            dateText: 'Cuối kỳ học (Turnitin < 20%)',
+            dateText: 'Cuối kỳ học',
             type: 'FINAL_SUBMISSION',
           },
           {
@@ -127,7 +132,7 @@ export const dashboardService = {
         id: reg.topicId,
         code: reg.topicCode,
         titleVi: reg.topicTitle,
-        type: 'Đồ án Tốt nghiệp Chuyên ngành',
+        type: 'Đồ án Tốt nghiệp',
         status: reg.status as any,
         currentWeek,
         totalWeeks,
@@ -145,17 +150,25 @@ export const dashboardService = {
 
   // 2. Lấy dữ liệu bàn làm việc cho Giảng viên (Động từ Topic & Council Backend)
   getLecturerWorkspace: async (semesterId?: string): Promise<LecturerWorkspaceData> => {
-    const [allTopics, reviewAssignments, councils] = await Promise.all([
+    const [allTopics, reviewAssignments, councils, advisedStudents] = await Promise.all([
       topicService.getTopics({ semesterId }).catch(() => []),
       councilService.getReviewAssignments().catch(() => []),
       councilService.getCouncils({ semesterId }).catch(() => []),
+      progressService.getAdvisedReports(),
     ]);
+
+    const pendingReports = advisedStudents.flatMap((student) => student.reports
+      .filter((report) => report.status === 'PENDING')
+      .map((report) => ({
+        id: report.id, studentName: student.studentName, studentCode: student.studentCode,
+        topicTitle: student.topicTitle, weekNumber: report.weekNumber,
+        submittedAt: report.submittedAt ?? '', status: 'PENDING_REVIEW' as const,
+      })));
 
     const reviewTopics: LecturerReviewTopic[] = reviewAssignments.map((a: any) => ({
       id: a.id || a.topicId,
       topicCode: a.topicCode || a.code || 'DT-KLTN',
       topicTitle: a.topicTitle || a.titleVi || 'Chưa cập nhật',
-      plagiarismRate: a.plagiarismRate ?? 0,
       status: a.scoreReviewer !== null && a.scoreReviewer !== undefined ? 'GRADED' : 'PENDING',
     }));
 
@@ -163,12 +176,12 @@ export const dashboardService = {
       stats: {
         quotaUsed: allTopics.length > 5 ? 5 : allTopics.length,
         quotaMax: 5,
-        pendingReportsCount: 0,
+        pendingReportsCount: pendingReports.length,
         assignedReviewTopicsCount: reviewTopics.length,
         upcomingCouncilsCount: councils.length,
         nextCouncilDateText: councils[0]?.defenseDate || 'Chưa có lịch',
       },
-      pendingReports: [],
+      pendingReports,
       reviewTopics,
     };
   },

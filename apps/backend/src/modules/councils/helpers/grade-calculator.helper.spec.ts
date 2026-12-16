@@ -42,15 +42,29 @@ describe('GradeCalculatorHelper (BR-C5 & BR-C6)', () => {
       expect(res.isPassed).toBe(true);
     });
 
-    it('should map 4.0 <= score < 5.0 to D (1.0)', () => {
+    it('should map 4.0 <= score < 5.0 to F (0.0)', () => {
       const res = GradeCalculatorHelper.convertToScale4AndLetter(4.2);
-      expect(res.scale4).toBe(1.0);
-      expect(res.letter).toBe('D');
-      expect(res.isPassed).toBe(true);
+      expect(res.scale4).toBe(0.0);
+      expect(res.letter).toBe('F');
+      expect(res.isPassed).toBe(false);
     });
 
     it('should map score < 4.0 to F (0.0) and fail', () => {
       const res = GradeCalculatorHelper.convertToScale4AndLetter(3.9);
+      expect(res.scale4).toBe(0.0);
+      expect(res.letter).toBe('F');
+      expect(res.isPassed).toBe(false);
+    });
+
+    it('should fail with F (0.0) when any component score is below 5.0 even if weighted score >= 5.0', () => {
+      const finalScore = GradeCalculatorHelper.calculateFinalScore(9.0, 3.0, 8.0);
+      expect(finalScore).toBe(7.3);
+
+      const res = GradeCalculatorHelper.convertToScale4AndLetter(finalScore, {
+        scoreProcess: 9.0,
+        scoreReviewer: 3.0,
+        scoreCouncilAvg: 8.0,
+      });
       expect(res.scale4).toBe(0.0);
       expect(res.letter).toBe('F');
       expect(res.isPassed).toBe(false);

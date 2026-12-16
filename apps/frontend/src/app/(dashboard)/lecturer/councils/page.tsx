@@ -73,10 +73,12 @@ export default function LecturerCouncilsPage() {
                   {c.members.map((m) => (
                     <div key={m.id} className="flex items-center gap-1.5 text-slate-700">
                       <span className="font-semibold text-slate-900">
-                        {m.role === 'PRESIDENT'
+                        {m.role === 'CHAIRMAN' || m.role === 'PRESIDENT'
                           ? 'Chủ tịch:'
                           : m.role === 'SECRETARY'
                           ? 'Thư ký:'
+                          : m.role === 'REVIEWER'
+                          ? 'Phản biện:'
                           : 'Ủy viên:'}
                       </span>
                       <span>{m.lecturerName}</span>

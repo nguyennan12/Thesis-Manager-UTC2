@@ -2,14 +2,17 @@
 
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/components/feedback/toast-provider';
+import { getErrorMessage } from '@/lib/error-message';
 import { councilService } from '@/services/council.service';
 import { topicService } from '@/services/topic.service';
 import { registrationService } from '@/services/registration.service';
 import { CouncilItem } from '@/types/council';
+import { councilAssignmentBlockReason, CouncilRegistration } from '@/lib/council-assignment';
 
 export function useManagementCouncils() {
   const queryClient = useQueryClient();
-  const [message, setMessage] = useState<string | null>(null);
+  const { success, error } = useToast();
 
   // Modals state
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -45,7 +48,7 @@ export function useManagementCouncils() {
   });
 
   // 3. Fetch danh sách sinh viên đăng ký đề tài
-  const { data: registrations = [] } = useQuery({
+  const { data: registrations = [], isFetching: isRegistrationsLoading, refetch: refetchRegistrations } = useQuery<CouncilRegistration[]>({
     queryKey: ['management-registrations-for-councils'],
     queryFn: () => registrationService.getAllRegistrations({ limit: 100 }),
   });
@@ -60,13 +63,13 @@ export function useManagementCouncils() {
   const createMutation = useMutation({
     mutationFn: (dto: any) => councilService.createCouncil(dto),
     onSuccess: () => {
-      setMessage('Thành lập Hội đồng bảo vệ đồ án tốt nghiệp thành công!');
+      success('Thành lập Hội đồng bảo vệ đồ án tốt nghiệp thành công!');
       setIsCreateModalOpen(false);
       queryClient.invalidateQueries({ queryKey: ['management-councils'] });
+      queryClient.invalidateQueries({ queryKey: ['management-registrations-for-councils'] });
     },
     onError: (err: any) => {
-      const msg = err.response?.data?.message || 'Có lỗi xảy ra khi thành lập Hội đồng.';
-      setMessage(Array.isArray(msg) ? msg[0] : msg);
+      error(getErrorMessage(err, 'Có lỗi xảy ra khi thành lập Hội đồng.'));
     },
   });
 
@@ -75,20 +78,22 @@ export function useManagementCouncils() {
     mutationFn: ({ councilId, regIds }: { councilId: string; regIds: string[] }) =>
       councilService.assignStudents(councilId, regIds),
     onSuccess: () => {
-      setMessage('Phân công sinh viên vào Hội đồng bảo vệ thành công!');
+      success('Phân công sinh viên vào Hội đồng bảo vệ thành công!');
       setIsAssignModalOpen(false);
       setSelectedRegIds([]);
       queryClient.invalidateQueries({ queryKey: ['management-councils'] });
+      queryClient.invalidateQueries({ queryKey: ['management-registrations-for-councils'] });
     },
     onError: (err: any) => {
-      const msg = err.response?.data?.message || 'Có lỗi xảy ra khi phân công sinh viên.';
-      setMessage(Array.isArray(msg) ? msg[0] : msg);
+      error(getErrorMessage(err, 'Có lỗi xảy ra khi phân công sinh viên.'));
     },
   });
 
   const handleOpenAssignModal = (council: CouncilItem) => {
     setTargetCouncil(council);
+    setSelectedRegIds([]);
     setIsAssignModalOpen(true);
+    refetchRegistrations();
   };
 
   const handleCreateCouncil = (e: React.FormEvent) => {
@@ -98,11 +103,11 @@ export function useManagementCouncils() {
     const finalMember = memberId || lecturers[2]?.id;
 
     if (!finalChairman || !finalSecretary || !finalMember) {
-      alert('Vui lòng chọn đủ 3 giảng viên (Chủ tịch, Thư ký, Ủy viên).');
+      error('Vui lòng chọn đủ 3 giảng viên (Chủ tịch, Thư ký, Ủy viên).');
       return;
     }
     if (new Set([finalChairman, finalSecretary, finalMember]).size < 3) {
-      alert('Các thành viên hội đồng phải là 3 giảng viên khác nhau.');
+      error('Các thành viên hội đồng phải là 3 giảng viên khác nhau.');
       return;
     }
 
@@ -127,7 +132,21 @@ export function useManagementCouncils() {
   const handleAssignStudents = (e: React.FormEvent) => {
     e.preventDefault();
     if (!targetCouncil || selectedRegIds.length === 0) {
-      alert('Vui lòng chọn ít nhất 1 sinh viên để phân công.');
+      error('Vui lòng chọn ít nhất 1 sinh viên để phân công.');
+      return;
+    }
+    if (isRegistrationsLoading) {
+      error('Đang cập nhật danh sách sinh viên, vui lòng thử lại sau.');
+      return;
+    }
+    const invalid = selectedRegIds.find((id) => {
+      const registration = registrations.find((item) => item.id === id);
+      return !registration || councilAssignmentBlockReason(registration, targetCouncil) !== null;
+    });
+    if (invalid) {
+      error('Danh sách có sinh viên không còn đủ điều kiện. Vui lòng chọn lại.');
+      setSelectedRegIds([]);
+      refetchRegistrations();
       return;
     }
     assignMutation.mutate({
@@ -141,8 +160,7 @@ export function useManagementCouncils() {
     topics,
     lecturers,
     registrations,
-    message,
-    setMessage,
+    isRegistrationsLoading,
     isLoading,
     isSubmitting: createMutation.isPending || assignMutation.isPending,
     isCreateModalOpen,

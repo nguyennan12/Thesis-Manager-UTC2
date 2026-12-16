@@ -20,7 +20,7 @@ export const Badge: React.FC<BadgeProps> = ({
     success: 'bg-[#defbe6] text-[#24a148] border-[#24a148]/20',
     // Cảnh báo / Chờ thẩm định / Chậm tiến độ
     warning: 'bg-[#fcf4d6] text-[#b28900] border-[#f1c21b]/30',
-    // Từ chối / Trượt / Vi phạm đạo văn
+    // Từ chối / Trượt
     danger: 'bg-[#ffebee] text-[#da1e28] border-[#da1e28]/20',
     // Thông tin / Đang thực hiện / Hướng dẫn
     info: 'bg-[#edf5ff] text-[#0043ce] border-[#0043ce]/20',

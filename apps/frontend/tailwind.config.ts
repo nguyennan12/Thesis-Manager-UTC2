@@ -35,7 +35,7 @@ const config: Config = {
             'success-bg': '#defbe6',
             warning: '#f1c21b',     // Yellow 30 (Chờ duyệt, Cảnh báo chậm tiến độ)
             'warning-bg': '#fcf4d6',
-            danger: '#da1e28',      // Red 60 (Từ chối, Trượt, Đạo văn > 25%)
+            danger: '#da1e28',      // Red 60 (Từ chối, Trượt)
             'danger-bg': '#ffebee',
             info: '#0043ce',        // Blue 70 (Thông tin hệ thống)
             'info-bg': '#edf5ff',

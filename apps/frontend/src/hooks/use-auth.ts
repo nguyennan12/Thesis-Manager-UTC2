@@ -44,12 +44,15 @@ export function useAuth() {
     },
     onError: (error: any) => {
       console.error('[useAuth] Login error details:', error);
+      const isTimeout = error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT';
       const message =
         error.response?.data?.message ||
         (error.response?.status === 401
           ? 'Tên đăng nhập hoặc mật khẩu không chính xác'
           : error.response?.status === 403
           ? 'Tài khoản của bạn đã bị khóa hoặc chưa được kích hoạt'
+          : isTimeout
+          ? 'Máy chủ phản hồi quá chậm. Hãy thử lại sau ít phút; nếu lỗi tiếp diễn, cần kiểm tra trạng thái máy chủ.'
           : `Không thể kết nối đến máy chủ: ${error.message || 'Lỗi mạng'}`);
       setServerError(Array.isArray(message) ? message[0] : message);
     },
