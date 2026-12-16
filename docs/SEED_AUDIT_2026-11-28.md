@@ -9,7 +9,7 @@
 | Khoa, bộ môn, ngành, lớp, giảng viên, sinh viên | Chưa xác định | `academic.prisma` | Chưa xác minh DB | BLOCKED |
 | Tài khoản, vai trò, quyền | Chưa xác định | `auth-rbac.prisma` | Chưa xác minh đăng nhập/phân quyền | BLOCKED |
 | Học kỳ, đề tài, đăng ký | Chưa xác định | `academic.prisma`, `topics.prisma` | Học kỳ hiện tại đóng đăng ký 30/09/2026, nên không thể thử thao tác đăng ký ngày 28/11/2026 | PARTIAL |
-| Báo cáo, kiểm tra trùng lặp | Chưa xác định | `progress.prisma`, `topics.prisma` | URL `/uploads/...pdf` chưa có tài nguyên được kiểm chứng; kết quả trùng lặp trong seed là số mô phỏng nhưng không có nhãn test nhất quán | PARTIAL |
+| Báo cáo toàn văn | Chưa xác định | `progress.prisma`, `topics.prisma` | URL `/uploads/...pdf` chưa có tài nguyên được kiểm chứng | PARTIAL |
 | Hội đồng, phiếu điểm, phúc khảo | Chưa xác định | `councils.prisma`, `grading.prisma` | Hội đồng `HD-CNPM-01` đã `COMPLETED` dù lịch 25/12/2026 còn ở tương lai; `HD-CNPM-02/03/04` có lịch sau ngày kết thúc học kỳ 15/01/2027; nhiều hồ sơ đã có điểm tổng kết nhưng thiếu phiếu điểm chi tiết | PARTIAL |
 | Thông báo, audit log | Chưa xác định | `system.prisma` | Thông báo trước đây bị nhân đôi mỗi lần seed; audit log được dựng như thao tác đã xảy ra | PARTIAL |
 

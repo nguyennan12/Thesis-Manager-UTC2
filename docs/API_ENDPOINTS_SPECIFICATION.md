@@ -19,7 +19,7 @@
 | **4** | **Phân hệ 1.0 – Quản lý Đề tài** | `/api/v1/topics` | **9** | Sinh viên, GVHD, Trưởng bộ môn, BCN Khoa |
 | **5** | **Phân hệ 2.0 – Đăng ký Đề tài** | `/api/v1/registrations` | **7** | Sinh viên, GVHD, BCN Khoa |
 | **6** | **Phân hệ 3.0 – Theo dõi Tiến độ** | `/api/v1/progress` | **5** | Sinh viên, GVHD, Trưởng bộ môn |
-| **7** | **Giai đoạn 4 – Báo cáo & Đạo văn** | `/api/v1/thesis-reports` | **4** | Sinh viên, GVHD, Hệ thống quét trùng lặp |
+| **7** | **Giai đoạn 4 – Nộp báo cáo & Xét điều kiện bảo vệ** | `/api/v1/submissions` | **2** | Sinh viên, GVHD |
 | **8** | **Phân hệ 4.0 – Hội đồng & Lịch BV** | `/api/v1/councils` | **8** | Giáo vụ Khoa, Trưởng BM, BCN Khoa, Thành viên HĐ |
 | **9** | **Phân hệ 5.0 – Chấm điểm & Rubric** | `/api/v1/grading` | **8** | Thành viên HĐ, GVHD, GVPB, BCN Khoa, Giáo vụ |
 | **10** | **Khiếu nại & Phúc khảo** | `/api/v1/complaints` | **4** | Sinh viên, BCN Khoa, Hội đồng phúc khảo |
@@ -27,7 +27,7 @@
 | **12** | **Hệ thống Thông báo** | `/api/v1/notifications` | **4** | Mọi người dùng |
 | **13** | **Nhật ký Hệ thống (Audit Log)** | `/api/v1/audit-logs` | **2** | Admin |
 | **14** | **Cấu hình Tham số Động** | `/api/v1/system-settings` | **3** | Admin, BCN Khoa |
-| **TỔNG**| **14 Modules Nghiệp vụ** | | **87** | **Toàn bộ 8 Nhóm tác nhân theo SRS** |
+| **TỔNG**| **14 Modules Nghiệp vụ** | | **85** | **Toàn bộ 8 Nhóm tác nhân theo SRS** |
 
 ---
 
@@ -122,14 +122,12 @@
 
 ---
 
-## 📑 7. GIAI ĐOẠN 4: BÁO CÁO TOÀN VĂN & KIỂM TRA TRÙNG LẶP (`/api/v1/thesis-reports`)
+## 📑 7. GIAI ĐOẠN 4: BÁO CÁO TOÀN VĂN & XÉT ĐIỀU KIỆN BẢO VỆ (`/api/v1/submissions`)
 
 | Phương Thức | Endpoint URL | Mô Tả Chức Năng | Phân Quyền & BR | Request Body / Query | Mã Trả Về |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| `POST` | `/api/v1/thesis-reports/upload` | Nộp file toàn văn đồ án (.pdf/.docx) lên MinIO | `SINH_VIEN` | `multipart/form-data` (`file`, `registrationId`) | `200 OK` |
-| `POST` | `/api/v1/thesis-reports/:regId/check-plagiarism` | Đẩy tác vụ quét trùng lặp vào BullMQ Queue | `SINH_VIEN`, `GIANG_VIEN`, `GIAO_VU` | None | `202 Accepted` |
-| `GET` | `/api/v1/thesis-reports/:regId/plagiarism-result` | Xem % trùng lặp & chi tiết đoạn trùng (BR-06) | Authenticated | None | `200 OK` |
-| `PATCH`| `/api/v1/thesis-reports/:regId/qualify-defense` | GVHD đánh giá sinh viên ĐỦ / KHÔNG ĐỦ điều kiện BV | `GIANG_VIEN` (GVHD BR-06) | `QualifyDefenseDto` (`isQualified: boolean`, `notes?`) | `200 OK` |
+| `POST` | `/api/v1/submissions` | Nộp hồ sơ toàn văn | `thesis_reports:upload` | `SubmitThesisDto` (`reportSubmissionUrl`) | `201 Created` |
+| `PATCH`| `/api/v1/submissions/:regId/qualify` | GVHD đánh giá sinh viên ĐỦ / KHÔNG ĐỦ điều kiện BV | GVHD hoặc Admin có quyền `thesis_reports:qualify_defense` | `QualifyDefenseDto` (`isQualified`, `scoreProcess`, `advisorFeedback?`) | `200 OK` |
 
 ---
 
@@ -210,7 +208,7 @@
 
 | Phương Thức | Endpoint URL | Mô Tả Chức Năng | Phân Quyền | Request Body / Query | Mã Trả Về |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| `GET` | `/api/v1/system-settings` | Lấy danh sách cấu hình hệ thống (ngưỡng đạo văn, hệ số $a/b/c$) | Authenticated | `SettingQueryDto` (`facultyId?`) | `200 OK` |
+| `GET` | `/api/v1/system-settings` | Lấy danh sách cấu hình hệ thống (hệ số $a/b/c$) | Authenticated | `SettingQueryDto` (`facultyId?`) | `200 OK` |
 | `GET` | `/api/v1/system-settings/public` | Lấy các cấu hình công khai không cần đăng nhập | Public | None | `200 OK` |
 | `PATCH`| `/api/v1/system-settings/:key` | Cập nhật tham số hệ thống | `ADMIN`, `BAN_CHU_NHIEM` | `UpdateSettingDto` (`value`, `description?`) | `200 OK` |
 

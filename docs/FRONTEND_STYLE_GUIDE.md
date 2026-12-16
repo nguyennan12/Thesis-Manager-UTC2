@@ -72,7 +72,7 @@ body {
 | :--- | :---: | :--- |
 | **Thành công / Hoàn thành / Đạt** | `#24a148` | `bg-[#defbe6] text-[#24a148] border-[#24a148]/30` |
 | **Cảnh báo / Chờ duyệt / Xem xét** | `#f1c21b` | `bg-[#fcf4d6] text-[#b28900] border-[#f1c21b]/40` |
-| **Từ chối / Trượt / Vi phạm đạo văn**| `#da1e28` | `bg-[#ffebee] text-[#da1e28] border-[#da1e28]/30` |
+| **Từ chối / Trượt**| `#da1e28` | `bg-[#ffebee] text-[#da1e28] border-[#da1e28]/30` |
 | **Đang diễn ra / Thông tin hệ thống** | `#0043ce` | `bg-[#edf5ff] text-[#0043ce] border-[#0043ce]/30` |
 
 ---

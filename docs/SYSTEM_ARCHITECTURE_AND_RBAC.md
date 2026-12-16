@@ -12,8 +12,8 @@
 
 1. **Decoupled Architecture (Kiến trúc tách rời):**
    - **Tách biệt Hạ tầng (Infra-Agnostic):** Tầng nghiệp vụ không phụ thuộc vào CSDL cụ thể hay hạ tầng lưu trữ (dễ dàng chuyển đổi giữa PostgreSQL local $\leftrightarrow$ AWS RDS, MinIO $\leftrightarrow$ AWS S3 qua Adapter/Interfaces).
-   - **Tách biệt Quy chế (Configuration-Driven):** Tiêu chí chấm điểm, công thức tính điểm tổng kết, ngưỡng đạo văn đều được cấu hình động qua database, không bị hard-code vào mã nguồn.
-2. **Single Responsibility Principle (SRP):** Tránh "God Service" bằng cách chia nhỏ các tác vụ nặng (thuật toán tính điểm, check đạo văn, kiểm tra xung đột lịch) ra các Service con, Custom Validator và Queue Worker.
+   - **Tách biệt Quy chế (Configuration-Driven):** Tiêu chí chấm điểm, công thức tính điểm tổng kết đều được cấu hình động qua database, không bị hard-code vào mã nguồn.
+2. **Single Responsibility Principle (SRP):** Tránh "God Service" bằng cách chia nhỏ các tác vụ nặng (thuật toán tính điểm, kiểm tra xung đột lịch) ra các Service con, Custom Validator và Queue Worker.
 3. **Type-Safety từ Database đến UI:** Sử dụng TypeScript toàn diện, chia sẻ Type/Enums giữa Backend và Frontend.
 4. **Bảo mật Đa lớp (Defense in Depth):** Chặn quyền tại Frontend (`middleware.ts`), chặn tại Backend Gateway (`Guards/Decorators`), và lọc dữ liệu tại Tầng Service (`Data Scoping`).
 
@@ -80,7 +80,7 @@ backend/
 │   │   ├── topics/                    # 4. Quản lý Đề tài (Đề xuất, Duyệt TBM/BCN)
 │   │   ├── registrations/             # 5. Đăng ký Đề tài & Check điều kiện SV
 │   │   ├── progress/                  # 6. Theo dõi Tiến độ & Báo cáo tuần
-│   │   ├── thesis-reports/            # 7. Nộp toàn văn, Check Trùng lặp (BullMQ Worker)
+│   │   ├── thesis-reports/            # 7. Nộp toàn văn và xét duyệt điều kiện bảo vệ
 │   │   ├── councils/                  # 8. Quản lý Hội đồng & Check Xung đột Lịch
 │   │   ├── grading/                   # 9. Bộ tiêu chí, Khóa phiếu điểm, Tính điểm tổng kết
 │   │   ├── complaints/                # 10. Quản lý Phúc khảo / Khiếu nại điểm
@@ -100,8 +100,6 @@ Không dồn toàn bộ logic vào 1 service. Áp dụng quy tắc sau:
    * **`thesis-reports/`:**
      * `thesis-reports.service.ts`: Quản lý nghiệp vụ chính và trạng thái duyệt.
      * `text-extractor.service.ts`: Trích xuất text từ file PDF/DOCX.
-     * `similarity.service.ts`: Thuật toán băm N-gram và tính % tương đồng.
-     * `plagiarism.processor.ts`: Worker BullMQ xử lý ngầm trong hàng đợi.
    * **`grading/`:**
      * `criteria.service.ts`: Quản lý bộ tiêu chí và kiểm tra tổng trọng số $= 100\%$ (BR-08).
      * `score-sheet.service.ts`: Nhập điểm chi tiết và cơ chế Khóa phiếu điểm (BR-09).
@@ -313,7 +311,7 @@ async findAll(user: JwtPayload) {
 
 ---
 
-## 🗄️ PHẦN 6: TỔ CHỨC CƠ SỞ DỮ LIỆU POSTGRESQL (28 BẢNG)
+## 🗄️ PHẦN 6: TỔ CHỨC CƠ SỞ DỮ LIỆU POSTGRESQL (27 BẢNG)
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -333,13 +331,12 @@ async findAll(user: JwtPayload) {
 │ 9 BẢNG MỞ RỘNG CHO WEB APP:                                            │
 │  - accounts (Xác thực & Thông tin tài khoản)                           │
 │  - attachments (Metadata file lưu trữ MinIO/S3)                        │
-│  - plagiarism_results (Chi tiết % trùng lặp văn bản)                   │
 │  - status_histories (Audit log chuyển trạng thái hồ sơ)                │
 │  - change_requests (Đơn xin đổi đề tài, đổi GVHD muộn)                 │
 │  - grade_appeals (Tiếp nhận & xử lý phúc khảo điểm)                    │
 │  - notifications (Notification in-app & Email queue)                   │
 │  - audit_logs (Audit trail toàn bộ request CUD)                        │
-│  - system_settings (Tham số động: ngưỡng đạo văn, hệ số điểm a/b)      │
+│  - system_settings (Tham số động: hệ số điểm a/b)      │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -351,7 +348,7 @@ async findAll(user: JwtPayload) {
 * [ ] **Bước 2 (Backend Base):** Dựng khung NestJS, cấu hình global `HttpExceptionFilter`, `TransformResponseInterceptor`, cài đặt Module `Auth` (JWT/Refresh Token/Guards).
 * [ ] **Bước 3 (Frontend Base):** Dựng Next.js App Router, cấu hình Tailwind + `shadcn/ui`, cài đặt `middleware.ts` và Layout Sidebar theo Role.
 * [ ] **Bước 4 (Phase 1 & 2):** Xây dựng Module Đề tài (`topics`) và Đăng ký đề tài (`registrations` với Database Transaction).
-* [ ] **Bước 5 (Phase 3 & 4):** Xây dựng Module Báo cáo tuần (`progress`) và Báo cáo toàn văn (`thesis-reports` với BullMQ check trùng lặp).
+* [ ] **Bước 5 (Phase 3 & 4):** Xây dựng Module Báo cáo tuần (`progress`) và Báo cáo toàn văn (`progress` với xét duyệt điều kiện bảo vệ).
 * [ ] **Bước 6 (Phase 5, 6 & 7):** Xây dựng Module Hội đồng (`councils` với Schedule Conflict Validator), Chấm điểm (`grading` với Khóa phiếu & Công thức điểm) và Thống kê (`statistics`).
 
 ---

@@ -515,14 +515,6 @@
     {
       "controller": "submissions.controller.ts",
       "file": "apps\\backend\\src\\modules\\progress\\controllers\\submissions.controller.ts",
-      "method": "GET",
-      "subPath": ":regId/plagiarism",
-      "fnName": "RequirePermissions",
-      "fullPath": "/submissions/:regId/plagiarism"
-    },
-    {
-      "controller": "submissions.controller.ts",
-      "file": "apps\\backend\\src\\modules\\progress\\controllers\\submissions.controller.ts",
       "method": "PATCH",
       "subPath": ":regId/qualify",
       "fnName": "RequirePermissions",
@@ -907,12 +899,6 @@
       "caller": "apiClient",
       "method": "POST",
       "urlRaw": "/submissions"
-    },
-    {
-      "file": "apps\\frontend\\src\\services\\submission.service.ts",
-      "caller": "apiClient",
-      "method": "GET",
-      "urlRaw": "/submissions/${regId}/plagiarism"
     },
     {
       "file": "apps\\frontend\\src\\services\\submission.service.ts",

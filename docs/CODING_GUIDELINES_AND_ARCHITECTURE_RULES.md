@@ -150,7 +150,6 @@ export class ChangePasswordDto {
 | **BR-03** | **Đổi đề tài / GVHD muộn** | `registrations` | Sau hạn đăng ký, đổi đề tài/GVHD phải tạo `ChangeRequest` và được BCN Khoa phê duyệt. |
 | **BR-04** | **Phê duyệt đề tài 2 cấp** | `topics` | Giảng viên đề xuất $\rightarrow$ Trưởng bộ môn thẩm định $\rightarrow$ BCN Khoa phê duyệt ban hành. |
 | **BR-05** | **Báo cáo tuần & Cảnh báo** | `progress` | Báo cáo tuần nộp đúng hạn. Quá 2 tuần không nộp $\rightarrow$ Tự động cảnh báo & GVHD đánh giá Không đạt. |
-| **BR-06** | **Ngưỡng kiểm tra trùng lặp** | `thesis-reports` | Tỷ lệ trùng lặp $\le$ ngưỡng quy định (mặc định $20\%-25\%$). Vượt ngưỡng $\rightarrow$ Không đủ điều kiện bảo vệ. |
 | **BR-07** | **Cấm trùng lịch Hội đồng** | `councils` | `ScheduleConflictValidator`: Cấm xếp 1 GV vào 2 HĐ cùng khung giờ hoặc 2 HĐ cùng phòng cùng giờ. |
 | **BR-08** | **Chuẩn hóa Rubric 100%** | `grading` | Tổng trọng số các tiêu chí trong `RubricSet` phải **bằng đúng 100.00%**. |
 | **BR-09** | **Cơ chế Khóa phiếu điểm** | `grading` | Giảng viên nộp phiếu điểm $\rightarrow$ Khóa (`isLocked = true`). Chỉ BCN Khoa mới có quyền mở khóa có ghi vết. |
@@ -170,7 +169,7 @@ export class ChangePasswordDto {
 ### Chi tiết các bước:
 1. **Bước 1 – Đọc SRS & Ma trận phân quyền:**
    * Mở [`docs/SRS_Quan_ly_do_an_UTC2.md`](docs/SRS_Quan_ly_do_an_UTC2.md) và [`docs/RBAC_PERMISSION_MATRIX.md`](docs/RBAC_PERMISSION_MATRIX.md).
-   * Xác định dữ liệu cần đọc/ghi trên 28 bảng CSDL.
+   * Xác định dữ liệu cần đọc/ghi trên 27 bảng CSDL.
 2. **Bước 2 – Khai báo DTOs:**
    * Tạo các file trong `dto/` kèm theo class-validator decorators và thông báo lỗi tiếng Việt.
 3. **Bước 3 – Xây dựng Repository & Helper Layer:**
