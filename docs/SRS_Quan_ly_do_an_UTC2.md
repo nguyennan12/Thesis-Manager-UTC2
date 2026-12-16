@@ -8,7 +8,7 @@ TÀI LIỆU ĐẶC TẢ YÊU CẦU PHẦN MỀM
 
 HỆ THỐNG WEB QUẢN LÝ
 
-ĐỒ ÁN CƠ SỞ VÀ ĐỒ ÁN CHUYÊN NGÀNH
+ĐỒ ÁN TỐT NGHIỆP
 
 Phiên bản: 1.0 (bản nháp để thẩm định)
 
@@ -37,9 +37,9 @@ MỤC LỤC
 
 ## 1.1. Mục đích tài liệu
 
-Tài liệu Đặc tả yêu cầu phần mềm (Software Requirements Specification – SRS) này mô tả đầy đủ các yêu cầu chức năng, yêu cầu dữ liệu, yêu cầu giao diện và yêu cầu phi chức năng của Hệ thống web Quản lý Đồ án Cơ sở và Đồ án Chuyên ngành dùng chung cho toàn Trường Đại học Giao thông Vận tải Phân hiệu tại TP. Hồ Chí Minh (UTC2).
+Tài liệu Đặc tả yêu cầu phần mềm (Software Requirements Specification – SRS) này mô tả đầy đủ các yêu cầu chức năng, yêu cầu dữ liệu, yêu cầu giao diện và yêu cầu phi chức năng của Hệ thống web Quản lý Đồ án Tốt nghiệp dùng chung cho toàn Trường Đại học Giao thông Vận tải Phân hiệu tại TP. Hồ Chí Minh (UTC2).
 
-Tài liệu là cơ sở thống nhất giữa các bên liên quan (Ban Giám đốc, Phòng Đào tạo, các Khoa/Bộ môn, nhóm phát triển) và là đầu vào trực tiếp cho các hoạt động thiết kế kiến trúc, thiết kế giao diện, thiết kế cơ sở dữ liệu, lập trình và kiểm thử hệ thống. Nội dung được xây dựng dựa trên báo cáo “Phân tích thiết kế theo yêu cầu – Quản lý đồ án cơ sở, đồ án chuyên ngành” (khảo sát hiện trạng, BFD, DFD, ERD/RM) và được bổ sung các yêu cầu cần thiết để một ứng dụng web có thể vận hành thực tế.
+Tài liệu là cơ sở thống nhất giữa các bên liên quan (Ban Giám đốc, Phòng Đào tạo, các Khoa/Bộ môn, nhóm phát triển) và là đầu vào trực tiếp cho các hoạt động thiết kế kiến trúc, thiết kế giao diện, thiết kế cơ sở dữ liệu, lập trình và kiểm thử hệ thống. Nội dung được xây dựng dựa trên báo cáo “Phân tích thiết kế theo yêu cầu – Quản lý đồ án tốt nghiệp” (khảo sát hiện trạng, BFD, DFD, ERD/RM) và được bổ sung các yêu cầu cần thiết để một ứng dụng web có thể vận hành thực tế.
 
 
 ## 1.2. Phạm vi sản phẩm
@@ -67,7 +67,7 @@ Ngoài phạm vi (phiên bản 1.0): quản lý học phần/đăng ký môn h�
 | Thuật ngữ | Giải nghĩa |
 | --- | --- |
 | UTC2 | Trường Đại học Giao thông Vận tải Phân hiệu tại TP. Hồ Chí Minh |
-| CS / CN | Đồ án Cơ sở / Đồ án Chuyên ngành (gọi chung là “đồ án”) |
+| ĐATN | Đồ án Tốt nghiệp (gọi chung là “đồ án”) |
 | GVHD | Giảng viên hướng dẫn |
 | TBM | Trưởng Bộ môn |
 | BCN Khoa | Ban Chủ nhiệm Khoa |
@@ -84,7 +84,7 @@ Ngoài phạm vi (phiên bản 1.0): quản lý học phần/đăng ký môn h�
 
 ## 1.4. Tài liệu tham chiếu
 
-Báo cáo môn học “Phân tích thiết kế theo yêu cầu – Đề tài: Quản lý Đồ án cơ sở, Đồ án chuyên ngành”, UTC2, 20/05/2026 (sinh viên Dư Nguyên An, GVHD ThS. Phạm Thị Miên).
+Báo cáo môn học “Phân tích thiết kế theo yêu cầu – Đề tài: Quản lý Đồ án tốt nghiệp”, UTC2, 20/05/2026 (sinh viên Dư Nguyên An, GVHD ThS. Phạm Thị Miên).
 
 IEEE Std 830-1998 – Recommended Practice for Software Requirements Specifications (cấu trúc tham khảo).
 
@@ -267,7 +267,7 @@ Dữ liệu nền do Phòng Đào tạo quản lý toàn trường; từng Khoa 
 | FR-DM-02 | Quản lý danh mục Lớp (thuộc một ngành, có giảng viên chủ nhiệm, sĩ số), Giảng viên (mã, tên, email, SĐT, học vị, bộ môn), Sinh viên (mã, tên, ngày sinh, giới tính, email, SĐT, lớp, GPA tích lũy, trạng thái học tập). | Phòng Đào tạo | Cao |
 | FR-DM-03 | Nhập dữ liệu hàng loạt từ Excel/CSV cho Sinh viên, Giảng viên, Lớp; có bước xem trước, báo lỗi theo từng dòng và không ghi dữ liệu nếu người dùng chưa xác nhận. | Phòng Đào tạo | Cao |
 | FR-DM-04 | Quản lý Học kỳ: tên, năm học, học kỳ thứ, ngày bắt đầu/kết thúc và các mốc: hạn đăng ký, hạn nộp báo cáo, hạn bảo vệ; khoảng thời gian thực hiện đồ án (cho phép nộp báo cáo tuần). | Phòng Đào tạo, BCN Khoa | Cao |
-| FR-DM-05 | Quản lý loại học phần đồ án (Đồ án cơ sở, Đồ án chuyên ngành, tên gọi khác theo khoa) và cấu hình áp dụng cho ngành/khoa. | Phòng Đào tạo | Cao |
+| FR-DM-05 | Quản lý loại học phần đồ án (Đồ án tốt nghiệp, tên gọi khác theo khoa) và cấu hình áp dụng cho ngành/khoa. | Phòng Đào tạo | Cao |
 | FR-DM-06 | Thiết lập chỉ tiêu hướng dẫn tối đa của từng giảng viên trong từng học kỳ. | Giáo vụ Khoa, BCN Khoa | Cao |
 | FR-DM-07 | Cấu hình tham số hệ thống: ngưỡng tỷ lệ trùng lặp cho phép, ngưỡng cảnh báo chậm tiến độ, thang quy đổi điểm – xếp loại, quy tắc làm tròn, dung lượng và định dạng tệp cho phép, thời gian hết phiên. | Phòng Đào tạo, Quản trị HT | Cao |
 | FR-DM-08 | Cấu hình theo khoa: mốc thời gian riêng, biểu mẫu/tiêu chí chấm riêng nhưng phải nằm trong khung chung do Phòng Đào tạo ban hành. | BCN Khoa, Giáo vụ | Trung bình |
@@ -279,7 +279,7 @@ Dữ liệu nền do Phòng Đào tạo quản lý toàn trường; từng Khoa 
 
 | Mã YC | Mô tả yêu cầu | Tác nhân | Ưu tiên |
 | --- | --- | --- | --- |
-| FR-DT-01 | Tạo đề tài mới gồm: tên đề tài, mô tả, yêu cầu, loại đồ án (CS/CN), bộ môn, ngành/chuyên ngành phù hợp, số sinh viên tối đa, học kỳ. Đề tài mới có trạng thái “Mới tạo”. | Giảng viên | Cao |
+| FR-DT-01 | Tạo đề tài mới gồm: tên đề tài, mô tả, yêu cầu, loại đồ án (ĐATN), bộ môn, ngành/chuyên ngành phù hợp, số sinh viên tối đa, học kỳ. Đề tài mới có trạng thái “Mới tạo”. | Giảng viên | Cao |
 | FR-DT-02 | Sửa, xóa đề tài khi chưa được duyệt; đề tài đã duyệt không được xóa, chỉ được điều chỉnh qua quy trình của BCN Khoa (FR-DK-10). | Giảng viên | Cao |
 | FR-DT-03 | Gửi đề tài chờ duyệt: trạng thái chuyển “Chờ duyệt” và TBM nhận thông báo. | Giảng viên | Cao |
 | FR-DT-04 | TBM xem danh sách đề tài chờ duyệt của bộ môn, lọc theo giảng viên/học kỳ/ngành, xem chi tiết. | Trưởng bộ môn | Cao |
@@ -359,7 +359,7 @@ Dữ liệu nền do Phòng Đào tạo quản lý toàn trường; từng Khoa 
 
 | Mã YC | Mô tả yêu cầu | Tác nhân | Ưu tiên |
 | --- | --- | --- | --- |
-| FR-CD-01 | Thiết lập bộ tiêu chí chấm theo loại đồ án (CS/CN): tên/mô tả tiêu chí, thang điểm, trọng số; tổng trọng số mỗi bộ tiêu chí phải bằng 100% mới được kích hoạt. Tiêu chí được khóa khi đã có phiếu điểm. | Giáo vụ Khoa | Cao |
+| FR-CD-01 | Thiết lập bộ tiêu chí chấm theo loại đồ án (ĐATN): tên/mô tả tiêu chí, thang điểm, trọng số; tổng trọng số mỗi bộ tiêu chí phải bằng 100% mới được kích hoạt. Tiêu chí được khóa khi đã có phiếu điểm. | Giáo vụ Khoa | Cao |
 | FR-CD-02 | Thành viên Hội đồng xem danh sách sinh viên của buổi bảo vệ, hồ sơ (báo cáo, sản phẩm, nhận xét GVHD, tỷ lệ trùng lặp) và tiêu chí chấm. | Hội đồng | Cao |
 | FR-CD-03 | Thành viên chấm độc lập từng sinh viên theo từng tiêu chí, kèm ghi chú; mỗi thành viên chỉ có một phiếu cho một sinh viên. Không được xem điểm của thành viên khác cho tới khi nộp phiếu/khóa chấm. | Hội đồng | Cao |
 | FR-CD-04 | Kiểm tra dữ liệu nhập: điểm trong thang, đủ mọi tiêu chí mới được nộp phiếu; sau khi nộp phiếu bị khóa. Mở khóa chỉ do BCN Khoa/Giáo vụ thực hiện, bắt buộc ghi lý do và lưu nhật ký. | Hệ thống | Cao |
@@ -489,7 +489,7 @@ Mô hình 14 bảng của báo cáo gốc đáp ứng nghiệp vụ lõi nhưng 
 | thong_bao | Thông báo trong hệ thống và trạng thái đã đọc/đã gửi email | FR-TB-01..03 |
 | nhat_ky_he_thong | Audit log thao tác | FR-AUT-09 |
 | cau_hinh_he_thong, cau_hinh_khoa | Tham số: ngưỡng, công thức, thang quy đổi, mốc thời gian theo khoa | FR-DM-07..08 |
-| hoc_phan_do_an (hoặc cột loại đồ án) | Phân biệt Đồ án cơ sở/chuyên ngành; ràng buộc “một đề tài/học phần/học kỳ” | BR-04 |
+| hoc_phan_do_an (hoặc cột loại đồ án) | Quản lý Đồ án tốt nghiệp; ràng buộc “một đề tài/học phần/học kỳ” | BR-04 |
 | bien_ban_hoi_dong | Biên bản buổi bảo vệ | FR-HD-08 |
 | bo_tieu_chi | Bộ tiêu chí theo loại đồ án/năm học (đảm bảo tổng 100%) | FR-CD-01 |
 
@@ -611,7 +611,7 @@ Học kỳ và các mốc thời gian của kế hoạch đồ án.
 | ten_de_tai | varchar(300) |  | Không | Tên đề tài |
 | mo_ta | text |  | Có | Mô tả |
 | yeu_cau | text |  | Có | Yêu cầu đối với sinh viên |
-| loai_de_tai | varchar(20) |  | Không | CO_SO (Đồ án cơ sở) hoặc CHUYEN_NGANH |
+| loai_de_tai | varchar(20) |  | Không | CO_SO / CHUYEN_NGANH (mã nội bộ hiện hành; giao diện hiển thị Đồ án tốt nghiệp) |
 | ma_gv_de_xuat | varchar(20) | FK → giang_vien | Không | Giảng viên đề xuất |
 | ma_bo_mon | varchar(10) | FK → bo_mon | Không | Bộ môn thẩm định |
 | ma_nganh_ap_dung | varchar(10) | FK → nganh | Không | Ngành/chuyên ngành phù hợp |
