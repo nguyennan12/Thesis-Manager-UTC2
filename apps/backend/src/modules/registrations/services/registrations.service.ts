@@ -191,10 +191,18 @@ export class RegistrationsService {
       return Result.err(AppError.notFound('Bạn chưa đăng ký đề tài nào trong học kỳ hiện tại.'));
     }
 
+    const progressFlags = {
+      isReviewerScored: reg.scoreReviewer !== null && reg.scoreReviewer !== undefined,
+      isCouncilScored:
+        (reg.scoreCouncilAvg !== null && reg.scoreCouncilAvg !== undefined) ||
+        (Array.isArray(reg.detailedScores) && reg.detailedScores.length > 0),
+    };
+
     // Scores and individual rubric sheets become visible only after faculty affairs publishes them.
     if (!reg.gradesPublishedAt) {
       return Result.ok({
         ...reg,
+        ...progressFlags,
         scoreProcess: null,
         scoreReviewer: null,
         scoreCouncilAvg: null,
@@ -205,7 +213,10 @@ export class RegistrationsService {
       });
     }
 
-    return Result.ok(reg);
+    return Result.ok({
+      ...reg,
+      ...progressFlags,
+    });
   }
 
   private async resolveStudent(user: AuthenticatedUser) {

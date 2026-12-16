@@ -1,5 +1,5 @@
 // ==============================================================================
-// PROGRESS REPORTS & PLAGIARISM CHECK MODELS
+// PROGRESS REPORT MODELS
 // ==============================================================================
 
 model ProgressReport {
@@ -25,20 +25,4 @@ model ProgressReport {
   @@index([registrationId])
   @@index([status])
   @@map("progress_reports")
-}
-
-model PlagiarismResult {
-  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  registrationId       String   @map("registration_id") @db.Uuid
-  sourceRegistrationId String?  @map("source_registration_id") @db.Uuid
-  similarityPercentage Decimal  @map("similarity_percentage") @db.Decimal(5, 2)
-  matchingDetails      Json?    @map("matching_details")
-  analyzedAt           DateTime @default(now()) @map("analyzed_at") @db.Timestamptz()
-  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz()
-
-  targetRegistration Registration  @relation("TargetPlagiarism", fields: [registrationId], references: [id], onDelete: Cascade)
-  sourceRegistration Registration? @relation("SourcePlagiarism", fields: [sourceRegistrationId], references: [id], onDelete: SetNull)
-
-  @@index([registrationId])
-  @@map("plagiarism_results")
 }

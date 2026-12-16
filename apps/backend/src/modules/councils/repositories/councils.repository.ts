@@ -45,6 +45,13 @@ export class CouncilsRepository {
             advisorLecturer: {
               select: { id: true, code: true, fullName: true },
             },
+            detailedScores: {
+              select: {
+                lecturerId: true,
+                score: true,
+                criterion: { select: { weight: true } },
+              },
+            },
           },
         },
       },
@@ -106,6 +113,13 @@ export class CouncilsRepository {
               },
               advisorLecturer: {
                 select: { id: true, code: true, fullName: true },
+              },
+              detailedScores: {
+                select: {
+                  lecturerId: true,
+                  score: true,
+                  criterion: { select: { weight: true } },
+                },
               },
             },
           },

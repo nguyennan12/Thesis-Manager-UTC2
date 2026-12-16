@@ -95,6 +95,27 @@ export class ProgressService {
     return Result.ok(reports);
   }
 
+  async getAdvisedReports(user: AuthenticatedUser): Promise<Result<any[]>> {
+    if (!user.lecturerId) {
+      return Result.err(AppError.forbidden('Chỉ giảng viên mới có danh sách sinh viên hướng dẫn.'));
+    }
+    const registrations = await this.prisma.registration.findMany({
+      where: {
+        advisorLecturerId: user.lecturerId,
+        semester: { isCurrent: true },
+        status: { not: RegistrationStatus.CANCELLED },
+      },
+      select: {
+        id: true, status: true,
+        student: { select: { code: true, fullName: true } },
+        topic: { select: { titleVi: true } },
+        progressReports: { orderBy: { weekNumber: 'asc' } },
+      },
+      orderBy: { student: { code: 'asc' } },
+    });
+    return Result.ok(registrations);
+  }
+
   async reviewReport(
     id: string,
     dto: ReviewProgressReportDto,

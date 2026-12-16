@@ -1,10 +1,10 @@
 // ==============================================================================
-// PROGRESS REPOSITORY (Data Access Layer for Progress Reports & Plagiarism)
+// PROGRESS REPOSITORY (Data Access Layer for Progress Reports)
 // ==============================================================================
 
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../database/prisma.service';
-import { Prisma, ProgressReport, PlagiarismResult, RegistrationStatus } from '@prisma/client';
+import { Prisma, ProgressReport, RegistrationStatus } from '@prisma/client';
 
 @Injectable()
 export class ProgressRepository {
@@ -97,39 +97,6 @@ export class ProgressRepository {
         },
       },
       orderBy: { createdAt: 'desc' },
-    });
-  }
-
-  async findPlagiarismByRegistrationId(registrationId: string): Promise<PlagiarismResult | null> {
-    return this.prisma.plagiarismResult.findFirst({
-      where: { registrationId },
-      orderBy: { analyzedAt: 'desc' },
-    });
-  }
-
-  async upsertPlagiarismResult(
-    registrationId: string,
-    similarityPercentage: number,
-    matchingDetails?: any,
-  ): Promise<PlagiarismResult> {
-    const existing = await this.findPlagiarismByRegistrationId(registrationId);
-    if (existing) {
-      return this.prisma.plagiarismResult.update({
-        where: { id: existing.id },
-        data: {
-          similarityPercentage: new Prisma.Decimal(similarityPercentage.toString()),
-          matchingDetails: matchingDetails || undefined,
-          analyzedAt: new Date(),
-        },
-      });
-    }
-
-    return this.prisma.plagiarismResult.create({
-      data: {
-        registrationId,
-        similarityPercentage: new Prisma.Decimal(similarityPercentage.toString()),
-        matchingDetails: matchingDetails || undefined,
-      },
     });
   }
 }

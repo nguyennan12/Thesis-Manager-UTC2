@@ -13,6 +13,7 @@ import { seedSemesters } from './seeds/semesters.seed';
 import { seedLecturers } from './seeds/lecturers.seed';
 import { seedClassesAndStudents } from './seeds/classes-students.seed';
 import { seedAccounts } from './seeds/accounts.seed';
+import { seedCouncilScenarios } from './seeds/council-scenarios.seed';
 
 // Load .env from multiple probable locations in monorepo
 const envPaths = [
@@ -81,6 +82,9 @@ async function main() {
   console.log('\n[Seed] Step 8/8: Seeding Topics, Registrations, Progress & Councils...');
   const { seedTopicsAndRegistrations } = await import('./seeds/topics-registrations.seed');
   await seedTopicsAndRegistrations(prisma, departmentMap, majorMap, lecturerMap, studentMap, semester.id);
+
+  const councilScenarios = await seedCouncilScenarios(prisma, semester.id);
+  console.log(`[Seed] Council demo scenarios: ${councilScenarios.created} added, ${councilScenarios.preserved} preserved.`);
 
   const duration = ((Date.now() - startTime) / 1000).toFixed(2);
   console.log('\n====================================================================');

@@ -12,6 +12,7 @@ import { CreateCouncilDto, QueryCouncilDto, AssignStudentsToCouncilDto } from '.
 import { Result, AppError } from '../../../common/utils';
 import { Council, CouncilRole, RegistrationStatus } from '@prisma/client';
 import { PaginatedResult } from '../../../common/helpers/pagination.helper';
+import { GradeCalculatorHelper } from '../helpers/grade-calculator.helper';
 
 @Injectable()
 export class CouncilsService {
@@ -142,6 +143,18 @@ export class CouncilsService {
       if (reg.status !== RegistrationStatus.QUALIFIED_DEFENSE) {
         return Result.err(
           AppError.badRequest(`Sinh viên ${reg.student.fullName} (${reg.student.code}) chưa được GVHD xác nhận đủ điều kiện bảo vệ (QUALIFIED_DEFENSE).`),
+        );
+      }
+
+      // Điều kiện vòng phản biện: Phải có điểm phản biện và đạt >= 5.0 mới được đưa ra Hội đồng
+      if (reg.scoreReviewer === null || reg.scoreReviewer === undefined) {
+        return Result.err(
+          AppError.badRequest(`Sinh viên ${reg.student.fullName} (${reg.student.code}) chưa có điểm Giảng viên phản biện nên chưa thể phân công vào Hội đồng.`),
+        );
+      }
+      if (Number(reg.scoreReviewer) < GradeCalculatorHelper.MIN_PASS_SCORE) {
+        return Result.err(
+          AppError.badRequest(`Sinh viên ${reg.student.fullName} (${reg.student.code}) có điểm phản biện dưới ${GradeCalculatorHelper.MIN_PASS_SCORE.toFixed(1)} (không đạt), không đủ điều kiện bảo vệ trước Hội đồng.`),
         );
       }
 

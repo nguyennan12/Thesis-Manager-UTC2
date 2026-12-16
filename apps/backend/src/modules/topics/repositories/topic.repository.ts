@@ -21,6 +21,9 @@ export class TopicRepository {
     return this.prisma.topic.findUnique({
       where: { id },
       include: {
+        reviewerLecturer: {
+          select: { id: true, code: true, fullName: true, degree: true },
+        },
         proposerLecturer: {
           select: {
             id: true,
@@ -105,6 +108,9 @@ export class TopicRepository {
         take: limit,
         orderBy: [{ createdAt: 'desc' }],
         include: {
+          reviewerLecturer: {
+            select: { id: true, code: true, fullName: true, degree: true },
+          },
           proposerLecturer: {
             select: { id: true, code: true, fullName: true, degree: true },
           },

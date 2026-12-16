@@ -28,6 +28,14 @@ import { CreateProgressReportDto, ReviewProgressReportDto } from '../dto/progres
 export class ProgressController {
   constructor(private readonly progressService: ProgressService) {}
 
+  @Get('advised-reports')
+  @RequirePermissions('progress:read_reports')
+  @ApiOperation({ summary: 'GVHD xem báo cáo tuần của sinh viên mình hướng dẫn trong học kỳ hiện tại' })
+  async getAdvisedReports(@CurrentUser() user: AuthenticatedUser) {
+    const result = await this.progressService.getAdvisedReports(user);
+    return result.unwrap();
+  }
+
   @Post('reports')
   @RequirePermissions('progress:submit_report')
   @ApiOperation({ summary: 'Sinh viên nộp báo cáo tiến độ tuần' })

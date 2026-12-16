@@ -9,7 +9,8 @@ import { AuthenticatedUser } from '../../../common/interfaces/jwt-payload.interf
 import { AssignReviewerDto, ScoreReviewerDto } from '../dto/reviewer.dto';
 import { Result, AppError } from '../../../common/utils';
 import { ROLES } from '../../../common/constants/roles.constant';
-import { Prisma, Topic } from '@prisma/client';
+import { Prisma, RegistrationStatus, Topic } from '@prisma/client';
+import { GradeCalculatorHelper } from '../helpers/grade-calculator.helper';
 
 @Injectable()
 export class ReviewersService {
@@ -80,11 +81,51 @@ export class ReviewersService {
       );
     }
 
+    if (reg.gradesPublishedAt) {
+      return Result.err(
+        AppError.badRequest('Kết quả học phần đã được công bố, không thể chỉnh sửa điểm phản biện trực tiếp.'),
+      );
+    }
+
+    const canEditFailedReview =
+      reg.status === RegistrationStatus.FAILED && !reg.councilId;
+    if (reg.status !== RegistrationStatus.QUALIFIED_DEFENSE && !canEditFailedReview) {
+      return Result.err(
+        AppError.badRequest('Sinh viên phải được GVHD xác nhận đủ điều kiện bảo vệ (QUALIFIED_DEFENSE) trước khi chấm phản biện.'),
+      );
+    }
+
+    const isReviewerFailed = dto.scoreReviewer < GradeCalculatorHelper.MIN_PASS_SCORE;
+    const failedFinalScore = GradeCalculatorHelper.calculateFinalScore(
+      Number(reg.scoreProcess ?? 0),
+      dto.scoreReviewer,
+      0,
+    );
+
     const updated = await this.prisma.registration.update({
       where: { id: registrationId },
-      data: {
-        scoreReviewer: new Prisma.Decimal(dto.scoreReviewer.toString()),
-      },
+      data: isReviewerFailed
+        ? {
+            scoreReviewer: new Prisma.Decimal(dto.scoreReviewer.toString()),
+            councilId: null,
+            scoreCouncilAvg: new Prisma.Decimal('0.00'),
+            scoreFinal: new Prisma.Decimal(failedFinalScore.toString()),
+            gradeScale4: new Prisma.Decimal('0.00'),
+            gradeLetter: 'F',
+            status: RegistrationStatus.FAILED,
+          }
+        : {
+            scoreReviewer: new Prisma.Decimal(dto.scoreReviewer.toString()),
+            ...(canEditFailedReview
+              ? {
+                  status: RegistrationStatus.QUALIFIED_DEFENSE,
+                  scoreCouncilAvg: null,
+                  scoreFinal: null,
+                  gradeScale4: null,
+                  gradeLetter: null,
+                }
+              : {}),
+          },
     });
 
     this.auditLogsService.record({
@@ -92,7 +133,11 @@ export class ReviewersService {
       endpoint: `/api/v1/reviewers/${registrationId}/score`,
       httpMethod: 'PATCH',
       accountId: user.sub,
-      payload: { registrationId, scoreReviewer: dto.scoreReviewer },
+      payload: {
+        registrationId,
+        scoreReviewer: dto.scoreReviewer,
+        notes: dto.notes ?? null,
+      },
     });
 
     return Result.ok(updated);
@@ -107,40 +152,58 @@ export class ReviewersService {
       ? { topic: { reviewerLecturerId: { not: null } } }
       : { topic: { reviewerLecturerId: user.lecturerId } };
 
-    const registrations = await this.prisma.registration.findMany({
-      where: whereClause,
-      include: {
-        student: true,
-        topic: {
-          include: {
-            proposerLecturer: true,
-            department: true,
+    const [registrations, reviewLogs] = await Promise.all([
+      this.prisma.registration.findMany({
+        where: whereClause,
+        include: {
+          student: true,
+          advisorLecturer: true,
+          topic: {
+            include: {
+              proposerLecturer: true,
+              department: true,
+            },
           },
         },
-        targetPlagiarisms: {
-          orderBy: { createdAt: 'desc' },
-          take: 1,
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+        orderBy: { createdAt: 'desc' },
+      }),
+      this.prisma.auditLog.findMany({
+        where: { action: 'REVIEWER_SCORE_SUBMITTED' },
+        orderBy: { createdAt: 'desc' },
+        select: { payload: true },
+      }),
+    ]);
 
-    const items = registrations.map((r) => ({
-      id: r.id,
-      registrationId: r.id,
-      topicId: r.topicId,
-      topicCode: r.topic.code,
-      topicTitle: r.topic.titleVi,
-      studentCode: r.student.code,
-      studentName: r.student.fullName,
-      proposerName: r.topic.proposerLecturer?.fullName || 'GV Hướng dẫn',
-      departmentName: r.topic.department?.name || 'Bộ môn',
-      reportUrl: r.reportSubmissionUrl,
-      plagiarismRate: r.targetPlagiarisms[0] ? Number(r.targetPlagiarisms[0].similarityPercentage) : 0,
-      score: r.scoreReviewer ? Number(r.scoreReviewer) : null,
-      comment: r.advisorFeedback,
-      status: r.scoreReviewer !== null ? 'GRADED' : 'PENDING',
-    }));
+    const reviewerNotesMap = new Map<string, string>();
+    for (const log of reviewLogs) {
+      const payload = log.payload as Record<string, unknown> | null;
+      const regId = typeof payload?.registrationId === 'string' ? payload.registrationId : null;
+      if (!regId || reviewerNotesMap.has(regId)) continue;
+      if (typeof payload?.notes === 'string' && payload.notes.trim()) {
+        reviewerNotesMap.set(regId, payload.notes);
+      }
+    }
+
+    const items = registrations.map((r) => {
+      const supervisorName =
+        r.advisorLecturer?.fullName || r.topic.proposerLecturer?.fullName || 'GV Hướng dẫn';
+      return {
+        id: r.id,
+        registrationId: r.id,
+        topicId: r.topicId,
+        topicCode: r.topic.code,
+        topicTitle: r.topic.titleVi,
+        studentCode: r.student.code,
+        studentName: r.student.fullName,
+        proposerName: supervisorName,
+        supervisorName,
+        departmentName: r.topic.department?.name || 'Bộ môn',
+        reportUrl: r.reportSubmissionUrl,
+        score: r.scoreReviewer ? Number(r.scoreReviewer) : null,
+        comment: reviewerNotesMap.get(r.id) ?? null,
+        status: r.scoreReviewer !== null ? 'GRADED' : 'PENDING',
+      };
+    });
 
     return Result.ok(items);
   }

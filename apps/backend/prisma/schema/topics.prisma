@@ -66,8 +66,6 @@ model Registration {
   council           Council?           @relation(fields: [councilId], references: [id], onDelete: SetNull)
   progressReports   ProgressReport[]
   detailedScores    DetailedScore[]
-  targetPlagiarisms PlagiarismResult[] @relation("TargetPlagiarism")
-  sourcePlagiarisms PlagiarismResult[] @relation("SourcePlagiarism")
   changeRequests    ChangeRequest[]
   gradeAppeals      GradeAppeal[]
 

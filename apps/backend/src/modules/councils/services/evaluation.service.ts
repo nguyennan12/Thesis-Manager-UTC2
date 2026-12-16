@@ -41,6 +41,33 @@ export class EvaluationService {
       return Result.err(AppError.badRequest('Sinh viên này chưa được phân công vào bất kỳ hội đồng bảo vệ nào.'));
     }
 
+    if (reg.gradesPublishedAt) {
+      return Result.err(
+        AppError.badRequest('Kết quả đã được công bố, không thể tự ý sửa phiếu chấm. Vui lòng xử lý qua quy trình phúc khảo.'),
+      );
+    }
+
+    if (
+      reg.status !== RegistrationStatus.QUALIFIED_DEFENSE &&
+      reg.status !== RegistrationStatus.DEFENDED
+    ) {
+      return Result.err(
+        AppError.badRequest('Hồ sơ hiện không ở trạng thái đủ điều kiện bảo vệ trước Hội đồng.'),
+      );
+    }
+
+    if (
+      reg.scoreReviewer === null ||
+      reg.scoreReviewer === undefined ||
+      Number(reg.scoreReviewer) < GradeCalculatorHelper.MIN_PASS_SCORE
+    ) {
+      return Result.err(
+        AppError.badRequest(
+          `Sinh viên chưa có điểm phản biện đạt chuẩn (>= ${GradeCalculatorHelper.MIN_PASS_SCORE.toFixed(1)}), không được chấm điểm Hội đồng.`,
+        ),
+      );
+    }
+
     // Kiểm tra người chấm phải là thành viên trong Hội đồng
     const lecturerId = user.lecturerId;
     const isMember = lecturerId && reg.council.members.some((m) => m.lecturerId === lecturerId);
@@ -54,7 +81,7 @@ export class EvaluationService {
 
     const scorerId = lecturerId || reg.council.members[0].lecturerId;
 
-    await this.txManager.run(async (tx) => {
+    const scoreCouncilAvg = await this.txManager.run(async (tx) => {
       for (const item of dto.scores) {
         await this.councilsRepo.upsertDetailedScore(
           dto.registrationId,
@@ -65,6 +92,19 @@ export class EvaluationService {
           tx,
         );
       }
+
+      const allScores = await tx.detailedScore.findMany({
+        where: { registrationId: dto.registrationId },
+        include: { criterion: { select: { weight: true } } },
+      });
+
+      const councilAvg = this.computeCouncilAverage(allScores);
+      await tx.registration.update({
+        where: { id: dto.registrationId },
+        data: { scoreCouncilAvg: new Prisma.Decimal(councilAvg.toString()) },
+      });
+
+      return councilAvg;
     });
 
     this.auditLogsService.record({
@@ -72,10 +112,14 @@ export class EvaluationService {
       endpoint: '/api/v1/evaluation/scores',
       httpMethod: 'POST',
       accountId: user.sub,
-      payload: { registrationId: dto.registrationId, criterionCount: dto.scores.length },
+      payload: {
+        registrationId: dto.registrationId,
+        criterionCount: dto.scores.length,
+        scoreCouncilAvg,
+      },
     });
 
-    return Result.ok({ success: true, count: dto.scores.length });
+    return Result.ok({ success: true, count: dto.scores.length, scoreCouncilAvg });
   }
 
   async calculateFinalGrade(
@@ -85,7 +129,9 @@ export class EvaluationService {
     const reg = await this.prisma.registration.findUnique({
       where: { id: registrationId },
       include: {
-        detailedScores: true,
+        detailedScores: {
+          include: { criterion: { select: { weight: true } } },
+        },
         student: true,
         council: { include: { members: true } },
       },
@@ -93,6 +139,10 @@ export class EvaluationService {
 
     if (!reg) {
       return Result.err(AppError.notFound(`Không tìm thấy hồ sơ đồ án với ID '${registrationId}'.`));
+    }
+
+    if (reg.gradesPublishedAt) {
+      return Result.err(AppError.badRequest('Điểm của hồ sơ này đã được công bố, không thể chốt lại trực tiếp.'));
     }
 
     if (reg.scoreProcess === null || reg.scoreProcess === undefined) {
@@ -107,12 +157,17 @@ export class EvaluationService {
       return Result.err(AppError.badRequest('Hội đồng bảo vệ chưa nhập điểm tiêu chí nào cho sinh viên này.'));
     }
 
-    // Tính điểm trung bình của Hội đồng (lấy trung bình cộng tất cả các điểm tiêu chí)
-    let totalScore = 0;
-    for (const s of reg.detailedScores) {
-      totalScore += Number(s.score);
+    const totalCouncilMembers = reg.council?.members?.length ?? 0;
+    const scoredCouncilMembers = new Set(reg.detailedScores.map((s) => s.lecturerId)).size;
+    if (totalCouncilMembers > 0 && scoredCouncilMembers < totalCouncilMembers) {
+      return Result.err(
+        AppError.badRequest(
+          `Cần đủ ${totalCouncilMembers}/${totalCouncilMembers} thành viên Hội đồng chấm Rubric trước khi chốt điểm (hiện mới có ${scoredCouncilMembers}/${totalCouncilMembers}).`,
+        ),
+      );
     }
-    const scoreCouncilAvg = Math.round((totalScore / reg.detailedScores.length) * 100) / 100;
+
+    const scoreCouncilAvg = this.computeCouncilAverage(reg.detailedScores);
 
     // BR-C5: Tính điểm tổng kết theo công thức: 30% GVHD + 20% GVPB + 50% Hội đồng
     const scoreProcessNum = Number(reg.scoreProcess);
@@ -123,8 +178,12 @@ export class EvaluationService {
       scoreCouncilAvg,
     );
 
-    // BR-C6: Quy đổi sang thang 4 và thang điểm chữ UTC2
-    const gradeResult = GradeCalculatorHelper.convertToScale4AndLetter(scoreFinal);
+    // BR-C6 + Điểm liệt thành phần: bất kỳ thành phần < 5.0 đều không đạt (F)
+    const gradeResult = GradeCalculatorHelper.convertToScale4AndLetter(scoreFinal, {
+      scoreProcess: scoreProcessNum,
+      scoreReviewer: scoreReviewerNum,
+      scoreCouncilAvg,
+    });
 
     const updated = await this.prisma.registration.update({
       where: { id: registrationId },
@@ -340,7 +399,11 @@ export class EvaluationService {
       if (newCouncilAverage < 0 || newCouncilAverage > 10) {
         return Result.err(AppError.badRequest('Điểm tổng kết mới không tương thích với điểm thành phần hiện có.'));
       }
-      const converted = GradeCalculatorHelper.convertToScale4AndLetter(newFinalScore);
+      const converted = GradeCalculatorHelper.convertToScale4AndLetter(newFinalScore, {
+        scoreProcess: Number(registration.scoreProcess),
+        scoreReviewer: Number(registration.scoreReviewer),
+        scoreCouncilAvg: newCouncilAverage,
+      });
       await this.prisma.$transaction(async (tx) => {
         await tx.registration.update({
           where: { id: registration.id },
@@ -388,5 +451,44 @@ export class EvaluationService {
       payload: { appealId, decision: dto.decision, newFinalScore: dto.newFinalScore },
     });
     return Result.ok(resolved);
+  }
+
+  /**
+   * Tính điểm trung bình Hội đồng từ phiếu chấm Rubric của các thành viên.
+   * Mỗi thành viên tính trung bình có trọng số theo tiêu chí, sau đó lấy trung bình cộng giữa các thành viên.
+   */
+  private computeCouncilAverage(
+    detailedScores: Array<{
+      lecturerId: string;
+      score: Prisma.Decimal | number;
+      criterion?: { weight?: Prisma.Decimal | number | null } | null;
+    }>,
+  ): number {
+    const byLecturer = new Map<string, Array<{ score: number; weight: number }>>();
+
+    for (const item of detailedScores) {
+      const list = byLecturer.get(item.lecturerId) ?? [];
+      list.push({
+        score: Number(item.score),
+        weight: item.criterion?.weight !== undefined && item.criterion?.weight !== null ? Number(item.criterion.weight) : 0,
+      });
+      byLecturer.set(item.lecturerId, list);
+    }
+
+    const memberScores: number[] = [];
+    for (const items of byLecturer.values()) {
+      const weightSum = items.reduce((acc, cur) => acc + cur.weight, 0);
+      if (weightSum > 0) {
+        const weightedSum = items.reduce((acc, cur) => acc + cur.score * cur.weight, 0);
+        memberScores.push(weightedSum / weightSum);
+      } else {
+        const simpleSum = items.reduce((acc, cur) => acc + cur.score, 0);
+        memberScores.push(simpleSum / items.length);
+      }
+    }
+
+    if (memberScores.length === 0) return 0;
+    const avg = memberScores.reduce((acc, cur) => acc + cur, 0) / memberScores.length;
+    return Math.round(avg * 100) / 100;
   }
 }
