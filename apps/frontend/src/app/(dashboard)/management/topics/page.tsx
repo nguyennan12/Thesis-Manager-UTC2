@@ -28,8 +28,6 @@ export default function ManagementTopicsPage() {
     pendingCount,
     approvedCount,
     processingId,
-    message,
-    setMessage,
     isLoading,
     isSubmitting,
     isAssignModalOpen,
@@ -84,16 +82,6 @@ export default function ManagementTopicsPage() {
           </span>
         </div>
       </div>
-
-      {/* Thông báo */}
-      {message && (
-        <div className="rounded border border-blue-200 bg-blue-50 p-3 text-xs text-[#0043ce] flex items-center justify-between">
-          <span>• {message}</span>
-          <button onClick={() => setMessage(null)} className="font-bold text-xs hover:underline">
-            Đóng
-          </button>
-        </div>
-      )}
 
       {/* 2. Thanh lọc trạng thái */}
       <div className="flex items-center gap-2 text-xs">
@@ -162,6 +150,7 @@ export default function ManagementTopicsPage() {
                   <TableHead className="w-28">Mã Đề Tài</TableHead>
                   <TableHead>Tên Đề Tài &amp; Nội Dung</TableHead>
                   <TableHead className="w-36">GV Hướng Dẫn</TableHead>
+                  <TableHead className="w-40">GV Phản Biện</TableHead>
                   <TableHead className="w-24 text-center">Chỉ Tiêu</TableHead>
                   <TableHead className="w-28 text-center">Trạng Thái</TableHead>
                   <TableHead className="w-56 text-right">Thao Tác Quản Lý</TableHead>
@@ -188,14 +177,14 @@ export default function ManagementTopicsPage() {
                         <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
                           {top.description}
                         </p>
-                        {top.reviewerName && (
-                          <div className="text-[11px] text-[#0043ce] mt-1 bg-blue-50/60 border border-blue-100 px-2 py-0.5 rounded inline-block">
-                            GVPB phản biện: <b>{top.reviewerName}</b>
-                          </div>
-                        )}
                       </TableCell>
                       <TableCell className="text-xs text-slate-700">
                         {top.supervisorName || 'Giảng viên'}
+                      </TableCell>
+                      <TableCell className="text-xs">
+                        {top.reviewerName ? <div className="font-medium text-[#0043ce]">{top.reviewerName}</div>
+                          : top.reviewerId ? <span className="text-slate-600">Đã phân công</span>
+                          : <span className="text-slate-400 italic">Chưa phân công</span>}
                       </TableCell>
                       <TableCell className="text-center font-mono text-xs text-slate-700">
                         {top.maxStudents} SV
@@ -220,7 +209,11 @@ export default function ManagementTopicsPage() {
                             ? 'Chờ BCN Khoa'
                             : isPending
                             ? 'Chờ Trưởng BM'
-                            : 'Từ chối'}
+                            : top.status === 'REJECTED'
+                            ? 'Từ chối'
+                            : top.status === 'DRAFT'
+                            ? 'Bản nháp'
+                            : top.status}
                         </span>
                       </TableCell>
                       <TableCell className="text-right">
@@ -252,12 +245,20 @@ export default function ManagementTopicsPage() {
                               onClick={() => handleOpenAssignReviewerModal(top)}
                               className="text-xs font-semibold text-[#0043ce] bg-blue-50 border border-blue-200 hover:bg-blue-100 px-2.5 py-1 rounded transition-colors"
                             >
-                              {top.reviewerName ? 'Đổi GVPB' : '+ Phân Công GVPB'}
+                              {top.reviewerId ? 'Đổi GVPB' : '+ Phân Công GVPB'}
                             </button>
                           </div>
                         ) : (
                           <span className="text-xs text-utc2-text-muted italic">
-                            Đã từ chối
+                            {top.status === 'REJECTED'
+                              ? 'Đã từ chối'
+                              : isApproved
+                              ? 'Đã hoàn tất phê duyệt'
+                              : top.status === 'DRAFT'
+                              ? 'Chưa gửi thẩm định'
+                              : top.status === 'PENDING_DEAN'
+                              ? 'Chờ cấp khoa phê duyệt'
+                              : 'Không có thao tác'}
                           </span>
                         )}
                       </TableCell>
@@ -291,7 +292,7 @@ export default function ManagementTopicsPage() {
               </button>
             </div>
 
-            <form onSubmit={handleAssignReviewerSubmit} className="p-4 space-y-4 text-xs">
+            <form onSubmit={handleAssignReviewerSubmit} noValidate className="p-4 space-y-4 text-xs">
               <div className="rounded border border-slate-200 bg-slate-50 p-3 space-y-1">
                 <div className="font-semibold text-slate-900 leading-snug">
                   Đề tài: {selectedTopicForReviewer.titleVi}
@@ -300,11 +301,12 @@ export default function ManagementTopicsPage() {
                   Mã đề tài: <b className="font-mono">{selectedTopicForReviewer.code}</b> • GVHD:{' '}
                   <b className="text-red-700">{selectedTopicForReviewer.supervisorName || 'N/A'}</b>
                 </div>
+                <div className="text-[#0043ce]">GVPB hiện tại: <b>{selectedTopicForReviewer.reviewerName || (selectedTopicForReviewer.reviewerId ? 'Đã phân công' : 'Chưa phân công')}</b></div>
               </div>
 
               <div>
                 <label className="block font-semibold text-slate-800 mb-1">
-                  Chọn Giảng viên phản biện (Trong danh sách giảng viên Bộ môn):
+                  Chọn giảng viên phản biện:
                 </label>
                 <select
                   value={selectedReviewerId}
@@ -314,7 +316,7 @@ export default function ManagementTopicsPage() {
                 >
                   <option value="">-- Chọn giảng viên phản biện --</option>
                   {departmentLecturers
-                    .filter((l) => l.fullName !== selectedTopicForReviewer.supervisorName)
+                    .filter((l) => l.id !== selectedTopicForReviewer.supervisorId)
                     .map((lec) => (
                       <option key={lec.id} value={lec.id}>
                         {lec.fullName} ({lec.code}) - {lec.email}

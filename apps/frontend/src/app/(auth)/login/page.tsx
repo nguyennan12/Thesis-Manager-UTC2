@@ -86,7 +86,7 @@ export default function LoginPage() {
               Nền tảng số hóa quản lý & thẩm định Khóa luận Tốt nghiệp
             </h2>
             <p className="text-sm text-blue-100/90 leading-relaxed">
-              Giải pháp toàn trình chuẩn hóa quy trình phân công hướng dẫn, giám sát tiến độ tuần, kiểm tra trùng lặp báo cáo và điều hành hội đồng chấm bảo vệ trực tiếp.
+              Giải pháp toàn trình chuẩn hóa quy trình phân công hướng dẫn, giám sát tiến độ tuần, thẩm định báo cáo toàn văn và điều hành hội đồng chấm bảo vệ trực tiếp.
             </p>
           </div>
 
@@ -109,9 +109,9 @@ export default function LoginPage() {
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-semibold text-white">Kiểm Tra Đạo Văn & Báo Cáo Định Kỳ</h4>
+                <h4 className="text-xs font-semibold text-white">Báo Cáo Định Kỳ & Xét Duyệt Bảo Vệ</h4>
                 <p className="text-[11px] text-blue-200/80 mt-0.5">
-                  Giám sát tiến độ 10 tuần, phát hiện tỉ lệ trùng lặp học thuật vượt ngưỡng 20%.
+                  Theo dõi báo cáo tiến độ, nộp toàn văn và xét duyệt điều kiện bảo vệ.
                 </p>
               </div>
             </div>
@@ -323,7 +323,7 @@ export default function LoginPage() {
                     className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-rose-50/80 hover:bg-rose-100/90 text-rose-800 border border-rose-200/80 text-[11px] font-semibold text-left transition-colors"
                   >
                     <span>⚠️</span>
-                    <span className="truncate">SV: Đạo văn 32.4%</span>
+                    <span className="truncate">SV: Chưa đủ điều kiện bảo vệ</span>
                   </button>
                   <button
                     type="button"

@@ -25,7 +25,6 @@ import {
   FileText,
   UserCheck,
   ChevronRight,
-  ShieldAlert,
 } from 'lucide-react';
 
 export interface LecturerWorkspaceProps {
@@ -212,7 +211,7 @@ export const LecturerWorkspace: React.FC<LecturerWorkspaceProps> = ({ data }) =>
               </div>
 
               <Link
-                href="/lecturer/topics"
+                href="/lecturer/progress"
                 className="text-xs text-[#0043ce] hover:text-[#002d9c] font-semibold flex items-center gap-1"
               >
                 <span>Xem tất cả ({pendingReports.length})</span>
@@ -265,7 +264,7 @@ export const LecturerWorkspace: React.FC<LecturerWorkspaceProps> = ({ data }) =>
                         </TableCell>
                         <TableCell className="text-right whitespace-nowrap">
                           <Link
-                            href={`/lecturer/topics?reportId=${r.id}`}
+                            href={`/lecturer/progress?reportId=${r.id}`}
                             className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-gradient-to-r from-[#0f62fe] to-[#0043ce] hover:from-[#0043ce] hover:to-[#002d9c] px-3 py-1.5 rounded-md shadow-xs transition-all"
                           >
                             <span>Nhận xét</span>
@@ -304,8 +303,6 @@ export const LecturerWorkspace: React.FC<LecturerWorkspaceProps> = ({ data }) =>
                 </div>
               ) : (
                 reviewTopics.map((rev) => {
-                  const isHighPlagiarism = (rev.plagiarismRate || 0) > 20;
-
                   return (
                     <div
                       key={rev.id}
@@ -315,18 +312,6 @@ export const LecturerWorkspace: React.FC<LecturerWorkspaceProps> = ({ data }) =>
                         <span className="font-mono text-[11px] font-bold text-[#0043ce] bg-blue-50 border border-blue-200/80 px-2 py-0.5 rounded-md">
                           {rev.topicCode}
                         </span>
-
-                        {isHighPlagiarism ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">
-                            <ShieldAlert className="w-3 h-3 text-rose-600" />
-                            Đạo văn: {rev.plagiarismRate}%
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
-                            <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                            Đạo văn: {rev.plagiarismRate}%
-                          </span>
-                        )}
                       </div>
 
                       <h5 className="text-xs font-semibold text-slate-900 line-clamp-2 leading-relaxed">

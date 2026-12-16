@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { registrationService } from '@/services/registration.service';
-import { submissionService, PlagiarismResultData } from '@/services/submission.service';
+import { submissionService } from '@/services/submission.service';
 
 export function useStudentSubmission() {
   const queryClient = useQueryClient();
@@ -56,14 +56,7 @@ export function useStudentSubmission() {
     queryFn: () => registrationService.getMyRegistration(),
   });
 
-  // 2. Fetch kết quả đạo văn nếu đã nộp
-  const { data: plagiarism = null, isLoading: isPlagiarismLoading } = useQuery<PlagiarismResultData | null>({
-    queryKey: ['student-plagiarism', myRegistration?.id],
-    queryFn: () => submissionService.getPlagiarismResult(myRegistration?.id || ''),
-    enabled: !!myRegistration?.id,
-  });
-
-  // 3. Mutation nộp báo cáo toàn văn
+  // 2. Mutation nộp báo cáo toàn văn
   const submitMutation = useMutation({
     mutationFn: () =>
       submissionService.submitThesis({
@@ -73,9 +66,8 @@ export function useStudentSubmission() {
         demoUrl: demoUrl || undefined,
       }),
     onSuccess: () => {
-      setMessage('Nộp báo cáo toàn văn thành công! Hệ thống đang kích hoạt quét đạo văn Turnitin.');
+      setMessage('Nộp báo cáo toàn văn thành công! Hồ sơ đang chờ GVHD xét duyệt.');
       queryClient.invalidateQueries({ queryKey: ['student-my-reg'] });
-      queryClient.invalidateQueries({ queryKey: ['student-plagiarism'] });
     },
     onError: (err: any) => {
       const msg = err.response?.data?.message || 'Có lỗi xảy ra khi nộp báo cáo toàn văn.';
@@ -94,7 +86,6 @@ export function useStudentSubmission() {
 
   return {
     myRegistration,
-    plagiarism,
     reportUrl,
     setReportUrl,
     presentationUrl,
@@ -105,7 +96,7 @@ export function useStudentSubmission() {
     setDemoUrl,
     message,
     setMessage,
-    isLoading: isRegLoading || isPlagiarismLoading,
+    isLoading: isRegLoading,
     isSubmitting: submitMutation.isPending,
     isUploading,
     uploadedReportName,

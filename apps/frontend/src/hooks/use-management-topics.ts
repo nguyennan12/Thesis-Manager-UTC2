@@ -2,6 +2,8 @@
 
 import { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/components/feedback/toast-provider';
+import { getErrorMessage } from '@/lib/error-message';
 import { topicService } from '@/services/topic.service';
 import { councilService } from '@/services/council.service';
 import { TopicItem } from '@/types/topic';
@@ -21,7 +23,7 @@ export function useManagementTopics(
   const queryClient = useQueryClient();
   const [filterStatus, setFilterStatus] = useState<string>('ALL');
   const [processingId, setProcessingId] = useState<string | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
+  const { success, error } = useToast();
 
   // State cho Modal Phân công Giảng viên phản biện (GVPB)
   const [isAssignModalOpen, setIsAssignModalOpen] = useState(false);
@@ -53,12 +55,11 @@ export function useManagementTopics(
       ? topicService.approveByDean(topicId, { status, rejectionReason })
       : topicService.reviewTopic(topicId, { status, rejectionReason }),
     onSuccess: (_, vars) => {
-      setMessage(`Đã ${vars.status === 'APPROVED' ? 'phê duyệt' : 'từ chối'} đề tài thành công!`);
+      success(`Đã ${vars.status === 'APPROVED' ? 'phê duyệt' : 'từ chối'} đề tài thành công!`);
       queryClient.invalidateQueries({ queryKey: ['management-topics'] });
     },
     onError: (err: any) => {
-      const msg = err.response?.data?.message || 'Có lỗi xảy ra khi thẩm định đề tài.';
-      setMessage(Array.isArray(msg) ? msg[0] : msg);
+      error(getErrorMessage(err, 'Có lỗi xảy ra khi thẩm định đề tài.'));
     },
     onSettled: () => {
       setProcessingId(null);
@@ -69,15 +70,18 @@ export function useManagementTopics(
   const assignReviewerMutation = useMutation({
     mutationFn: ({ topicId, reviewerLecturerId }: { topicId: string; reviewerLecturerId: string }) =>
       councilService.assignReviewer({ topicId, reviewerLecturerId }),
-    onSuccess: () => {
-      setMessage('Phân công Giảng viên phản biện (GVPB) cho đề tài thành công!');
+    onSuccess: (_, variables) => {
+      const lecturer = departmentLecturers.find((item) => item.id === variables.reviewerLecturerId);
+      success(`Đã phân công ${lecturer?.fullName ?? 'giảng viên phản biện'} cho đề tài ${selectedTopicForReviewer?.code ?? ''}.`);
       setIsAssignModalOpen(false);
       setSelectedTopicForReviewer(null);
       queryClient.invalidateQueries({ queryKey: ['management-topics'] });
+      queryClient.invalidateQueries({ queryKey: ['lecturer-reviews'] });
+      queryClient.invalidateQueries({ queryKey: ['lecturer-workspace'] });
+      queryClient.invalidateQueries({ queryKey: ['lecturer-my-topics'] });
     },
     onError: (err: any) => {
-      const msg = err.response?.data?.message || 'Có lỗi xảy ra khi phân công Giảng viên phản biện.';
-      setMessage(Array.isArray(msg) ? msg[0] : msg);
+      error(getErrorMessage(err, 'Có lỗi xảy ra khi phân công Giảng viên phản biện.'));
     },
   });
 
@@ -97,16 +101,18 @@ export function useManagementTopics(
 
   const handleOpenAssignReviewerModal = (topic: TopicItem) => {
     setSelectedTopicForReviewer(topic);
-    // Chọn giảng viên đầu tiên không phải là GVHD của đề tài này (Check BR-C1)
-    const validLecturer = departmentLecturers.find((l) => l.fullName !== topic.supervisorName);
-    setSelectedReviewerId(validLecturer ? validLecturer.id : (departmentLecturers[0]?.id || ''));
+    setSelectedReviewerId(topic.reviewerId ?? '');
     setIsAssignModalOpen(true);
   };
 
   const handleAssignReviewerSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedTopicForReviewer || !selectedReviewerId) {
-      alert('Vui lòng chọn giảng viên phản biện.');
+      error('Vui lòng chọn giảng viên phản biện.');
+      return;
+    }
+    if (selectedReviewerId === selectedTopicForReviewer.supervisorId) {
+      error('Giảng viên phản biện không được trùng với giảng viên hướng dẫn.');
       return;
     }
     assignReviewerMutation.mutate({
@@ -150,8 +156,6 @@ export function useManagementTopics(
     pendingCount,
     approvedCount,
     processingId,
-    message,
-    setMessage,
     isLoading,
     isSubmitting: reviewMutation.isPending || assignReviewerMutation.isPending,
     isAssignModalOpen,

@@ -20,6 +20,8 @@ export interface MyRegistrationData {
   gradeScale4?: number;
   gradeLetter?: string;
   gradesPublishedAt?: string;
+  isReviewerScored?: boolean;
+  isCouncilScored?: boolean;
   detailedScores: Array<{
     criterionId: string;
     criterionCode: string;
@@ -60,6 +62,12 @@ export const registrationService = {
         gradeScale4: data.gradeScale4 !== null && data.gradeScale4 !== undefined ? Number(data.gradeScale4) : undefined,
         gradeLetter: data.gradeLetter || undefined,
         gradesPublishedAt: data.gradesPublishedAt || undefined,
+        isReviewerScored: Boolean(data.isReviewerScored || (data.scoreReviewer !== null && data.scoreReviewer !== undefined)),
+        isCouncilScored: Boolean(
+          data.isCouncilScored ||
+            (data.scoreCouncilAvg !== null && data.scoreCouncilAvg !== undefined) ||
+            (Array.isArray(data.detailedScores) && data.detailedScores.length > 0),
+        ),
         detailedScores: Array.isArray(data.detailedScores)
           ? data.detailedScores.map((item: any) => ({
               criterionId: item.criterion?.id || item.criterionId,

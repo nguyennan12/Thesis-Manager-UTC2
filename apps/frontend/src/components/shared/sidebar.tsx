@@ -67,13 +67,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ role: propRole, isHOD: propIsH
   const studentItems: NavItem[] = [
     { label: 'Đăng ký đề tài', href: '/student/topics', icon: BookOpen },
     { label: 'Báo cáo tiến độ', href: '/student/progress', icon: FileCheck2 },
-    { label: 'Nộp toàn văn & Đạo văn', href: '/student/submission', icon: UploadCloud },
+    { label: 'Nộp báo cáo toàn văn', href: '/student/submission', icon: UploadCloud },
     { label: 'Bảng điểm & Kết quả', href: '/student/grades', icon: Award },
     { label: 'Đơn xin điều chỉnh', href: '/student/change-requests', icon: FileEdit },
   ];
 
   const lecturerItems: NavItem[] = [
     { label: 'Đề tài & Hướng dẫn', href: '/lecturer/topics', icon: BookOpen },
+    { label: 'Báo cáo tuần sinh viên', href: '/lecturer/progress', icon: FileCheck2 },
     { label: 'Duyệt điều kiện bảo vệ', href: '/lecturer/qualify', icon: CheckCircle2 },
     { label: 'Chấm điểm phản biện', href: '/lecturer/reviews', icon: Scale },
     { label: 'Hội đồng bảo vệ', href: '/lecturer/councils', icon: Users },

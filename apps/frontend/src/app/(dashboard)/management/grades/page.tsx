@@ -17,6 +17,12 @@ export default function ManagementGradesPage() {
     queryKey: ['management-grade-results'],
     queryFn: evaluationService.getGradeResults,
   });
+  const calculateFinalMutation = useMutation({
+    mutationFn: evaluationService.calculateFinalGrade,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['management-grade-results'] });
+    },
+  });
   const publishMutation = useMutation({
     mutationFn: evaluationService.publishGrade,
     onSuccess: async () => {
@@ -39,6 +45,9 @@ export default function ManagementGradesPage() {
       ]);
     },
   });
+  const canCalculateFinal = Boolean(
+    user?.roles?.includes('ADMIN') || user?.roles?.includes('STAFF'),
+  );
   const canResolveAppeals = Boolean(
     user?.roles?.includes('ADMIN') ||
       user?.positions?.some((position) => ['FACULTY_DEAN', 'BAN_CHU_NHIEM', 'DEAN'].includes(position)),
@@ -67,6 +76,11 @@ export default function ManagementGradesPage() {
       {resultsQuery.isError && (
         <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
           Không tải được bảng điểm tổng hợp.
+        </div>
+      )}
+      {calculateFinalMutation.isError && (
+        <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          {(calculateFinalMutation.error as any)?.response?.data?.message || 'Không chốt được điểm tổng kết.'}
         </div>
       )}
       {publishMutation.isError && (
@@ -112,6 +126,10 @@ export default function ManagementGradesPage() {
                 ) : results.length === 0 ? (
                   <tr><td colSpan={10} className="p-8 text-center text-slate-500">Học kỳ hiện tại chưa có hồ sơ điểm.</td></tr>
                 ) : results.map((result: any) => {
+                  const readyToCalculate =
+                    result.scoreProcess != null &&
+                    result.scoreReviewer != null &&
+                    result.scoreCouncilAvg != null;
                   const ready = result.scoreFinal != null && result.gradeScale4 != null && result.gradeLetter;
                   return (
                     <tr key={result.id}>
@@ -137,6 +155,15 @@ export default function ManagementGradesPage() {
                       <td className="p-3 text-right">
                         {result.gradesPublishedAt ? (
                           <span className="font-semibold text-emerald-700">Đã công bố</span>
+                        ) : !ready && canCalculateFinal ? (
+                          <button
+                            type="button"
+                            disabled={!readyToCalculate || calculateFinalMutation.isPending}
+                            onClick={() => calculateFinalMutation.mutate(result.id)}
+                            className="rounded-md border border-blue-200 bg-blue-50 px-3 py-2 font-semibold text-[#0043ce] disabled:cursor-not-allowed disabled:opacity-40"
+                          >
+                            Chốt điểm
+                          </button>
                         ) : (
                           <button
                             type="button"

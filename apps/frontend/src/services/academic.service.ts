@@ -2,6 +2,11 @@ import { apiClient } from '@/lib/api-client';
 import { CurrentSemester } from '@/types/academic';
 
 export const academicService = {
+  getMajors: async (facultyId?: string): Promise<Array<{ id: string; code: string; name: string }>> => {
+    const res = await apiClient.get('/academic/majors', { params: { facultyId } });
+    const data = res.data?.data || res.data;
+    return Array.isArray(data?.items) ? data.items : Array.isArray(data) ? data : [];
+  },
   getCurrentSemester: async (): Promise<CurrentSemester | null> => {
     try {
       const res = await apiClient.get<{ data: CurrentSemester }>('/academic/semesters/current');

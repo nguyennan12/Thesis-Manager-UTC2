@@ -140,7 +140,7 @@ export default function StudentGradesPage() {
               Điểm Hội Đồng (50%)
             </div>
             <div className="text-2xl font-bold text-utc2-text-main">
-              {councilGrade !== null ? councilGrade.toFixed(1) : '—'}
+              {councilGrade !== null ? councilGrade.toFixed(2) : '—'}
             </div>
             <p className="text-[11px] text-utc2-text-muted">
               Điểm trung bình các thành viên HĐ
